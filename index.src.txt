@@ -14,7 +14,7 @@
 <link rel="apple-touch-icon" href="img/apple-touch-icon.png">
 <link rel="icon" type="image/png" href="img/icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@500;700;800&family=STIX+Two+Text:ital,wght@0,500;0,700;1,500&family=Noto+Kufi+Arabic:wght@600;700&display=swap" rel="stylesheet">
 <style>
 :root{color-scheme:light dark;--bg:light-dark(#f6f3ea,#0f0a2e);--ink:light-dark(#1a1240,#f3eedf);--deep:#1c1250;--gold:#e3b341;--goldd:light-dark(#8a6512,#e3b341);--card:light-dark(#fff,#1a1446);--line:light-dark(#e2dccb,#2e2763);--mute:light-dark(#5a5478,#b9b3d6);--ok:light-dark(#11703b,#5fd38d);--bad:light-dark(#b42318,#ff8a80)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
@@ -292,12 +292,43 @@ body.inapp header #sub{font-size:14px}
  <div class="bar"><button class="btn" id="back8" type="button">← Ma classe</button><span id="bacinfo" class="note" style="margin:0"></span></div>
  <div id="baclist"></div>
 </div></section>
+<style>
+/* Propositions Bac 2027 */
+.p27l{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:16px;list-style:none;padding:0;margin:0 0 22px}
+.p27l a{display:block;height:100%;background:var(--card);color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 4px 16px rgba(28,18,80,.1)}
+.p27l .hd7{display:flex;align-items:center;gap:12px;background:linear-gradient(135deg,#2a1d74,#1c1250);color:#fff;padding:12px 16px}.p27l .hd7 i{font:800 30px/1 Montserrat,sans-serif;color:#e3b341;min-width:38px}.p27l .hd7 b{font-size:17px;line-height:1.25}.p27l .hd7 small{display:block;font-weight:500;font-size:13px;color:#d9d2f2}
+.p27l ol{margin:0;padding:12px 16px 14px;list-style:none;display:grid;gap:8px;font-size:15px;line-height:1.35}.p27l li li{display:grid;grid-template-columns:12px 1fr;gap:9px}.p27l li li::before{content:"";width:12px;height:12px;border-radius:4px;margin-top:4px;background:var(--c7)}
+.ch7{--c7:#0f8a5f;--d7:#0b6446;--l7:#e7f6ef}.ph7{--c7:#2f5fd0;--d7:#234aa8;--l7:#eaf0fd}.qc7{--c7:#b57a08;--d7:#7d5405;--l7:#fdf3dc}
+.nav7{position:sticky;top:0;z-index:20;display:flex;gap:7px;overflow-x:auto;padding:9px 0;margin-bottom:8px;background:var(--bg)}.nav7 button{flex:1 0 auto;min-height:42px;padding:0 13px;border-radius:999px;border:2px solid var(--c7);background:var(--card);color:var(--ink);font:700 14px Montserrat,sans-serif;cursor:pointer}
+.x7{background:#fff;color:#0d0d14;border-radius:20px;margin:0 0 22px;overflow:clip;box-shadow:0 4px 18px rgba(28,18,80,.13);scroll-margin-top:66px;color-scheme:light}
+.x7>header{display:block;background:linear-gradient(135deg,var(--c7),var(--d7));color:#fff;padding:14px 16px!important;border:0}.x7>header div{display:flex;justify-content:space-between;align-items:center;gap:10px;font-weight:700;font-size:14px}.x7>header em{font-style:normal;background:rgba(255,255,255,.2);border-radius:999px;padding:3px 11px;white-space:nowrap}.x7>header h2{margin:4px 0 0;font:800 19px/1.3 Montserrat,sans-serif;color:#fff;border:0;padding:0}
+.t7{padding:14px 16px 16px;font:500 18px/1.62 'STIX Two Text','Noto Serif',serif}
+.t7 p{margin:0 0 12px}.t7 .q{display:flow-root;border-top:1px solid #e7e4ee;padding-top:12px;margin-top:2px}
+.nq{display:inline-block;background:var(--c7);color:#fff;font:700 14px/1 Montserrat,sans-serif;border-radius:8px;padding:6px 8px;margin-right:6px;vertical-align:1px}
+.t7 .pp{float:right;margin:3px 0 0 8px;background:var(--l7);color:var(--d7);font:700 13px/1 Montserrat,sans-serif;border-radius:999px;padding:6px 9px;white-space:nowrap}
+.t7 .e{margin-left:0;padding-left:12px;border-left:3px solid var(--l7)}.t7 .et,.t7 .dn{background:var(--l7);border-radius:12px;padding:10px 13px}.etb{display:block;color:var(--d7);font:800 14px Montserrat,sans-serif}
+.t7 .fr,.t7 .mid{text-align:center;margin:6px 0 16px;padding:12px 6px 26px;position:relative;border:1px solid #e7e4ee;border-radius:14px;background:#fff;cursor:zoom-in}.t7 .fig,.z7 .fig{width:100%;height:auto;overflow:visible;vertical-align:top}.fig text{font-family:'STIX Two Text','Noto Serif',serif;font-weight:700}.t7 .fr::after,.t7 .mid::after{content:'🔍 Agrandir';position:absolute;right:10px;bottom:5px;font:700 12px Montserrat,sans-serif;color:var(--d7)}.t7 .fig{display:block;margin:0 auto}.nw,.t7 sup,.t7 sub{white-space:nowrap}.t7 .fr,.t7 .mid{float:none;width:auto;max-width:none;display:block}.t7 .ib{display:inline-block;width:100%;max-width:340px;font-weight:700;font-size:15px;margin:4px 0}.t7 .cp{font-size:15px;font-weight:700}
+.tw{overflow-x:auto;margin:4px 0 14px}.t7 table{width:auto;min-width:100%;border-collapse:collapse;background:#fff;border-radius:0;font-size:15px;line-height:1.3}.t7 td{border:1.5px solid #3a3658;padding:6px 4px;text-align:center;white-space:nowrap}.t7 .av td{font-size:14px}.t7 .av tr:first-child td{white-space:normal}.t7 .av tr:first-child td:first-child{width:64px}.t7 tr:first-child td{background:var(--l7);font-weight:700}
+.t7 sub,.t7 sup,.o7 sub,.o7 sup{font-size:.7em;line-height:0}
+.x7 .f{display:inline-flex;flex-direction:column;vertical-align:middle;text-align:center;line-height:1.2;margin:1px 2px;font-size:.95em}.x7 .f>span{padding:0 3px;white-space:nowrap}.x7 .f .d{border-top:1.6px solid #0d0d14;padding-top:1px}
+.x7 .r{display:inline-block;position:relative;padding-left:12px;vertical-align:middle;white-space:nowrap;margin-left:1px}.x7 .rd{display:inline-block;border-top:1.7px solid #0d0d14;padding:2px 3px 0}.x7 .sv{position:absolute;left:0;top:1px;width:12.4px;height:calc(100% - 1px);overflow:visible}
+.x7 .v{position:relative;display:inline-block;white-space:nowrap;padding-top:3px;line-height:1.25}.x7 .v:before{content:'';position:absolute;left:0;right:1px;top:2.3px;border-top:1.5px solid #0d0d14}.x7 .v:after{content:'';position:absolute;right:-1px;top:0;border-left:5px solid #0d0d14;border-top:3px solid transparent;border-bottom:3px solid transparent}
+.x7 .nu{display:inline-flex;flex-direction:column;font-size:.68em;line-height:.95;vertical-align:middle;text-align:right;margin-right:1px;min-height:1.9em}.x7 .nu span{min-height:.95em}
+.cb7{display:block;width:calc(100% - 32px);margin:0 16px 16px;min-height:50px;border-radius:14px;border:2px solid var(--c7);background:#fff;color:var(--d7);font:800 16px Montserrat,sans-serif;cursor:pointer}.cb7[aria-expanded=true]{background:var(--l7)}
+.c7{border-top:3px dashed var(--c7);background:#fffdf6}.c7>h3{margin:0;padding:14px 16px 0;font:800 17px Montserrat,sans-serif;color:var(--d7)}
+.k7{padding:4px 0 16px;border-bottom:1px solid #e7e4ee;margin-bottom:14px}.k7:last-of-type{border:0;margin:0}.o7{display:flex;gap:11px;align-items:center;width:100%;min-height:50px;margin-top:8px;padding:8px 12px;text-align:start;border:2px solid #dcd8e8;border-radius:13px;background:#fff;color:#0d0d14;font:500 17px/1.4 'STIX Two Text','Noto Serif',serif;cursor:pointer}.o7 b{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:#eceaf3;font:800 14px Montserrat,sans-serif}.o7[aria-pressed=true]{border-color:var(--c7);background:var(--l7)}.o7[aria-pressed=true] b{background:var(--c7);color:#fff}
+.o7.ok{border-color:#0f8a5f!important;background:#e7f6ef!important}.o7.ok b{background:#0f8a5f!important;color:#fff}.o7.ko{border-color:#c92a2a!important;background:#fdecec!important}.o7.ko b{background:#c92a2a!important;color:#fff}.o7>span{flex:1;min-width:0}.o7 small{flex:none;font:700 12px Montserrat,sans-serif;color:#0b6446}
+.w7{margin:10px 0 0!important;padding:9px 12px;border-radius:12px;background:var(--l7);font-size:17px}.s7{font:800 17px Montserrat,sans-serif;text-align:center;margin:0 16px 14px;color:var(--d7)}
+.z7{position:fixed;inset:0;z-index:960;background:#fff;overflow:auto;padding:64px 12px 20px}.z7 button{position:fixed;top:10px;right:10px;z-index:1;min-height:46px;padding:0 18px;border-radius:999px;border:0;background:#1c1250;color:#fff;font:800 15px Montserrat,sans-serif}.z7 .fig{display:block;max-width:none!important;width:max(100%,820px);margin-bottom:24px;cursor:default}
+.er7{background:var(--card);border-radius:14px;padding:16px}
+</style>
 <section id="bacv"><div class="wrap">
  <div class="bar"><button class="btn" id="back6" type="button">← Liste des sujets</button><span id="bvinfo" class="note" style="margin:0"></span></div>
  <div class="exc">
   <div class="exh"><b id="bvt"></b><span class="clock" id="bck">--:--</span></div>
   <div class="dur"><span>Chrono :</span><button class="btn" type="button" data-h="2">2 h</button><button class="btn main" type="button" data-h="3">3 h</button><button class="btn" type="button" data-h="4">4 h</button><button class="btn" type="button" id="bstop">Arrêter</button></div>
  </div>
+ <div class="exa" id="pdf7" style="margin-bottom:12px" hidden><a class="btn" id="pdfa" target="_blank" rel="noopener">📄 PDF à imprimer <span class="ar">للطباعة</span></a></div>
  <div class="pages" id="bve"></div>
  <div class="exa" style="margin-bottom:14px"><button class="btn main" type="button" id="bcorbtn">Voir le corrigé</button></div>
  <div class="pages cor" id="bvc"></div>
@@ -471,11 +502,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 <script src="chap.js"></script>
 <script>const VIDI={"7d":{"1":[105,1.8],"2":[75,0.9],"3":[96,1.7],"4":[58,0.7],"5":[60,0.7],"6":[56,0.6],"7":[56,1.6],"8":[58,0.9],"9":[58,0.6],"10":[61,0.7],"11":[61,1.0],"12":[75,1.0],"13":[71,1.1],"14":[78,1.2],"15":[61,1.6],"16":[90,1.8],"17":[85,1.9],"18":[98,2.9],"19":[56,0.9],"20":[79,3.0],"21":[59,0.9],"22":[60,0.6],"23":[60,1.0],"24":[89,3.4],"25":[60,1.4],"26":[65,1.1],"27":[62,1.1]},"2as":{"1":[40,0.5],"2":[41,0.7],"3":[39,0.5],"4":[42,0.6],"5":[40,0.8],"6":[39,0.7],"7":[40,0.7],"8":[41,0.5],"9":[41,0.6],"10":[54,0.8]},"3as":{"1":[42,0.4],"2":[39,0.5],"3":[40,0.5],"4":[40,1.2],"5":[42,0.7],"6":[40,0.4],"7":[40,0.5],"8":[41,0.6],"9":[40,0.6],"10":[50,0.7]},"4as":{"1":[40,0.5],"2":[41,0.6],"3":[44,0.5],"4":[51,0.6],"5":[40,0.4],"6":[40,0.5],"7":[41,0.6],"8":[39,0.7],"9":[51,0.7],"10":[42,0.6]},"5e":{"1":[43,0.6],"2":[43,0.7],"3":[43,0.9],"4":[45,0.6],"5":[53,0.6],"6":[40,0.5],"7":[53,0.6],"8":[53,0.6],"9":[42,0.5],"10":[40,0.8],"11":[53,0.8],"12":[41,0.6],"13":[55,0.8]},"6e":{"1":[57,0.9],"2":[59,0.7],"3":[55,0.7],"4":[54,0.7],"5":[58,0.7],"6":[61,0.7],"7":[46,0.7],"8":[55,0.7],"9":[57,0.7],"10":[59,0.8],"11":[57,0.7],"12":[44,0.8],"13":[44,0.5],"14":[44,0.7],"15":[43,0.5],"16":[45,0.7]}};</script>
 <script>const RESI={"2as":{1:1362,2:1413,3:1210,4:1313,5:1025,6:1440,7:1510,8:1342,9:2047,10:1663},"3as":{1:1478,2:1328,3:1139,4:1020,5:1242,6:1243,7:1442,8:1577,9:1309,10:2335},"4as":{1:1466,2:1456,3:1209,4:1255,5:1429,6:1644,7:1512,8:1307,9:2022,10:2388},"5e":{1:1873,2:1781,3:1498,4:1686,5:1866,6:1403,7:1489,8:2110,9:1515,10:1759,11:2062,12:1809,13:2286},"6e":{1:1622,2:2493,3:2257,4:1489,5:3158,6:1796,7:1766,8:1780,9:1739,10:1648,11:1661,12:1684,13:1670,14:2113,15:1795,16:2360},"7d":{1:3403,2:2297,3:2963,4:1633,5:2425,6:2207,7:1587,8:1947,9:2059,10:2196,11:2144,12:4999,13:3668,14:4054,15:2813,16:4829,17:5888,18:2982,19:2082,20:1953,21:2214,22:2017,23:2041,24:3224,25:2560,26:2985,27:2906}}</script>
-<script src="exos.js?v=53"></script>
-<script src="bac.js?v=53"></script>
+<script src="exos.js?v=54"></script>
+<script src="bac.js?v=54"></script>
 <script src="engine.js"></script>
-<script src="aide.js?v=53"></script>
-<script src="devoir.js?v=53"></script>
+<script src="aide.js?v=54"></script>
+<script src="devoir.js?v=54"></script>
 <script src="qb_2as.js"></script>
 <script src="qb_3as.js"></script>
 <script src="qb_4as.js"></script>
@@ -665,18 +696,36 @@ function drawBac(k){
  if(!h)h=`<p class="note" style="font-size:16px">Les sujets officiels du Bac C (annales de l'IPN) seront ajoutés très bientôt. <span class="ar">ستضاف مواضيع باك C الرسمية قريبا.</span></p>`;
  $("baclist").innerHTML=h;show("bac");
 }
+const P27={x:null,async open(x){
+ this.x=x;const h=$("bve");h.innerHTML='<p class="note">Chargement… <span class="ar">جاري التحميل</span></p>';$("pdfa").href=`bac/p27/${x.pdf}`;
+ let d;try{const q=await fetch(`bac/p27/${x.id}.json?v=54`);if(!q.ok)throw 0;d=await q.json()}catch(e){if(this.x===x){h.innerHTML='<div class="er7">Le sujet n\'a pas pu être chargé : vérifie ta connexion. <span class="ar">تعذّر التحميل، تحقق من الاتصال.</span><br><button class="btn main" type="button" id="re7" style="margin-top:10px">Réessayer</button></div>';$("re7").onclick=()=>this.open(x)}return}
+ if(this.x!==x)return;
+ const cl=i=>i<2?"ch7":"ph7";
+ h.innerHTML=`<nav class="nav7" aria-label="Parties du sujet"><button type="button" class="qc7" data-to="0">QCM</button>${d.ex.map((e,i)=>`<button type="button" class="${cl(i)}" data-to="${i+1}">Ex. ${i+1}</button>`).join("")}</nav>
+ <article class="x7 qc7" id="x70"><header><div><span>QCM</span><em>2,5 points</em></div><h2>Choisir la ou les réponses exactes</h2></header><div class="t7">${d.qcm.map((q,i)=>`<div class="k7" data-i="${i}"><p style="margin:0"><span class="pp">0,5 pt</span><b class="nq">${i+1}</b>${q.q}</p>${q.r.map((r,j)=>`<button class="o7" type="button" aria-pressed="false" data-l="${"ABC"[j]}"><b>${"ABC"[j]}</b><span>${r}</span></button>`).join("")}<p class="w7" hidden></p></div>`).join("")}</div><p class="s7" role="status" hidden></p><button class="cb7" type="button" id="qv7">Vérifier mes réponses · <span class="ar">تصحيح</span></button></article>`
+ +d.ex.map((e,i)=>`<article class="x7 ${cl(i)}" id="x7${i+1}"><header><div><span>Exercice ${i+1} · ${i<2?"Chimie":"Physique"}</span><em>${e.p} points</em></div><h2>${e.t}</h2></header><div class="t7">${e.e}</div><button class="cb7" type="button" aria-expanded="false" data-c="${i}">Voir le corrigé · <span class="ar">التصحيح</span></button><div class="c7" hidden></div></article>`).join("");
+ const fit=()=>h.querySelectorAll(".tw").forEach(w=>{const t=w.firstElementChild;if(!w.clientWidth||t.dataset.z)return;t.dataset.z=1;if(t.offsetWidth>w.clientWidth)t.style.zoom=Math.max(.6,(w.clientWidth-1)/t.offsetWidth)});fit();document.fonts&&document.fonts.ready.then(fit);
+ h.onclick=ev=>{const t=ev.target,n=t.closest("[data-to]"),o=t.closest(".o7"),c=t.closest("[data-c]"),z=t.closest(".fr,.mid");
+  if(n){$("x7"+n.dataset.to).scrollIntoView({behavior:"smooth"});return}
+  if(o&&!h.dataset.v){o.setAttribute("aria-pressed",o.getAttribute("aria-pressed")!=="true");return}
+  if(c){const b=c.nextElementSibling,on=b.hidden;if(on&&!b.innerHTML)b.innerHTML=`<h3>Corrigé de l'exercice ${+c.dataset.c+1}</h3><div class="t7">${d.ex[c.dataset.c].c}</div>`;b.hidden=!on;if(on)fit();c.setAttribute("aria-expanded",on);c.innerHTML=(on?"Masquer le corrigé":"Voir le corrigé")+' · <span class="ar">'+(on?"إخفاء التصحيح":"التصحيح")+"</span>";return}
+  if(t.closest("#qv7")){const again=!!h.dataset.v,b=$("qv7"),st=h.querySelector(".s7");let nb=0;h.querySelectorAll(".k7").forEach((k,i)=>{const q=d.qcm[i],w=k.querySelector(".w7");let ok=true;k.querySelectorAll(".o7").forEach(o=>{const p=o.getAttribute("aria-pressed")==="true",y=q.a.includes(o.dataset.l);o.classList.remove("ok","ko");const m=o.querySelector("small");m&&m.remove();if(again){o.setAttribute("aria-pressed","false");return}if(p!==y)ok=false;if(y){o.classList.add("ok");o.insertAdjacentHTML("beforeend","<small>exacte</small>")}else if(p)o.classList.add("ko")});if(!again&&ok)nb++;w.hidden=again;if(!again)w.innerHTML=(ok?"✅ ":"❌ ")+q.x});
+   if(again){delete h.dataset.v;st.hidden=true;b.textContent="Vérifier mes réponses"}else{h.dataset.v=1;st.hidden=false;st.textContent=`Ta note : ${String(nb*.5).replace(".",",")} sur 2,5`;b.textContent="Recommencer le QCM"}$("x70").scrollIntoView({behavior:"smooth"});return}
+  if(z){const w=document.createElement("div");w.className="z7";w.setAttribute("role","dialog");w.innerHTML='<button type="button">✕ Fermer</button>'+[...z.querySelectorAll(".fig")].map(f=>f.outerHTML).join("");w.firstChild.onclick=()=>w.remove();addEventListener("hashchange",()=>w.remove(),{once:true});document.body.appendChild(w);w.firstChild.focus()}};
+ delete h.dataset.v}};
 function drawProp(k){
  bk=k;stopTimers();const L=BAC[k].p27||[];
  $("ttl").textContent="Propositions Bac 2027 · Série "+k.toUpperCase();$("sub").innerHTML=`Sujets d'entraînement proposés par le professeur, avec corrigés. <span class="ar">مواضيع مقترحة من الأستاذ مع التصحيح</span>`;
  $("bacinfo").textContent="Traite le sujet en 4 heures, sans regarder le corrigé.";
- $("baclist").innerHTML=`<h2>Propositions 1 à ${L.length} <span class="ar">مواضيع مقترحة</span></h2><p class="note">Sujets d'entraînement, non officiels : un QCM et quatre exercices, notés sur 20. <span class="ar">مواضيع للتدرّب وليست رسمية</span></p><ul class="bl">${L.map(x=>`<li><b>${esc(x.t)}</b><span class="note">énoncé ${x.e} pages · corrigé ${x.c} pages</span><a class="btn main" href="#bac${k}-p27-${x.id}">Ouvrir le sujet</a></li>`).join("")}</ul>`;show("bac");
+ $("baclist").innerHTML=`<h2>Propositions 1 à ${L.length} <span class="ar">مواضيع مقترحة</span></h2><p class="note">Sujets d'entraînement, non officiels : un QCM et quatre exercices, notés sur 20. <span class="ar">مواضيع للتدرّب وليست رسمية</span></p><p class="note"><span style="color:#0f8a5f">■</span> Chimie &nbsp; <span style="color:#2f5fd0">■</span> Physique</p><ul class="p27l">${L.map((x,i)=>`<li><a href="#bac${k}-p27-${x.id}"><span class="hd7"><i>${i+1}</i><b>Proposition N° ${i+1}<small>QCM + 4 exercices · corrigé</small></b></span><ol>${x.th.map((t,j)=>`<li class="${j<2?"ch7":"ph7"}"><span>${t}</span></li>`).join("")}</ol></a></li>`).join("")}</ul>`;show("bac");
 }
 function openBac(k,g,id){
- const x=(BAC[k][g]||[]).find(y=>y.id===id);if(!x){g==="p27"?drawProp(k):drawBac(k);return}
+ P27.x=null;$("bve").onclick=null;const x=(BAC[k][g]||[]).find(y=>y.id===id);if(!x){g==="p27"?drawProp(k):drawBac(k);return}
  bk=k;bt=g;stopTimers();$("bck").textContent="--:--";$("bck").classList.remove("end");
  $("ttl").textContent=g==="p27"?"Propositions Bac 2027":BN[k];$("sub").textContent=x.t;$("bvt").textContent=x.t;
  $("bvinfo").textContent=x.n||"Sujet officiel (IPN)";
- const f=g==="p27"?`bac/p27/${id}.webp`:`bac/${k}/${id}.webp`,hs=x.he.concat(x.hc),H=hs.reduce((a,b)=>a+b,0);let o=0;const reg=[];
+ {const P=g==="p27";$("pdf7").hidden=!P;$("bcorbtn").parentNode.hidden=P;document.querySelectorAll("#bacv .dur [data-h]").forEach(b=>b.classList.toggle("main",b.dataset.h===(P?"4":"3")));if(P){$("bvc").innerHTML="";$("bvc").classList.remove("on");show("bacv");P27.open(x);return}}
+ const f=`bac/${k}/${id}.webp`,hs=x.he.concat(x.hc),H=hs.reduce((a,b)=>a+b,0);let o=0;const reg=[];
  for(const h of hs){reg.push(`<a href="${f}" target="_blank" rel="noopener" title="Agrandir"><div class="pg" role="img" style="aspect-ratio:${x.w}/${h};background-image:url('${f}');background-position:0 ${H>h?(100*o/(H-h)).toFixed(4):0}%"></div></a>`);o+=h}
  const im=t=>t==="e"?reg.slice(0,x.he.length).join(""):reg.slice(x.he.length).join("");
  $("bve").innerHTML=im("e");$("bvc").innerHTML=im("c");$("bvc").classList.remove("on");$("bcorbtn").textContent="Voir le corrigé";
