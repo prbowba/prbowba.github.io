@@ -471,11 +471,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 <script src="chap.js"></script>
 <script>const VIDI={"7d":{"1":[105,1.8],"2":[75,0.9],"3":[96,1.7],"4":[58,0.7],"5":[60,0.7],"6":[56,0.6],"7":[56,1.6],"8":[58,0.9],"9":[58,0.6],"10":[61,0.7],"11":[61,1.0],"12":[75,1.0],"13":[71,1.1],"14":[78,1.2],"15":[61,1.6],"16":[90,1.8],"17":[85,1.9],"18":[98,2.9],"19":[56,0.9],"20":[79,3.0],"21":[59,0.9],"22":[60,0.6],"23":[60,1.0],"24":[89,3.4],"25":[60,1.4],"26":[65,1.1],"27":[62,1.1]},"2as":{"1":[40,0.5],"2":[41,0.7],"3":[39,0.5],"4":[42,0.6],"5":[40,0.8],"6":[39,0.7],"7":[40,0.7],"8":[41,0.5],"9":[41,0.6],"10":[54,0.8]},"3as":{"1":[42,0.4],"2":[39,0.5],"3":[40,0.5],"4":[40,1.2],"5":[42,0.7],"6":[40,0.4],"7":[40,0.5],"8":[41,0.6],"9":[40,0.6],"10":[50,0.7]},"4as":{"1":[40,0.5],"2":[41,0.6],"3":[44,0.5],"4":[51,0.6],"5":[40,0.4],"6":[40,0.5],"7":[41,0.6],"8":[39,0.7],"9":[51,0.7],"10":[42,0.6]},"5e":{"1":[43,0.6],"2":[43,0.7],"3":[43,0.9],"4":[45,0.6],"5":[53,0.6],"6":[40,0.5],"7":[53,0.6],"8":[53,0.6],"9":[42,0.5],"10":[40,0.8],"11":[53,0.8],"12":[41,0.6],"13":[55,0.8]},"6e":{"1":[57,0.9],"2":[59,0.7],"3":[55,0.7],"4":[54,0.7],"5":[58,0.7],"6":[61,0.7],"7":[46,0.7],"8":[55,0.7],"9":[57,0.7],"10":[59,0.8],"11":[57,0.7],"12":[44,0.8],"13":[44,0.5],"14":[44,0.7],"15":[43,0.5],"16":[45,0.7]}};</script>
 <script>const RESI={"2as":{1:1362,2:1413,3:1210,4:1313,5:1025,6:1440,7:1510,8:1342,9:2047,10:1663},"3as":{1:1478,2:1328,3:1139,4:1020,5:1242,6:1243,7:1442,8:1577,9:1309,10:2335},"4as":{1:1466,2:1456,3:1209,4:1255,5:1429,6:1644,7:1512,8:1307,9:2022,10:2388},"5e":{1:1873,2:1781,3:1498,4:1686,5:1866,6:1403,7:1489,8:2110,9:1515,10:1759,11:2062,12:1809,13:2286},"6e":{1:1622,2:2493,3:2257,4:1489,5:3158,6:1796,7:1766,8:1780,9:1739,10:1648,11:1661,12:1684,13:1670,14:2113,15:1795,16:2360},"7d":{1:3403,2:2297,3:2963,4:1633,5:2425,6:2207,7:1587,8:1947,9:2059,10:2196,11:2144,12:4999,13:3668,14:4054,15:2813,16:4829,17:5888,18:2982,19:2082,20:1953,21:2214,22:2017,23:2041,24:3224,25:2560,26:2985,27:2906}}</script>
-<script src="exos.js?v=51"></script>
-<script src="bac.js?v=51"></script>
+<script src="exos.js?v=52"></script>
+<script src="bac.js?v=52"></script>
 <script src="engine.js"></script>
-<script src="aide.js?v=51"></script>
-<script src="devoir.js?v=51"></script>
+<script src="aide.js?v=52"></script>
+<script src="devoir.js?v=52"></script>
 <script src="qb_2as.js"></script>
 <script src="qb_3as.js"></script>
 <script src="qb_4as.js"></script>
@@ -524,9 +524,9 @@ function drawHub(k){
  $("ttl").textContent=c.t;const bac=/^7/.test(k)?k[1]:"",m=R0.length;
  const T=(x,e,l,s,a)=>`<a class="tile" href="#${k}-${x}"><span class="em">${e}</span><b>${l}</b><small>${s}</small><span class="ar">${a}</span>${x==="q"?'<span class="abadge" data-badge hidden>0</span>':""}</a>`;
  const nv=c.c.filter(n=>(VIDI[c.b]||{})[n]).length;
- $("htiles").innerHTML=T("res","📖","Résumés",m+" chapitres","ملخصات الدروس")+(nv?T("vid","🎬","Vidéos",nv+" vidéos animées","فيديوهات متحركة"):"")+T("qcm","📝","QCM","notés sur 20","أسئلة متعددة الاختيارات")+T("exo","✏️","Exercices","avec corrigés","تمارين مصححة")+T("q","❓","Questions","pose ta question","اطرح سؤالك")+(nv?T("dev","📄","Devoirs","consulter ou ajouter","الفروض"):`<a class="tile w" href="#${k}-dev"><b>📄 Devoirs</b><small>consulter ou ajouter un devoir</small><span class="ar">الفروض: تصفّح أو أضف فرضًا</span></a>`)+(bac?`<a class="tile gd w" href="#bac${bac}"><b>Bac mauritanien ${bac.toUpperCase()}</b><small>Sujets officiels ${bac==="d"?"2016–2026":"2012–2025"} avec corrigés</small><span class="ar">الباكالوريا الموريتانية ${bac==="d"?"د":"س"}</span></a>`:"");
+ $("htiles").innerHTML=T("res","📖","Résumés",m+" chapitres","ملخصات الدروس")+(nv?T("vid","🎬","Vidéos",nv+" vidéos animées","فيديوهات متحركة"):"")+T("qcm","📝","QCM","notés sur 20","أسئلة متعددة الاختيارات")+T("exo","✏️","Exercices","avec corrigés","تمارين مصححة")+T("q","❓","Questions","pose ta question","اطرح سؤالك")+(nv?T("dev","📄","Devoirs","consulter ou ajouter","الفروض"):`<a class="tile w" href="#${k}-dev"><b>📄 Devoirs</b><small>consulter ou ajouter un devoir</small><span class="ar">الفروض: تصفّح أو أضف فرضًا</span></a>`)+(bac?`<a class="tile gd w" href="#bac${bac}"><b>Bac mauritanien ${bac.toUpperCase()}</b><small>Sujets officiels ${bac==="d"?"2016–2026":"2012–2025"} avec corrigés</small><span class="ar">الباكالوريا الموريتانية ${bac==="d"?"د":"س"}</span></a>`:"")+(bac&&BAC[bac].p27?`<a class="tile dk w" href="#prop${bac}"><b>Propositions Bac 2027</b><small>${BAC[bac].p27.length} sujets d'entraînement avec corrigés</small><span class="ar">مواضيع مقترحة لباك 2027 مع التصحيح</span></a>`:"");
  show("hub");window.AIDE&&AIDE.paint&&AIDE.paint()}
-$("hback").addEventListener("click",e=>{const on=(document.querySelector("section.on")||{}).id;if(["exo","rsm","quiz","res","vidm"].includes(on)){e.preventDefault();stopTimers();drawClass(cur)}else if(on==="bacv"){e.preventDefault();stopTimers();location.hash="bac"+bk}});
+$("hback").addEventListener("click",e=>{const on=(document.querySelector("section.on")||{}).id;if(["exo","rsm","quiz","res","vidm"].includes(on)){e.preventDefault();stopTimers();drawClass(cur)}else if(on==="bacv"){e.preventDefault();stopTimers();location.hash=(bt==="p27"?"prop":"bac")+bk}});
 
 let cur=null,cc=null,chn=0,qs=[],ans=[],qi=0,mode="";
 const MODES={res:["Résumés","ملخصات الدروس"],vid:["Vidéos","فيديوهات متحركة"],qcm:["QCM","أسئلة متعددة الاختيارات"],exo:["Exercices corrigés","تمارين مصححة"]};
@@ -665,12 +665,18 @@ function drawBac(k){
  if(!h)h=`<p class="note" style="font-size:16px">Les sujets officiels du Bac C (annales de l'IPN) seront ajoutés très bientôt. <span class="ar">ستضاف مواضيع باك C الرسمية قريبا.</span></p>`;
  $("baclist").innerHTML=h;show("bac");
 }
+function drawProp(k){
+ bk=k;stopTimers();const L=BAC[k].p27||[];
+ $("ttl").textContent="Propositions Bac 2027 · Série "+k.toUpperCase();$("sub").innerHTML=`Sujets d'entraînement proposés par le professeur, avec corrigés. <span class="ar">مواضيع مقترحة من الأستاذ مع التصحيح</span>`;
+ $("bacinfo").textContent="Traite le sujet en 4 heures, sans regarder le corrigé.";
+ $("baclist").innerHTML=`<h2>Propositions 1 à ${L.length} <span class="ar">مواضيع مقترحة</span></h2><p class="note">Sujets d'entraînement, non officiels : un QCM et quatre exercices, notés sur 20. <span class="ar">مواضيع للتدرّب وليست رسمية</span></p><ul class="bl">${L.map(x=>`<li><b>${esc(x.t)}</b><span class="note">énoncé ${x.e} pages · corrigé ${x.c} pages</span><a class="btn main" href="#bac${k}-p27-${x.id}">Ouvrir le sujet</a></li>`).join("")}</ul>`;show("bac");
+}
 function openBac(k,g,id){
- const x=(BAC[k][g]||[]).find(y=>y.id===id);if(!x){drawBac(k);return}
- bk=k;stopTimers();$("bck").textContent="--:--";$("bck").classList.remove("end");
- $("ttl").textContent=BN[k];$("sub").textContent=x.t;$("bvt").textContent=x.t;
+ const x=(BAC[k][g]||[]).find(y=>y.id===id);if(!x){g==="p27"?drawProp(k):drawBac(k);return}
+ bk=k;bt=g;stopTimers();$("bck").textContent="--:--";$("bck").classList.remove("end");
+ $("ttl").textContent=g==="p27"?"Propositions Bac 2027":BN[k];$("sub").textContent=x.t;$("bvt").textContent=x.t;
  $("bvinfo").textContent=x.n||"Sujet officiel (IPN)";
- const f=`bac/${k}/${id}.webp`,hs=x.he.concat(x.hc),H=hs.reduce((a,b)=>a+b,0);let o=0;const reg=[];
+ const f=g==="p27"?`bac/p27/${id}.webp`:`bac/${k}/${id}.webp`,hs=x.he.concat(x.hc),H=hs.reduce((a,b)=>a+b,0);let o=0;const reg=[];
  for(const h of hs){reg.push(`<a href="${f}" target="_blank" rel="noopener" title="Agrandir"><div class="pg" role="img" style="aspect-ratio:${x.w}/${h};background-image:url('${f}');background-position:0 ${H>h?(100*o/(H-h)).toFixed(4):0}%"></div></a>`);o+=h}
  const im=t=>t==="e"?reg.slice(0,x.he.length).join(""):reg.slice(x.he.length).join("");
  $("bve").innerHTML=im("e");$("bvc").innerHTML=im("c");$("bvc").classList.remove("on");$("bcorbtn").textContent="Voir le corrigé";
@@ -682,7 +688,7 @@ document.querySelector("#bacv .dur").addEventListener("click",e=>{const b=e.targ
 $("bcorbtn").addEventListener("click",()=>{const d=$("bvc");d.classList.toggle("on");$("bcorbtn").textContent=d.classList.contains("on")?"Masquer le corrigé":"Voir le corrigé";if(d.classList.contains("on"))d.scrollIntoView({behavior:"smooth"})});
 $("back8").addEventListener("click",()=>{location.hash="7"+(bk||"d")});
 $("back9").addEventListener("click",()=>{location.hash=$("hback").getAttribute("href").slice(1)});
-$("back6").addEventListener("click",()=>{stopTimers();location.hash="bac"+bk});
+$("back6").addEventListener("click",()=>{stopTimers();location.hash=(bt==="p27"?"prop":"bac")+bk});
 /* Emploi du temps de révision */
 const JOURS=[["Lundi","الاثنين"],["Mardi","الثلاثاء"],["Mercredi","الأربعاء"],["Jeudi","الخميس"],["Vendredi","الجمعة"],["Samedi","السبت"],["Dimanche","الأحد"]];
 const MAT=["Physique","Chimie","Mathématiques","Sciences naturelles","Français","Arabe","Anglais","Philosophie","Instruction religieuse","Histoire-Géo","Révision générale","Exercices","Repos"];
@@ -711,8 +717,9 @@ function route(){
  if(h==="live"&&window.LIVE){$("ttl").textContent="Live · البث المباشر";$("sub").innerHTML='Regarde le professeur en direct et pose tes questions. <span class="ar">شاهد الأستاذ مباشرة وعلّق.</span>';show("live");LIVE.open();return}
  if(h==="classes"){drawClasses();return}
  {const m=h.match(/^niv([567])$/);if(m){setUp("classes");drawSerie(+m[1]);return}}
+ {const m=h.match(/^prop([dc])$/);if(m&&BAC[m[1]].p27){setUp("7"+m[1]);drawProp(m[1]);return}}
  if(h==="bacd"||h==="bacc"){setUp("7"+h.slice(3));drawBac(h.slice(3));return}
- {const m=h.match(/^bac([dc])-(ipn|types)-(\w+)$/);if(m){setUp("bac"+m[1]);openBac(m[1],m[2],m[3]);return}}
+ {const m=h.match(/^bac([dc])-(ipn|types|p27)-(\w+)$/);if(m){setUp((m[2]==="p27"?"prop":"bac")+m[1]);openBac(m[1],m[2],m[3]);return}}
  {const m=h.match(/^(\w+)-(res|vid|qcm|exo|q)$/),c=m&&C.find(x=>x.k===m[1]);if(c){cur=c.k;setUp(c.k);if(m[2]==="q"){aide(c);return}mode=m[2];drawClass(c.k);return}}
  {const m=h.match(/^(\w+)-dev(?:-(add|cor-\w+|\w{20,30}))?$/),c=m&&C.find(x=>x.k===m[1]);if(c&&window.DEVO){cur=c.k;store.set("cls",c.k);setUp(m[2]?c.k+"-dev"+(m[2].startsWith("cor-")?"-"+m[2].slice(4):""):c.k);$("ttl").textContent=c.t+" · Devoirs";$("sub").innerHTML='Consulte les devoirs de ta classe ou ajoute le tien. <span class="ar">تصفّح فروض قسمك أو أضف فرضك.</span>';show("dev");DEVO.open({k:c.k,q:qcls(c)},m[2]);return}}
  if(h==="aide"||h==="reponses"){aide(null,h==="reponses");return}
