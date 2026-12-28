@@ -452,6 +452,7 @@ td.okv{color:var(--ok);font-weight:700}td.badv{color:var(--bad);font-weight:700}
 .dmg img{width:72px;height:72px;border-radius:16px}.dmg h2{margin:12px 0 4px;color:var(--gold);font-size:22px;line-height:1.3}.dmg h2 .ar,.dmg p .ar{display:block;color:#e9e3fb}
 .dmg p{margin:10px 0;line-height:1.5;font-size:16px}.dmg p.pt{font-size:14px;color:#d9d2f2}.dmg .btn{display:block;width:100%;box-sizing:border-box;min-height:52px;margin-top:10px;padding:10px 14px;text-align:center;text-decoration:none;font-weight:800;line-height:1.35}
 .dmg .btn .ar{display:block}.dmg .btn.no{background:transparent;color:#f3eedf;border:2px solid rgba(255,255,255,.45)}
+.dmg .vx{position:relative;overflow:hidden;background:#fff;color:#1c1250;border:0}.dmg .vx[hidden]{display:none}.dmg .vx i{position:absolute;left:0;top:0;bottom:0;width:0;background:#cfe8d9}.dmg .vx b{position:relative}.dmg .vx .ar{color:#1c1250}
 .dms{display:block;background:var(--gold);color:#1c1250!important;text-align:center;font-weight:800;padding:10px 14px;text-decoration:none;line-height:1.4}.dms[hidden]{display:none}.dms .ar{display:block;color:#1c1250}
 </style>
 <section id="live"><div class="wrap"><div id="lvb"></div></div></section>
@@ -495,7 +496,8 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 <div class="dmg" id="dmg" role="dialog" aria-modal="true" aria-labelledby="dmgt" hidden><div>
  <img src="img/icon-192.png" alt="">
  <h2 id="dmgt">L'application a un nouveau site <span class="ar">للتطبيق موقع جديد</span></h2>
- <p>Mêmes cours, mêmes QCM, mêmes vidéos. <span class="ar">نفس الدروس ونفس الأسئلة ونفس الفيديوهات</span></p>
+ <button class="btn vx" id="dmvx" type="button" aria-pressed="false"><i id="dmvb"></i><b id="dmvt">🔊 Écouter le professeur <span class="ar">استمع إلى الأستاذ</span></b></button>
+ <p>Mêmes cours et vidéos, <b>+ 10 propositions Bac 2027</b>. <span class="ar">نفس الدروس والفيديوهات، مع 10 مواضيع مقترحة لباك 2027</span></p>
  <a class="btn main" id="dmgo" href="https://prbowba.github.io/">Aller au nouveau site <span class="ar">الانتقال إلى الموقع الجديد</span></a>
  <button class="btn no" id="dmno" type="button">Rester ici <span class="ar">البقاء هنا</span></button>
  <p class="pt">Sur le nouveau site, appuie sur « Installer » pour avoir la nouvelle icône. Les questions déjà envoyées restent visibles ici. <span class="ar">في الموقع الجديد اضغط « Installer » للحصول على الأيقونة الجديدة. أسئلتك السابقة تبقى ظاهرة هنا.</span></p>
@@ -504,11 +506,11 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
 <script src="chap.js"></script>
 <script>const VIDI={"7d":{"1":[105,1.8],"2":[75,0.9],"3":[96,1.7],"4":[58,0.7],"5":[60,0.7],"6":[56,0.6],"7":[56,1.6],"8":[58,0.9],"9":[58,0.6],"10":[61,0.7],"11":[61,1.0],"12":[75,1.0],"13":[71,1.1],"14":[78,1.2],"15":[61,1.6],"16":[90,1.8],"17":[85,1.9],"18":[98,2.9],"19":[56,0.9],"20":[79,3.0],"21":[59,0.9],"22":[60,0.6],"23":[60,1.0],"24":[89,3.4],"25":[60,1.4],"26":[65,1.1],"27":[62,1.1]},"2as":{"1":[40,0.5],"2":[41,0.7],"3":[39,0.5],"4":[42,0.6],"5":[40,0.8],"6":[39,0.7],"7":[40,0.7],"8":[41,0.5],"9":[41,0.6],"10":[54,0.8]},"3as":{"1":[42,0.4],"2":[39,0.5],"3":[40,0.5],"4":[40,1.2],"5":[42,0.7],"6":[40,0.4],"7":[40,0.5],"8":[41,0.6],"9":[40,0.6],"10":[50,0.7]},"4as":{"1":[40,0.5],"2":[41,0.6],"3":[44,0.5],"4":[51,0.6],"5":[40,0.4],"6":[40,0.5],"7":[41,0.6],"8":[39,0.7],"9":[51,0.7],"10":[42,0.6]},"5e":{"1":[43,0.6],"2":[43,0.7],"3":[43,0.9],"4":[45,0.6],"5":[53,0.6],"6":[40,0.5],"7":[53,0.6],"8":[53,0.6],"9":[42,0.5],"10":[40,0.8],"11":[53,0.8],"12":[41,0.6],"13":[55,0.8]},"6e":{"1":[57,0.9],"2":[59,0.7],"3":[55,0.7],"4":[54,0.7],"5":[58,0.7],"6":[61,0.7],"7":[46,0.7],"8":[55,0.7],"9":[57,0.7],"10":[59,0.8],"11":[57,0.7],"12":[44,0.8],"13":[44,0.5],"14":[44,0.7],"15":[43,0.5],"16":[45,0.7]}};</script>
 <script>const RESI={"2as":{1:1362,2:1413,3:1210,4:1313,5:1025,6:1440,7:1510,8:1342,9:2047,10:1663},"3as":{1:1478,2:1328,3:1139,4:1020,5:1242,6:1243,7:1442,8:1577,9:1309,10:2335},"4as":{1:1466,2:1456,3:1209,4:1255,5:1429,6:1644,7:1512,8:1307,9:2022,10:2388},"5e":{1:1873,2:1781,3:1498,4:1686,5:1866,6:1403,7:1489,8:2110,9:1515,10:1759,11:2062,12:1809,13:2286},"6e":{1:1622,2:2493,3:2257,4:1489,5:3158,6:1796,7:1766,8:1780,9:1739,10:1648,11:1661,12:1684,13:1670,14:2113,15:1795,16:2360},"7d":{1:3403,2:2297,3:2963,4:1633,5:2425,6:2207,7:1587,8:1947,9:2059,10:2196,11:2144,12:4999,13:3668,14:4054,15:2813,16:4829,17:5888,18:2982,19:2082,20:1953,21:2214,22:2017,23:2041,24:3224,25:2560,26:2985,27:2906}}</script>
-<script src="exos.js?v=57"></script>
-<script src="bac.js?v=57"></script>
+<script src="exos.js?v=58"></script>
+<script src="bac.js?v=58"></script>
 <script src="engine.js"></script>
-<script src="aide.js?v=57"></script>
-<script src="devoir.js?v=57"></script>
+<script src="aide.js?v=58"></script>
+<script src="devoir.js?v=58"></script>
 <script src="qb_2as.js"></script>
 <script src="qb_3as.js"></script>
 <script src="qb_4as.js"></script>
@@ -701,7 +703,7 @@ function drawBac(k){
 {const L=()=>Math.min(30,Math.max(14,+store.get("fs7")||18)),A=()=>$("bve").style.setProperty("--fs7",L()+"px");A();$("pdf7").addEventListener("click",e=>{const b=e.target.closest("[data-fs]");if(!b)return;store.set("fs7",Math.min(30,Math.max(14,L()+ +b.dataset.fs)));A()})}
 const P27={x:null,async open(x){
  this.x=x;const h=$("bve");h.innerHTML='<p class="note">Chargement… <span class="ar">جاري التحميل</span></p>';$("pdfa").href=`bac/p27/${x.pdf}`;
- let d;try{const q=await fetch(`bac/p27/${x.id}.json?v=57`);if(!q.ok)throw 0;d=await q.json()}catch(e){if(this.x===x){h.innerHTML='<div class="er7">Le sujet n\'a pas pu être chargé : vérifie ta connexion. <span class="ar">تعذّر التحميل، تحقق من الاتصال.</span><br><button class="btn main" type="button" id="re7" style="margin-top:10px">Réessayer</button></div>';$("re7").onclick=()=>this.open(x)}return}
+ let d;try{const q=await fetch(`bac/p27/${x.id}.json?v=58`);if(!q.ok)throw 0;d=await q.json()}catch(e){if(this.x===x){h.innerHTML='<div class="er7">Le sujet n\'a pas pu être chargé : vérifie ta connexion. <span class="ar">تعذّر التحميل، تحقق من الاتصال.</span><br><button class="btn main" type="button" id="re7" style="margin-top:10px">Réessayer</button></div>';$("re7").onclick=()=>this.open(x)}return}
  if(this.x!==x)return;
  const cl=i=>i<2?"ch7":"ph7";
  h.innerHTML=`<nav class="nav7" aria-label="Parties du sujet"><button type="button" class="qc7" data-to="0">QCM</button>${d.ex.map((e,i)=>`<button type="button" class="${cl(i)}" data-to="${i+1}">Ex. ${i+1}</button>`).join("")}</nav>
@@ -815,8 +817,12 @@ tick();setInterval(tick,1000)})();
  const N="https://prbowba.github.io/",d=document.getElementById("dmg"),go=document.getElementById("dmgo"),no=document.getElementById("dmno");
  const b=document.createElement("a");b.className="dms";b.href=N;b.hidden=true;b.innerHTML='Nouveau site : appuie ici <span class="ar">الموقع الجديد: اضغط هنا</span>';document.body.prepend(b);
  const go2=e=>{e.preventDefault();location.href=N+(location.hash==="#prof"?"":location.hash)};go.onclick=go2;b.onclick=go2;
+ const vx=document.getElementById("dmvx"),vb=document.getElementById("dmvb"),vt=document.getElementById("dmvt"),T0=vt.innerHTML,au=new Audio();au.preload="none";au.src="audio/voix.mp3";
+ const lab=()=>{const p=!au.paused;vx.setAttribute("aria-pressed",p);vt.innerHTML=p?'⏸ Pause <span class="ar">إيقاف</span>':T0};
+ vx.onclick=()=>{if(au.paused)au.play().then(lab).catch(()=>{vx.hidden=true});else au.pause()};
+ au.onpause=lab;au.onended=()=>{lab();vb.style.width=0};au.ontimeupdate=()=>{vb.style.width=(100*au.currentTime/(au.duration||1))+"%"};au.onerror=()=>{vx.hidden=true};
  let t=0;try{t=+localStorage.getItem("nsite")||0}catch(e){}
- no.onclick=()=>{d.hidden=true;b.hidden=false;try{localStorage.setItem("nsite",Date.now())}catch(e){}};
+ no.onclick=()=>{au.pause();d.hidden=true;b.hidden=false;try{localStorage.setItem("nsite",Date.now())}catch(e){}};
  if(Date.now()-t<2*864e5){b.hidden=false;return}
  setTimeout(()=>{d.hidden=false;go.focus()},document.getElementById("splash")?2600:300);
 })();
