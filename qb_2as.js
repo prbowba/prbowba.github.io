@@ -1,0 +1,272 @@
+Q["2as"] = [
+// 1 Mélanges et corps purs
+chap([
+["Un mélange homogène est un mélange dont :","on ne distingue pas les constituants à l'œil nu","on distingue au moins deux constituants","il n'y a qu'un seul constituant","les constituants sont solides"],
+["L'eau boueuse est :","un mélange hétérogène","un mélange homogène","un corps pur","un gaz"],
+["L'eau sucrée (sucre totalement dissous) est :","un mélange homogène","un mélange hétérogène","un corps pur","un mélange de deux liquides non miscibles"],
+["L'eau distillée est :","un corps pur","un mélange homogène","un mélange hétérogène","une solution salée"],
+["L'eau et l'huile sont :","non miscibles","miscibles","des corps purs identiques","des gaz"],
+["Dans un mélange eau + huile au repos, l'huile se place :","au-dessus de l'eau","au fond","au milieu de l'eau","elle se dissout"],
+["L'eau et l'alcool sont :","miscibles","non miscibles","deux solides","impossibles à mélanger"],
+["L'eau pure bout (pression normale) à :","100 °C","0 °C","78 °C","50 °C"],
+["L'eau pure fond (glace) à :","0 °C","100 °C","−10 °C","4 °C"],
+["Un corps pur se reconnaît à :","ses températures de fusion et d'ébullition fixes","sa couleur","son odeur","son volume"],
+["Le gaz le plus abondant dans l'air est :","le diazote","le dioxygène","le dioxyde de carbone","la vapeur d'eau"],
+["Le pourcentage de dioxygène dans l'air est environ :","21 %","78 %","1 %","50 %"],
+["L'eau de mer est :","un mélange","un corps pur","de l'eau distillée","un gaz"],
+["L'air est :","un mélange homogène de gaz","un corps pur","un mélange hétérogène","un liquide"],
+["Une eau minérale contient :","des sels minéraux dissous","uniquement de l'eau","de l'huile","du sable"],
+["Le lait est :","un mélange","un corps pur","un gaz","de l'eau distillée"],
+["L'eau salée bout :","au-dessus de 100 °C","à 100 °C exactement","à 0 °C","à 78 °C"],
+["L'alcool pur bout à environ :","78 °C","100 °C","0 °C","150 °C"]
+],[
+()=>{const V=ri(20,400,5);return N(`Quel volume de dioxygène contient un volume de ${fx(V)} L d'air (21 % de dioxygène) ?`,0.21*V,"L",[0.78*V,V/21,0.021*V])},
+()=>{const V=ri(20,400,5);return N(`Quel volume de diazote contient un volume de ${fx(V)} L d'air (78 % de diazote) ?`,0.78*V,"L",[0.21*V,V/78,0.078*V])},
+()=>{const ms=ri(5,60),me=ri(100,400,10);return N(`On dissout ${ms} g de sel dans ${me} g d'eau. Quel est le pourcentage en masse du sel dans le mélange ?`,100*ms/(ms+me),"%",[100*ms/me,100*me/(ms+me),ms/(ms+me)])},
+()=>{const p=ri(2,40),m=ri(100,1000,50);return N(`Une boisson contient ${p} % de sucre (en masse). Quelle masse de sucre y a-t-il dans ${m} g de boisson ?`,p*m/100,"g",[m/p,p*m/10,m-p*m/100])},
+()=>{const p=ri(2,50);return N(`Dans un diagramme circulaire, un constituant représente ${p} % du total. Quel est l'angle de son secteur ?`,3.6*p,"°",[p,360/p,1.8*p])},
+()=>{const a=ri(10,300,5);return N(`Dans un diagramme circulaire, le secteur d'un constituant a un angle de ${a}°. Quel pourcentage représente-t-il ?`,a/3.6,"%",[a/36,a,360/a])},
+()=>{const v1=ri(10,200,5),v2=ri(10,200,5);return N(`On verse ${v1} mL d'eau et ${v2} mL d'huile dans une éprouvette. Quel est le volume total ?`,v1+v2,"mL",[Math.abs(v1-v2),v1*v2/100,v1])},
+()=>{const L=ri(4,12),l=ri(3,10),h=ri(2,4,0.5),V=L*l*h;return N(`Une salle mesure ${L} m × ${l} m × ${fx(h)} m. Quel volume de dioxygène contient-elle (21 %) ?`,0.21*V,"m³",[V,0.78*V,0.21*L*l])}
+]),
+// 2 Séparation
+chap([
+["Pour séparer l'eau et le sable, on peut utiliser :","la filtration","l'évaporation seule","la distillation du sable","l'aimantation"],
+["Le liquide obtenu après filtration s'appelle :","le filtrat","le résidu","le distillat","le décantat"],
+["Ce qui reste sur le papier filtre s'appelle :","le résidu","le filtrat","le distillat","la vapeur"],
+["Pour séparer deux liquides non miscibles, on utilise :","une ampoule à décanter","un papier filtre","un aimant","un thermomètre"],
+["Pour récupérer le sel dissous dans l'eau, on réalise :","une évaporation","une filtration","une décantation","un tamisage"],
+["Pour obtenir de l'eau pure à partir d'eau salée, on réalise :","une distillation","une filtration","une décantation","un tamisage"],
+["Dans une distillation, le rôle du réfrigérant est de :","refroidir la vapeur pour la liquéfier","chauffer le mélange","filtrer le mélange","dissoudre le sel"],
+["Le liquide recueilli lors d'une distillation est :","le distillat","le filtrat","le résidu","le surnageant"],
+["La filtration ne permet pas de séparer :","un solide dissous de l'eau","le sable de l'eau","la boue de l'eau","des grains de l'eau"],
+["Pour séparer de la limaille de fer du sable, on utilise :","un aimant","une filtration","une distillation","une évaporation"],
+["La première étape du traitement de l'eau est :","le dégrillage","la désinfection","la distillation","l'évaporation"],
+["L'étape qui tue les microbes dans le traitement de l'eau est :","la désinfection (chlore)","la décantation","le dégrillage","la filtration"],
+["Une eau limpide :","n'est pas forcément potable","est toujours potable","est toujours salée","est toujours un corps pur"],
+["La décantation consiste à :","laisser reposer pour que les particules tombent au fond","chauffer jusqu'à ébullition","faire passer à travers un filtre","refroidir une vapeur"],
+["Dans les marais salants, le sel est obtenu par :","évaporation de l'eau de mer","filtration de l'eau de mer","distillation du sel","décantation du sel"],
+["Après distillation d'eau colorée, le distillat est :","incolore","de la même couleur","plus coloré","noir"]
+],[
+()=>{const c=ri(20,40),V=ri(0.5,20,0.5);return N(`L'eau de mer contient ${c} g de sel par litre. Quelle masse de sel obtient-on par évaporation de ${fx(V)} L ?`,c*V,"g",[c/V,V/c*1000,c*V*10])},
+()=>{const c=ri(25,40),m=ri(1,20);return N(`L'eau de mer contient ${c} g de sel par litre. Quel volume faut-il évaporer pour obtenir ${m} kg de sel ?`,1000*m/c,"L",[m*c,m/c,100*m/c])},
+()=>{const V=ri(100,500,10),Vf=V-ri(5,40);return N(`On filtre ${V} mL d'eau boueuse et on recueille ${Vf} mL de filtrat. Quel pourcentage du volume a été recueilli ?`,100*Vf/V,"%",[100*(V-Vf)/V,Vf/V,100*V/Vf])},
+()=>{const m=ri(2,30),V=ri(50,500,10),v=ri(10,100,5);return N(`Une eau sucrée contient ${m} g de sucre dans ${V} mL. Quelle masse de sucre contiennent ${v} mL de cette eau ?`,m*v/V,"g",[m*V/v,m,V/(m*v)])},
+()=>{const L=ri(10,40),l=ri(5,20),e=ri(2,10),c=ri(30,40),V=L*l*e/100*1000;return N(`Un bassin de ${L} m × ${l} m est rempli d'eau de mer sur ${e} cm. L'eau de mer contient ${c} g de sel par litre. Quelle masse de sel récolte-t-on ?`,V*c/1000,"kg",[V*c,V*c/100000,L*l*e*c/1000])},
+()=>{const v1=ri(20,200,5),v2=ri(20,200,5);return N(`Un mélange contient ${v1} mL d'huile et ${v2} mL d'eau. Quelle fraction (en %) du volume total occupe l'huile ?`,100*v1/(v1+v2),"%",[100*v2/(v1+v2),100*v1/v2,v1/(v1+v2)])}
+]),
+// 3 Circuit électrique simple
+chap([
+["Pour qu'un courant circule, le circuit doit être :","fermé","ouvert","sans générateur","coupé"],
+["À l'extérieur du générateur, le courant va :","de la borne + vers la borne −","de la borne − vers la borne +","dans les deux sens","nulle part"],
+["Une diode montée dans le sens passant :","laisse passer le courant","bloque le courant","inverse le courant","produit le courant"],
+["Une diode montée dans le sens bloqué :","empêche le passage du courant","laisse passer le courant","grille","fait briller la lampe plus fort"],
+["Une lampe dont les bornes sont reliées par un fil :","est court-circuitée et s'éteint","brille plus fort","grille aussitôt","n'est pas concernée"],
+["Le court-circuit d'une pile est dangereux car :","le courant devient très intense et chauffe","le courant s'annule","la pile se recharge","la lampe brille trop"],
+["Dans un circuit, le générateur est :","la pile","la lampe","le moteur","l'interrupteur"],
+["La lampe, le moteur et la DEL sont :","des récepteurs","des générateurs","des interrupteurs","des conducteurs seulement"],
+["Si l'on inverse les bornes de la pile, un moteur :","tourne dans l'autre sens","s'arrête toujours","tourne plus vite","brûle"],
+["Si l'on inverse les bornes de la pile, une lampe :","brille de la même façon","s'éteint","grille","clignote"],
+["Le symbole d'une pile comporte :","un grand trait (+) et un petit trait épais (−)","un cercle avec une croix","un cercle avec la lettre M","un triangle et un trait"],
+["Le symbole d'une lampe est :","un cercle avec une croix","un cercle avec la lettre M","un rectangle","un triangle"],
+["DEL signifie :","diode électroluminescente","dipôle électrique linéaire","double électrode lumineuse","diode en ligne"],
+["Une lampe grillée dans un circuit simple :","ouvre le circuit","ferme le circuit","augmente le courant","n'a aucun effet"],
+["Un interrupteur ouvert :","empêche le passage du courant","laisse passer le courant","produit le courant","inverse le courant"],
+["Un montage « ET » de deux interrupteurs en série fait briller la lampe si :","les deux interrupteurs sont fermés","un seul interrupteur est fermé","les deux sont ouverts","jamais"]
+],[
+()=>{const h=ri(2,10),j=ri(5,60,5);return N(`Une pile permet d'allumer une lampe pendant ${h} heures. On l'utilise ${j} minutes par jour. Pendant combien de jours fonctionnera-t-elle ?`,60*h/j,"jours",[h*j/60,h*60*j,h/j])},
+()=>{const h=ri(2,12),hd=ri(8,20),md=pick([0,15,30,45]),t=(hd*60+md+h*60)%(24*60);const s=x=>`${Math.floor(x/60)} h ${String(x%60).padStart(2,"0")}`;return T(`Une pile allume une lampe pendant ${h} h. On oublie la lampe allumée à ${s(hd*60+md)}. À quelle heure s'éteint-elle ?`,s(t),[s((t+60)%1440),s((t+1380)%1440),s((hd*60+md+h*60+30)%1440)])},
+()=>{const n=ri(2,6),k=ri(1,n-1);return N(`Dans un circuit série de ${n} lampes, on court-circuite ${k} lampe(s). Combien de lampes restent allumées ?`,n-k,"",[k,n,0])},
+()=>{const a=pick(["fermé","ouvert"]),b=pick(["fermé","ouvert"]);return T(`Deux interrupteurs K₁ et K₂ sont en série avec une lampe. K₁ est ${a}, K₂ est ${b}. La lampe :`,a==="fermé"&&b==="fermé"?"brille":"ne brille pas",a==="fermé"&&b==="fermé"?["ne brille pas","grille","clignote"]:["brille","grille","brille faiblement"])},
+()=>{const p=pick(["passant","bloqué"]),k=pick(["fermé","ouvert"]);const ok=p==="passant"&&k==="fermé";return T(`Une pile, un interrupteur ${k} et une diode dans le sens ${p} sont en série avec une lampe. La lampe :`,ok?"brille":"ne brille pas",ok?["ne brille pas","grille","s'allume puis s'éteint"]:["brille","brille faiblement","grille"])},
+()=>{const n=ri(2,8),u=pick([1.5,4.5,9]);return N(`On place en série ${n} piles identiques de ${fx(u)} V. Quelle tension totale obtient-on ?`,u*n,"V",[u,u/n,u+n])},
+()=>{const n=ri(2,8),m=ri(1,6),k=ri(0,Math.min(n,4));return N(`Un circuit série comporte ${n} lampes et ${m} moteur(s). ${k} lampe(s) sont court-circuitées. Combien de récepteurs fonctionnent encore ?`,n+m-k,"",[n+m,n-k,m])},
+()=>{const p=ri(5,60),j=ri(2,30);return N(`Une lampe de poche consomme ${p} % de l'énergie de sa pile chaque jour d'utilisation. Quel pourcentage reste après ${Math.min(j,Math.floor(100/p))} jours ?`,100-p*Math.min(j,Math.floor(100/p)),"%",[p*Math.min(j,Math.floor(100/p)),100-p,100/p])},
+()=>{const a=pick(["fermé","ouvert"]),b=pick(["fermé","ouvert"]),c=pick(["sens passant","sens bloqué"]),d=pick(["n'est pas","est"]);const ok=a==="fermé"&&b==="fermé"&&c==="sens passant"&&d==="n'est pas";return T(`Circuit série : pile, K₁ ${a}, K₂ ${b}, diode dans le ${c}, lampe L qui ${d} court-circuitée. La lampe L :`,ok?"brille":"ne brille pas",ok?["ne brille pas","grille","brille faiblement"]:["brille","grille","brille plus fort"])}
+]),
+// 4 Conducteurs et isolants
+chap([
+["Les métaux sont :","conducteurs","isolants","ni conducteurs ni isolants","dangereux uniquement"],
+["Le plastique est :","isolant","conducteur","un métal","un générateur"],
+["La mine de crayon (graphite) est :","conductrice","isolante","un métal","un gaz"],
+["Le verre est :","isolant","conducteur","un métal","un générateur"],
+["L'eau salée est :","conductrice","isolante","un corps pur","un métal"],
+["Le corps humain est :","conducteur","isolant","parfaitement isolant","un générateur"],
+["L'âme d'un fil électrique est en :","cuivre","plastique","caoutchouc","verre"],
+["La gaine d'un fil électrique est en :","plastique (isolant)","cuivre","fer","graphite"],
+["La tension du secteur en Mauritanie est :","220 V","4,5 V","1,5 V","12 V"],
+["Le passage du courant dans le corps humain s'appelle :","l'électrisation","l'électrolyse","l'aimantation","l'évaporation"],
+["Une électrisation mortelle s'appelle :","une électrocution","une électrolyse","une isolation","une conduction"],
+["Avant de secourir une personne électrisée, il faut :","couper le courant","la toucher directement","verser de l'eau","appeler sans rien faire"],
+["Les mains mouillées rendent le corps :","plus conducteur, donc plus en danger","isolant","sans danger","plus lourd"],
+["Les isolateurs des pylônes sont en :","verre ou porcelaine","cuivre","aluminium","fer"],
+["Une pile de 4,5 V est :","sans danger pour l'homme","mortelle","aussi dangereuse que le secteur","interdite"],
+["Pour tester un matériau, on le place dans un circuit avec une lampe : si la lampe brille, le matériau est :","conducteur","isolant","un générateur","grillé"],
+["Le bois sec est :","isolant","conducteur","un métal","un générateur"],
+["L'interrupteur d'une installation domestique doit être placé sur :","la phase","le neutre","la terre","n'importe quel fil"]
+],[
+()=>{const d=ri(1,4,0.5),e=ri(0.5,2,0.5);return N(`Un fil de cuivre de diamètre ${fx(d)} mm est entouré d'une gaine de plastique d'épaisseur ${fx(e)} mm. Quel est le diamètre extérieur ?`,d+2*e,"mm",[d+e,d*e,2*d+e])},
+()=>{const n=ri(10,60),l=ri(5,30);return N(`Une guirlande compte ${n} lampes en série, séparées par ${l} cm de fil. Quelle longueur de fil entre la première et la dernière lampe ?`,(n-1)*l,"cm",[n*l,(n+1)*l,n+l])},
+()=>{const t=ri(10,30),r=pick([2,3,4]);return N(`La tige d'un tournevis mesure ${t} cm et le manche est ${r} fois plus court. Quelle est la longueur totale ?`,t+t/r,"cm",[t*r,t+r,t-t/r])},
+()=>{const h=ri(15,60,5);return N(`On recommande de rester à une distance au moins égale à la hauteur d'un pylône électrique de ${h} m. Distance minimale :`,h,"m",[h/2,2*h,h+10])},
+()=>{const m=pick(["une clé en fer","une règle en plastique","une pièce de monnaie","une gomme","un clou","un verre","une feuille d'aluminium","un bâton de bois sec","une mine de crayon","un élastique en caoutchouc"]);const c=["une clé en fer","une pièce de monnaie","un clou","une feuille d'aluminium","une mine de crayon"].includes(m);return T(`On place ${m} entre les pinces d'un circuit test (pile + lampe). La lampe :`,c?"brille : l'objet est conducteur":"ne brille pas : l'objet est isolant",c?["ne brille pas : l'objet est isolant","grille","brille : l'objet est isolant"]:["brille : l'objet est conducteur","grille","ne brille pas : l'objet est conducteur"])}
+]),
+// 5 Série et dérivation
+chap([
+["Dans un circuit série, le courant a :","un seul chemin","plusieurs chemins","aucun chemin","deux sens"],
+["En série, si une lampe est dévissée :","toutes les lampes s'éteignent","les autres brillent plus","rien ne change","seule cette lampe s'éteint"],
+["Un nœud est un point où se rejoignent :","au moins trois fils","deux fils","un seul fil","quatre lampes"],
+["Deux dipôles en dérivation sont reliés :","aux deux mêmes nœuds","par un seul fil","à la même lampe","à aucun nœud"],
+["En dérivation, si une lampe est dévissée :","les autres continuent à briller","toutes s'éteignent","la pile s'arrête","les autres grillent"],
+["Dans une maison, les appareils sont branchés :","en dérivation","en série","en court-circuit","sans fils"],
+["Un interrupteur dans la branche principale commande :","tout le circuit","une seule lampe","rien","seulement la pile"],
+["Un interrupteur dans une branche dérivée commande :","seulement la lampe de sa branche","tout le circuit","toutes les lampes","la pile"],
+["Plus on ajoute de lampes en série :","moins elles brillent","plus elles brillent","l'éclat ne change pas","elles grillent"],
+["Des lampes identiques en dérivation sur une pile brillent :","comme une lampe seule sur cette pile","moins qu'une lampe seule","plus qu'une lampe seule","pas du tout"],
+["La branche principale contient :","le générateur","toutes les lampes","aucun dipôle","seulement les nœuds"],
+["Un circuit sans nœud est un circuit :","en série","en dérivation","ouvert","court-circuité"],
+["L'ordre des dipôles dans un circuit série :","n'a pas d'importance","change l'éclat","inverse le courant","grille les lampes"],
+["Une guirlande en série dont une lampe grille :","s'éteint entièrement","reste allumée","brille plus fort","clignote"]
+],[
+()=>{const n=ri(2,8);return N(`${n} lampes sont branchées en dérivation sur une pile. Combien de nœuds principaux (points de jonction) relient leurs bornes ?`,2,"",[n,n-1,2*n])},
+()=>{const n=ri(3,9),k=ri(1,n-1);return N(`${n} lampes sont en dérivation, toutes allumées. On en dévisse ${k}. Combien restent allumées ?`,n-k,"",[0,k,n])},
+()=>{const n=ri(3,9),k=ri(1,n-1);return N(`${n} lampes sont en série, toutes allumées. On en dévisse ${k}. Combien restent allumées ?`,0,"",[n-k,k,n])},
+()=>{const n=ri(10,60),U=220;return N(`Une guirlande de ${n} lampes identiques en série est branchée sur 220 V. Quelle tension reçoit chaque lampe ?`,U/n,"V",[U,U*n,U/(n-1)])},
+()=>{const n=ri(3,8),l=ri(8,20);return N(`On branche ${n} lampes en dérivation ; chaque fil de liaison entre deux lampes voisines mesure ${l} cm (en haut et en bas). Longueur totale de ces fils :`,2*(n-1)*l,"cm",[(n-1)*l,2*n*l,n*l])},
+()=>{const a=ri(2,9),b=ri(2,9);return N(`Une installation compte ${a+b} lampes en dérivation : K₁ commande ${a} lampes et K₂ les ${b} autres. On ouvre K₂. Combien de lampes restent allumées ?`,a,"",[b,a+b,0])},
+()=>{const n=ri(2,9),s=ri(1,6),k=ri(1,n-1);return N(`Un circuit comporte ${s} lampe(s) en série dans la branche principale et ${n} lampes en dérivation. On dévisse ${k} lampe(s) en dérivation (pas toutes). Combien de lampes restent allumées ?`,k<n?s+n-k:0,"",[s+n,n-k,s])},
+()=>{const n=ri(2,12),m=ri(2,12);return N(`Une maison a ${n} lampes et ${m} prises, toutes en dérivation sur le secteur. Combien de branches dérivées compte l'installation ?`,n+m,"",[n*m,n+m+1,Math.max(n,m)])},
+()=>{const n=ri(2,9),k=ri(1,n-1),c=ri(2,9),d=ri(1,c-1);return N(`Une salle a ${n} lampes commandées par K₁ et ${c} lampes commandées par K₂ (toutes les lampes en dérivation). On dévisse ${k} lampe(s) de K₁ et ${d} lampe(s) de K₂, K₁ et K₂ fermés. Combien restent allumées ?`,n-k+c-d,"",[n+c,k+d,n-k])},
+()=>{const U=pick([110,220,230]),n=ri(5,50);return N(`Une guirlande de ${n} lampes identiques en série est branchée sur ${U} V. Tension aux bornes de chaque lampe :`,U/n,"V",[U,U*n,U-n])}
+]),
+// 6 Intensité
+chap([
+["L'unité de l'intensité du courant est :","l'ampère (A)","le volt (V)","le watt (W)","le newton (N)"],
+["L'intensité se mesure avec :","un ampèremètre","un voltmètre","un dynamomètre","un thermomètre"],
+["L'ampèremètre se branche :","en série","en dérivation","aux bornes de la pile","n'importe comment"],
+["Le courant doit entrer dans l'ampèremètre par la borne :","A (ou mA)","COM","V","+ de la lampe"],
+["On commence une mesure avec :","le plus grand calibre","le plus petit calibre","n'importe quel calibre","le calibre 0"],
+["Dans un circuit série, l'intensité :","est la même en tout point","diminue après chaque lampe","augmente après chaque lampe","est nulle"],
+["La loi des nœuds s'écrit (nœud où I arrive et I₁, I₂ repartent) :","I = I₁ + I₂","I = I₁ − I₂","I = I₁ × I₂","I₁ = I + I₂"],
+["1 A est égal à :","1 000 mA","100 mA","10 mA","0,001 mA"],
+["Un ampèremètre numérique branché à l'envers affiche :","une valeur négative","zéro toujours","une erreur grave","une valeur doublée"],
+["Ajouter des lampes en série fait :","diminuer l'intensité","augmenter l'intensité","ne change pas l'intensité","annuler la tension"],
+["Le meilleur calibre est :","le plus petit calibre supérieur à la valeur mesurée","le plus grand calibre","le plus petit calibre","un calibre inférieur à la valeur"],
+["En dérivation, l'intensité dans la branche principale est :","la somme des intensités des branches","égale à chaque intensité de branche","plus petite que chaque branche","nulle"]
+],[
+()=>{const I=ri(0.01,5,0.01);return N(`Convertir ${fx(I)} A en mA :`,I*1000,"mA",[I*100,I/1000,I*10])},
+()=>{const I=ri(5,4000,5);return N(`Convertir ${fx(I)} mA en A :`,I/1000,"A",[I/100,I*1000,I/10])},
+()=>{const I=ri(0.3,2,0.05),I1=+(I*ri(0.2,0.8,0.05)).toFixed(2);return N(`Au nœud A arrive I = ${fx(I)} A ; la branche 1 reçoit I₁ = ${fx(I1)} A. Calculer I₂.`,I-I1,"A",[I+I1,I1,I/2])},
+()=>{const a=ri(50,400,10),b=ri(50,400,10),c=ri(50,400,10);return N(`Trois lampes en dérivation sont traversées par ${a} mA, ${b} mA et ${c} mA. Intensité dans la branche principale :`,a+b+c,"mA",[Math.max(a,b,c),(a+b+c)/3,a+b])},
+()=>{const I=ri(0.1,1.5,0.05);return N(`Dans un circuit série, l'ampèremètre placé avant les lampes indique ${fx(I)} A. Qu'indique un ampèremètre placé après les lampes ?`,I,"A",[I/2,2*I,0])},
+()=>{const I=ri(0.2,1.2,0.1),n=pick([2,3,4]);return N(`${n} lampes identiques en dérivation ; la branche principale est traversée par ${fx(I)} A. Intensité dans chaque lampe :`,I/n,"A",[I,I*n,I-n/10])},
+()=>{const k=ri(5,95),C=pick([1,3,10]),D=100;return N(`Un ampèremètre à aiguille a ${D} divisions ; calibre ${C} A ; l'aiguille indique ${k} divisions. Intensité mesurée :`,k*C/D,"A",[k*D/C,k/C,k*C])},
+()=>{const k=ri(5,95);return N(`L'échelle d'un ampèremètre (100 divisions) occupe un demi-cercle de 180°. De quel angle tourne l'aiguille pour ${k} divisions ?`,1.8*k,"°",[k,3.6*k,180-1.8*k])},
+()=>{const n0=ri(1,3),I0=ri(120,480,60),n=n0+ri(1,4);return N(`Dans un circuit série, avec ${n0} lampe(s) identique(s) l'intensité vaut ${I0} mA et le produit n × I reste constant. Intensité avec ${n} lampes :`,n0*I0/n,"mA",[I0*n/n0,I0-n,I0/n])}
+]),
+// 7 Tension
+chap([
+["L'unité de la tension électrique est :","le volt (V)","l'ampère (A)","le newton (N)","le gramme (g)"],
+["La tension se mesure avec :","un voltmètre","un ampèremètre","un dynamomètre","une balance"],
+["Le voltmètre se branche :","en dérivation","en série","dans la branche principale seulement","à la place de la pile"],
+["La tension aux bornes d'un fil de connexion est :","nulle","égale à celle de la pile","très grande","négative"],
+["La tension aux bornes d'un interrupteur fermé est :","nulle","égale à la tension de la pile","infinie","variable"],
+["La tension aux bornes d'un interrupteur ouvert est :","égale à la tension du générateur","nulle","très faible","négative"],
+["En série, la loi d'additivité s'écrit :","U_G = U₁ + U₂","U_G = U₁ = U₂","U_G = U₁ × U₂","U₁ = U_G + U₂"],
+["En dérivation, les tensions :","sont égales","s'ajoutent","s'annulent","se divisent"],
+["Une lampe qui reçoit plus que sa tension nominale :","brille trop et risque de griller","brille faiblement","ne brille pas","brille normalement"],
+["Une lampe qui reçoit moins que sa tension nominale :","brille faiblement","grille","brille trop","brille normalement"],
+["1 kV est égal à :","1 000 V","100 V","10 V","0,001 V"],
+["Une pile possède une tension entre ses bornes :","même si elle n'est branchée à rien","seulement dans un circuit fermé","seulement avec une lampe","jamais"],
+["La borne COM du voltmètre est reliée du côté :","de la borne − du générateur","de la borne + du générateur","de la lampe seulement","n'importe où"]
+],[
+()=>{const U=pick([4.5,6,9,12]),U1=+(U*ri(0.2,0.8,0.05)).toFixed(1);return N(`Une pile de ${fx(U)} V alimente deux récepteurs en série. Tension aux bornes du premier : ${fx(U1)} V. Tension aux bornes du second :`,U-U1,"V",[U+U1,U1,U])},
+()=>{const U=pick([4.5,6,9,12]);return N(`Deux lampes en dérivation sont branchées sur une pile de ${fx(U)} V. Tension aux bornes de chaque lampe :`,U,"V",[U/2,2*U,0])},
+()=>{const U=pick([12,9,24]),a=ri(1,4,0.5),b=ri(1,4,0.5);return N(`Trois lampes en série sur ${U} V : U₁ = ${fx(a)} V et U₂ = ${fx(b)} V. Calculer U₃.`,U-a-b,"V",[U-a,a+b,U/3])},
+()=>{const U=ri(100,9000,50);return N(`Convertir ${fx(U)} mV en V :`,U/1000,"V",[U/100,U*1000,U/10])},
+()=>{const k=ri(1,30),C=pick([3,10,30]);return N(`Un voltmètre à aiguille a 30 divisions ; calibre ${C} V ; l'aiguille indique ${k} divisions. Tension mesurée :`,k*C/30,"V",[k*30/C,k/C,k*C])},
+()=>{const Un=pick([1.5,2,3,6]),n=ri(2,6),U=Un*n;return N(`Combien de lampes de tension nominale ${fx(Un)} V faut-il placer en série sur ${fx(U)} V pour qu'elles brillent normalement ?`,n,"",[n+1,n-1,U*Un])},
+()=>{const U=pick([6,9,12]),Ud=pick([1.8,2,2.2]);return N(`Une DEL passante (${fx(Ud)} V) est en série avec un résistor sur une pile de ${U} V. Tension aux bornes du résistor :`,U-Ud,"V",[U+Ud,Ud,U])},
+()=>{const U=pick([6,9,12]),a=ri(1,U-1,0.5);return N(`Dans un circuit (pile ${U} V), une lampe L₁ est dans la branche principale avec U₁ = ${fx(a)} V ; L₂ et L₃ sont en dérivation. Tension aux bornes de L₃ :`,U-a,"V",[a,U,(U-a)/2])},
+()=>{const k=ri(1,29);return N(`L'échelle d'un voltmètre (30 divisions) occupe 180°. De quel angle tourne l'aiguille pour ${k} divisions ?`,6*k,"°",[k,3*k,180-6*k])},
+()=>{const U=ri(0.05,50,0.05);return N(`Convertir ${fx(U)} V en mV :`,U*1000,"mV",[U*100,U/1000,U*10])},
+()=>{const U=ri(1,400);return N(`Convertir ${U} kV en V :`,U*1000,"V",[U*100,U/1000,U*10])},
+()=>{const n=ri(2,8),u=ri(1,12,0.5);return N(`${n} lampes identiques sont en série ; chacune a ${fx(u)} V à ses bornes. Tension du générateur :`,n*u,"V",[u,u/n,n+u])},
+()=>{const U=pick([3,4.5,6,9,12,24]),n=ri(2,6);return N(`${n} lampes identiques sont en série sur un générateur de ${fx(U)} V. Tension aux bornes de chacune :`,U/n,"V",[U,U*n,U-n])}
+]),
+// 8 Notion de force
+chap([
+["L'unité de la force est :","le newton (N)","le kilogramme (kg)","le volt (V)","le mètre (m)"],
+["On mesure l'intensité d'une force avec :","un dynamomètre","une balance","un ampèremètre","une règle"],
+["L'attraction d'un clou par un aimant est une action :","à distance","de contact","répartie","sans effet"],
+["Un pied qui frappe un ballon exerce une action :","de contact","à distance","nulle","électrique"],
+["Le vent sur une voile est une action :","de contact répartie","à distance","de contact localisée","nulle"],
+["Les caractéristiques d'une force sont :","point d'application, droite d'action, sens, intensité","masse, volume, couleur, forme","vitesse, temps, distance, sens","tension, intensité, résistance, puissance"],
+["Le poids d'un objet est dirigé :","verticalement vers le bas","verticalement vers le haut","horizontalement","dans n'importe quelle direction"],
+["Le poids s'applique au :","centre de gravité G","point de contact avec le sol","sommet de l'objet","centre de la Terre"],
+["La relation entre poids et masse est :","P = m × g","P = m + g","P = m / g","P = g / m"],
+["Sur Terre, g vaut environ :","10 N/kg","1 N/kg","100 N/kg","1,6 N/kg"],
+["Une action mécanique peut :","mettre en mouvement, modifier le mouvement ou déformer","seulement chauffer","seulement éclairer","seulement produire du courant"],
+["Pour un objet posé sur une table horizontale, le poids et l'action de la table ont :","la même droite d'action et des sens opposés","le même sens","des droites perpendiculaires","aucune relation"],
+["Un ressort de dynamomètre s'allonge :","proportionnellement à la force (dans sa limite)","toujours de 1 cm","sans rapport avec la force","seulement pour les masses lourdes"],
+["La masse d'un objet sur la Lune :","est la même que sur Terre","est 6 fois plus petite","est nulle","est plus grande"]
+],[
+()=>{const m=ri(0.1,80,0.1);return N(`Quel est le poids d'un objet de masse ${fx(m)} kg (g = 10 N/kg) ?`,10*m,"N",[m/10,m,m+10])},
+()=>{const P=ri(1,800,1);return N(`Un objet pèse ${fx(P)} N (g = 10 N/kg). Quelle est sa masse ?`,P/10,"kg",[10*P,P,P/100])},
+()=>{const m=ri(50,2000,50);return N(`Quel est le poids d'un objet de ${m} g (g = 10 N/kg) ?`,m/100,"N",[m*10,m/10,m/1000])},
+()=>{const F=ri(2,100,2),e=pick([1,2,5,10]);return N(`Une force de ${F} N est représentée à l'échelle 1 cm pour ${e} N. Longueur du vecteur :`,F/e,"cm",[F*e,e/F,F/(2*e)])},
+()=>{const L=ri(1,8,0.5),e=pick([2,5,10,20]);return N(`Un vecteur force mesure ${fx(L)} cm à l'échelle 1 cm pour ${e} N. Intensité de la force :`,L*e,"N",[L/e,e/L,L+e])},
+()=>{const k=ri(1,5,0.5),F=ri(1,8,0.5);return N(`Un ressort s'allonge de ${fx(k)} cm par newton. Allongement pour une force de ${fx(F)} N :`,k*F,"cm",[F/k,k+F,k/F])},
+()=>{const k=ri(1,4,0.5),x=ri(2,12,0.5);return N(`Un ressort s'allonge de ${fx(k)} cm par newton. Il s'allonge de ${fx(x)} cm. Force exercée :`,x/k,"N",[x*k,k/x,x-k])},
+()=>{const a=ri(10,80,5);return N(`Deux câbles font chacun un angle de ${a}° avec l'axe d'un bateau, de part et d'autre. Angle entre les deux câbles :`,2*a,"°",[a,180-2*a,90-a])},
+()=>{const Pt=ri(6,120,6);return N(`Un objet pèse ${Pt} N sur Terre ; sur la Lune son poids est 6 fois plus petit. Poids sur la Lune :`,Pt/6,"N",[Pt*6,Pt,Pt-6])}
+]),
+// 9 Sources de lumière et propagation
+chap([
+["Une année-lumière est :", "la distance parcourue par la lumière dans le vide en un an", "la durée d'une année", "la vitesse de la lumière", "l'âge d'une étoile"],
+["Une source primaire de lumière :","produit sa propre lumière","renvoie la lumière reçue","n'émet aucune lumière","absorbe toute la lumière"],
+["La Lune est :","un objet diffusant","une source primaire","une étoile","un récepteur"],
+["Le Soleil est :","une source primaire","un objet diffusant","une planète","un récepteur"],
+["Pour voir un objet, il faut que :","la lumière issue de l'objet entre dans l'œil","l'œil envoie de la lumière vers l'objet","l'objet soit dans le noir","l'objet soit chaud"],
+["Le papier calque est un milieu :","translucide","transparent","opaque","diffusant primaire"],
+["Le carton est un milieu :","opaque","transparent","translucide","lumineux"],
+["L'eau claire est un milieu :","transparent","opaque","translucide","diffusant"],
+["Dans un milieu transparent et homogène, la lumière se propage :","en ligne droite","en zigzag","en cercle","au hasard"],
+["Un faisceau dont les rayons s'écartent est :","divergent","convergent","parallèle","rectiligne"],
+["Un faisceau dont les rayons se rapprochent est :","convergent","divergent","parallèle","opaque"],
+["La vitesse de la lumière dans le vide vaut environ :","300 000 km/s","300 km/s","340 m/s","3 000 km/h"],
+["L'image donnée par une chambre noire est :","renversée","droite","toujours plus grande que l'objet","colorée autrement"],
+["Le récepteur de lumière de notre corps est :","l'œil","l'oreille","la main","le nez"],
+["Une bougie allumée est :","une source primaire","un objet diffusant","un milieu opaque","un récepteur"]
+],[
+()=>{const d=ri(1,40)*10000;return N(`La lumière parcourt 300 000 km/s. Durée pour parcourir ${fx(d)} km :`,d/300000,"s",[300000/d,d*300000,d/3000])},
+()=>{const t=ri(1,20);return N(`La lumière (300 000 km/s) voyage pendant ${t} s. Distance parcourue :`,300000*t,"km",[300000/t,3000*t,30000*t])},
+()=>{const AB=ri(1,10,0.5),d=ri(2,20),dp=ri(10,30);return N(`Un objet de ${fx(AB)} m est à ${d} m d'une chambre noire de profondeur ${dp} cm. Hauteur de l'image :`,AB*100*dp/(d*100),"cm",[AB*100*d*100/dp/100,AB*dp,AB*100*dp/d])},
+()=>{const AB=ri(2,20),i=ri(2,6),dp=ri(10,30);return N(`Un arbre de ${AB} m donne une image de ${i} cm dans un sténopé de profondeur ${dp} cm. Distance arbre – appareil :`,AB*dp/i,"m",[AB*i/dp,i*dp/AB,AB*dp])},
+()=>{const t=+(ri(2.4,2.7,0.02)).toFixed(2);return N(`Un laser fait l'aller-retour Terre–Lune en ${fx(t)} s (300 000 km/s). Distance Terre–Lune :`,300000*t/2,"km",[300000*t,300000/t,150000/t])},
+()=>{const a=ri(5,20,1),b=ri(5,20,1);return N(`Trois clous A, B, C sont alignés avec AB = ${a} cm et BC = ${b} cm. Longueur AC :`,a+b,"cm",[Math.abs(a-b),a*b,(a+b)/2])}
+]),
+// 10 Ombres et éclipses
+chap([
+["La partie non éclairée d'un objet s'appelle :","l'ombre propre","l'ombre portée","la pénombre","le cône de lumière"],
+["La zone sombre sur l'écran derrière un objet s'appelle :","l'ombre portée","l'ombre propre","le faisceau","la source"],
+["Avec deux lampes, la zone éclairée par une seule lampe s'appelle :","la pénombre","l'ombre","l'ombre propre","le cône d'ombre"],
+["Les rayons du Soleil arrivant sur Terre sont considérés comme :","parallèles","divergents","convergents","courbes"],
+["Une éclipse de Soleil se produit quand :","la Lune passe entre le Soleil et la Terre","la Terre passe entre le Soleil et la Lune","le Soleil passe entre la Terre et la Lune","la Lune est pleine"],
+["Une éclipse de Lune se produit à :","la pleine Lune","la nouvelle Lune","le premier quartier","n'importe quelle phase"],
+["Une éclipse de Soleil se produit à :","la nouvelle Lune","la pleine Lune","le dernier quartier","le premier croissant"],
+["Une lunaison dure environ :","29,5 jours","7 jours","365 jours","24 heures"],
+["La Lune est visible parce qu'elle :","renvoie la lumière du Soleil","produit sa propre lumière","est chaude","est une étoile"],
+["Lors d'une éclipse de Lune, la Lune se trouve :","dans le cône d'ombre de la Terre","entre le Soleil et la Terre","derrière le Soleil","devant la Terre côté Soleil"],
+["L'ombre est la plus courte :","à midi (Soleil le plus haut)","le matin tôt","le soir","la nuit"],
+["Quand on rapproche l'écran d'un objet éclairé par une lampe ponctuelle, l'ombre portée :","devient plus petite","devient plus grande","ne change pas","disparaît"]
+],[
+()=>{const h=ri(0.5,2,0.1),l=ri(0.4,3,0.1),L=ri(3,30,0.5);return N(`Un bâton de ${fx(h)} m a une ombre de ${fx(l)} m. Au même moment l'ombre d'un arbre mesure ${fx(L)} m. Hauteur de l'arbre :`,h*L/l,"m",[l*L/h,h*l/L,h+L-l])},
+()=>{const h=ri(1,3,0.5),l=ri(0.5,3,0.5),H=ri(5,40);return N(`Un poteau de ${fx(h)} m a une ombre de ${fx(l)} m. Ombre d'un immeuble de ${H} m au même moment :`,H*l/h,"m",[H*h/l,H+l-h,H/l])},
+()=>{const d=ri(4,20,2),D1=ri(20,60,10),k=pick([2,3,4]);return N(`Un disque opaque de ${d} cm est à ${D1} cm d'une lampe ponctuelle ; l'écran est à ${k*D1} cm de la lampe. Diamètre de l'ombre portée :`,d*k,"cm",[d,d/k,d*k*k])},
+()=>{const H=ri(2.5,6,0.5),h=ri(1,2,0.1),x=ri(1,4,0.5);const s=h*x/(H-h);return N(`Une lampe est à ${fx(H)} m au-dessus du sol ; un enfant de ${fx(h)} m est à ${fx(x)} m du pied du lampadaire. Longueur de son ombre :`,s,"m",[h*x/H,H*x/h,x*h])},
+()=>{const j=ri(1,28);return N(`Le ${j} du mois, c'est la pleine Lune. Combien de jours environ jusqu'à la nouvelle Lune suivante ?`,14.75,"jours",[29.5,7,21])},
+()=>{const R=384000;return N(`L'orbite de la Lune est presque un cercle de rayon 384 000 km. Sa longueur (2 × 3,14 × R) vaut :`,2*3.14*R,"km",[3.14*R,R*R*3.14,2*R])},
+()=>{const h=ri(10,60,5);return N(`À un instant, une tige verticale de ${h} cm a une ombre de ${h} cm. Angle entre les rayons du Soleil et le sol :`,45,"°",[30,60,90])}
+])
+];

@@ -1,0 +1,282 @@
+const COL = ["noir","marron","rouge","orange","jaune","vert","bleu","violet","gris","blanc"];
+const MET = [["aluminium",2.7],["fer",7.87],["cuivre",8.9],["argent",10.49],["or",19.3],["zinc",7.14],["plomb",11.3]];
+Q["4as"] = [
+// 1 Les matériaux
+chap([
+["Un matériau est :","une substance utilisée pour fabriquer des objets, machines, bâtiments","uniquement un métal","un gaz","une énergie"],
+["L'acier est un alliage de :","fer et carbone","cuivre et zinc","cuivre et étain","aluminium et zinc"],
+["Le laiton est un alliage de :","cuivre et zinc","fer et carbone","cuivre et étain","fer et chrome"],
+["Le bronze est un alliage de :","cuivre et étain","cuivre et zinc","fer et carbone","aluminium et zinc"],
+["L'acier inoxydable (inox) contient du fer et :","du chrome","de l'or","du carbone seulement","du plomb"],
+["La fonte contient du fer et du carbone en proportion :","entre 2 % et 6 %","inférieure à 0,03 %","égale à 50 %","nulle"],
+["Les métaux sont :","de bons conducteurs de l'électricité et de la chaleur","des isolants","tous liquides","tous attirés par un aimant"],
+["Le seul métal liquide dans les conditions usuelles est :","le mercure","le fer","l'or","l'aluminium"],
+["Les métaux attirés par un aimant sont :","le fer, le nickel et le cobalt","le cuivre et l'or","l'aluminium et le zinc","tous les métaux"],
+["La rouille du fer est due à :","l'attaque du dioxygène de l'air humide (oxydation)","la lumière","le froid","l'aimantation"],
+["Un métal qui ne s'oxyde pas à l'air est :","l'or","le fer","le zinc","l'aluminium non protégé"],
+["Le cuivre a une couleur :","rouge orangé","jaune","gris clair","blanc"],
+["Les matières plastiques sont des matériaux :","organiques","métalliques","céramiques","liquides"],
+["La combustion des matières organiques produit notamment :","du dioxyde de carbone et de l'eau","de l'or","du fer","de l'argile"],
+["Une céramique est obtenue par :","mise en forme d'une pâte (argile) puis cuisson à haute température","fusion d'un métal","polymérisation","distillation"],
+["Les céramiques sont généralement :","dures, fragiles et isolantes","molles et conductrices","liquides","attirées par un aimant"],
+["La porcelaine et la brique sont des matériaux :","céramiques","métalliques","organiques","liquides"],
+["Brûler les plastiques à l'air libre est dangereux car :","cela produit des fumées toxiques","cela produit de l'or","cela refroidit l'air","cela n'a aucun effet"]
+],[
+()=>{const M=pick(MET),V=ri(2,200,2);return T(`Un objet métallique a une masse de ${fx(M[1]*V)} g et un volume de ${V} cm³. Ce métal est probablement :`,(/^[aeiou]/.test(M[0])?"l'":"le ")+M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>(/^[aeiou]/.test(x[0])?"l'":"le ")+x[0]))},
+()=>{const M=pick(MET),V=ri(1,500);return N(`Masse d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de volume ${V} cm³ :`,M[1]*V,"g",[V/M[1],M[1]+V,M[1]*V/10])},
+()=>{const M=pick(MET),m=ri(10,2000,10);return N(`Volume d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de masse ${m} g :`,m/M[1],"cm³",[m*M[1],M[1]/m,m-M[1]])},
+()=>{const m=ri(100,5000,50),p=ri(1,6,0.5);return N(`Une pièce de fonte de ${m} g contient ${fx(p)} % de carbone. Masse de carbone :`,m*p/100,"g",[m/p,m*p,m-m*p/100])},
+()=>{const m=ri(100,2000,50),p=ri(55,90,5);return N(`Un laiton de ${m} g contient ${p} % de cuivre. Masse de zinc :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)])},
+()=>{const mc=ri(50,800,10),me=ri(10,200,5);return N(`On fond ${mc} g de cuivre avec ${me} g d'étain pour faire du bronze. Pourcentage de cuivre dans l'alliage :`,100*mc/(mc+me),"%",[100*me/(mc+me),100*mc/me,mc/(mc+me)])},
+()=>{const a=ri(2,20),b=ri(2,10),c=ri(1,5),M=pick(MET);return N(`Un lingot en ${M[0]} (ρ = ${fx(M[1])} g/cm³) mesure ${a} cm × ${b} cm × ${c} cm. Sa masse :`,M[1]*a*b*c,"g",[a*b*c,M[1]*(a+b+c),M[1]*a*b])}
+]),
+// 2 Réactions chimiques
+chap([
+["Les espèces qui disparaissent au cours d'une réaction sont :","les réactifs","les produits","les solvants","les catalyseurs"],
+["Les espèces qui apparaissent au cours d'une réaction sont :","les produits","les réactifs","les comburants","les atomes neutres"],
+["Au cours d'une réaction chimique, il y a conservation :","des atomes et de la masse","des molécules","du volume","de la couleur"],
+["La combustion du carbone donne :","du dioxyde de carbone","de l'eau","du dihydrogène","de l'oxyde de fer"],
+["Le gaz qui trouble l'eau de chaux est :","le dioxyde de carbone","le dioxygène","le diazote","la vapeur d'eau"],
+["Dans une combustion, le comburant est généralement :","le dioxygène","le carbone","le butane","le fer"],
+["La combustion complète du butane produit :","du dioxyde de carbone et de l'eau","du monoxyde de carbone et du carbone","de l'oxyde de fer","du dihydrogène"],
+["Une flamme jaune et fumeuse indique une combustion :","incomplète (manque de dioxygène)","complète","impossible","froide"],
+["La combustion incomplète produit un gaz mortel :","le monoxyde de carbone CO","le dioxyde de carbone CO₂","le dioxygène","la vapeur d'eau"],
+["La combustion du fer dans le dioxygène donne :","de l'oxyde de fer magnétique Fe₃O₄","du dioxyde de carbone","de l'eau","du fer pur"],
+["La relation entre quantité de matière, masse et masse molaire est :","n = m / M","n = m × M","n = M / m","n = m + M"],
+["L'unité de la quantité de matière est :","la mole","le gramme","le litre","le newton"],
+["La masse molaire de l'eau H₂O (H = 1 ; O = 16) est :","18 g/mol","17 g/mol","16 g/mol","34 g/mol"],
+["La masse molaire du butane C₄H₁₀ (C = 12 ; H = 1) est :","58 g/mol","48 g/mol","22 g/mol","68 g/mol"],
+["Une molécule simple est formée :","d'atomes identiques","d'atomes différents","d'un seul atome","d'ions"],
+["L'équation 2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O est :","équilibrée","non équilibrée","fausse","incomplète"]
+],[
+()=>{const m=ri(1,200),S=pick([["carbone C",12],["fer Fe",56],["magnésium Mg",24],["sodium Na",23],["eau H₂O",18],["dioxygène O₂",32],["dioxyde de carbone CO₂",44],["butane C₄H₁₀",58],["glucose C₆H₁₂O₆",180]]);return N(`Quantité de matière contenue dans ${m} g de ${S[0]} (M = ${S[1]} g/mol) :`,m/S[1],"mol",[m*S[1],S[1]/m,m/(2*S[1])])},
+()=>{const n=ri(0.05,10,0.05),S=pick([["carbone",12],["fer",56],["eau",18],["dioxygène",32],["dioxyde de carbone",44],["butane",58]]);return N(`Masse de ${fx(n)} mol de ${S[0]} (M = ${S[1]} g/mol) :`,n*S[1],"g",[n/S[1],S[1]/n,n+S[1]])},
+()=>{const a=ri(0.3,60,0.3),b=+(a*8/3).toFixed(2);return N(`${fx(a)} g de carbone réagissent entièrement avec ${fx(b)} g de dioxygène. Masse de dioxyde de carbone formée :`,a+b,"g",[b-a,a*b/10,b])},
+()=>{const n=ri(0.5,20,0.5);return N(`C + O₂ → CO₂. On brûle ${fx(n)} mol de carbone. Quantité de CO₂ formée :`,n,"mol",[2*n,n/2,n+1])},
+()=>{const n=ri(1,20);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${2*n} mol de butane. Quantité d'eau formée :`,10*n,"mol",[2*n,8*n,13*n])},
+()=>{const n=ri(1,20);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. Quantité de dioxygène pour brûler ${2*n} mol de butane :`,13*n,"mol",[2*n,26*n,8*n])},
+()=>{const m=ri(12,240,12);return N(`C + O₂ → CO₂. On brûle ${m} g de carbone (M = 12). Masse de CO₂ formée (M = 44 g/mol) :`,m/12*44,"g",[m,m/44*12,m+32])},
+()=>{const n=ri(1,10);return N(`3 Fe + 2 O₂ → Fe₃O₄. On brûle ${3*n} mol de fer. Quantité de dioxygène consommée :`,2*n,"mol",[3*n,n,4*n])},
+()=>{const c=ri(1,8),h=pick(c>1?[2*c+2,2*c]:[4]);return N(`Masse molaire de la molécule C${c>1?"<sub>"+c+"</sub>":""}H<sub>${h}</sub> (C = 12 ; H = 1) :`,12*c+h,"g/mol",[c+h,12*c,12*(c+h)])}
+]),
+// 3 Préparation d'une solution
+chap([
+["Dans une solution aqueuse, le solvant est :","l'eau","le soluté","le sel","le sucre"],
+["Le soluté est :","l'espèce dissoute","le liquide majoritaire","le récipient","la solution"],
+["La concentration massique s'écrit :","Cm = m / V","Cm = m × V","Cm = V / m","Cm = n / V"],
+["La concentration molaire s'écrit :","C = n / V","C = m / V","C = n × V","C = V / n"],
+["L'unité de la concentration molaire est :","mol/L","g/L","g","mol"],
+["La relation entre Cm et C est :","Cm = C × M","Cm = C / M","C = Cm × M","Cm = C + M"],
+["Une solution saturée :","ne peut plus dissoudre de soluté","ne contient pas de soluté","est un corps pur","est très diluée"],
+["La solubilité est :","la concentration massique maximale du soluté","la masse du solvant","le volume de la solution","la température"],
+["Pour préparer une solution de volume précis, on utilise :","une fiole jaugée","un bécher","un entonnoir","un verre"],
+["Pour prélever un volume précis de solution mère, on utilise :","une pipette jaugée","un bécher","une éprouvette de 1 L","un tube à essai"],
+["Lors d'une dilution :","la quantité de soluté se conserve","la quantité de soluté augmente","la concentration augmente","le volume diminue"],
+["La relation de dilution s'écrit :","C₁ V₁ = C₂ V₂","C₁ V₂ = C₂ V₁","C₁ + V₁ = C₂ + V₂","C₁ = C₂"],
+["Le facteur de dilution F vaut :","F = C₁ / C₂ = V₂ / V₁","F = C₂ / C₁","F = V₁ / V₂","F = C₁ × C₂"],
+["Le pourcentage massique d'un soluté est :","(masse de soluté / masse de solution) × 100","(masse de solvant / masse de soluté) × 100","masse de soluté × 100","volume × 100"]
+],[
+()=>{const m=ri(0.5,100,0.5),V=ri(50,2000,50);return N(`On dissout ${fx(m)} g de soluté dans ${V} mL de solution. Concentration massique :`,m/(V/1000),"g/L",[m/V,m*V/1000,V/m])},
+()=>{const n=ri(0.001,1,0.001),V=ri(50,2000,50);return N(`On dissout ${fx(n)} mol de soluté dans ${V} mL de solution. Concentration molaire :`,n/(V/1000),"mol/L",[n/V,n*V/1000,V/n])},
+()=>{const C=ri(0.01,2,0.01),V=ri(50,1000,50),M=pick([58.5,40,180,342,192,159.5]);return N(`Masse de soluté (M = ${fx(M)} g/mol) à dissoudre pour préparer ${V} mL de solution à ${fx(C)} mol/L :`,C*V/1000*M,"g",[C*V*M,C*M,C*V/1000])},
+()=>{const C=ri(0.01,2,0.01),M=pick([58.5,40,180,342,192,159.5]);return N(`Solution à ${fx(C)} mol/L d'un soluté de masse molaire ${fx(M)} g/mol. Concentration massique :`,C*M,"g/L",[C/M,M/C,C+M])},
+()=>{const Cm=ri(1,100),M=pick([58.5,40,180,342,192,159.5]);return N(`Solution à ${Cm} g/L d'un soluté de masse molaire ${fx(M)} g/mol. Concentration molaire :`,Cm/M,"mol/L",[Cm*M,M/Cm,Cm/100])},
+()=>{const C1=ri(0.1,2,0.1),V1=ri(5,50,5),V2=pick([100,200,250,500]);return N(`On prélève ${V1} mL d'une solution à ${fx(C1)} mol/L et on complète à ${V2} mL. Nouvelle concentration :`,C1*V1/V2,"mol/L",[C1*V2/V1,C1,C1*V1])},
+()=>{const C1=ri(0.5,2,0.1),C2=ri(0.01,0.4,0.01),V2=pick([50,100,200,250,500]);return N(`Volume de solution mère à ${fx(C1)} mol/L à prélever pour préparer ${V2} mL à ${fx(C2)} mol/L :`,C2*V2/C1,"mL",[C1*V2/C2,C1*C2*V2,V2/C1])},
+()=>{const ms=ri(1,50,0.5),mt=ri(100,1000,10);return N(`On dissout ${fx(ms)} g de soluté ; la solution obtenue a une masse de ${mt} g. Pourcentage massique du soluté :`,100*ms/mt,"%",[100*ms/(mt-ms),ms/mt,100*mt/ms])},
+()=>{const F=pick([2,4,5,10,20,25,50]),V2=pick([100,200,250,500,1000]);return N(`On veut diluer ${F} fois une solution pour obtenir ${V2} mL. Volume de solution mère à prélever :`,V2/F,"mL",[V2*F,V2-F,F])}
+]),
+// 4 Solutions acides, basiques et neutres
+chap([
+["Une solution de pH = 7 (25 °C) est :","neutre","acide","basique","saturée"],
+["Une solution acide a un pH :","inférieur à 7","supérieur à 7","égal à 7","égal à 14"],
+["Une solution basique a un pH :","supérieur à 7","inférieur à 7","égal à 7","égal à 0"],
+["Les ions responsables de l'acidité sont :","les ions H⁺ (H₃O⁺)","les ions HO⁻","les ions Na⁺","les ions Cl⁻"],
+["Les ions responsables de la basicité sont :","les ions HO⁻","les ions H⁺","les ions Cl⁻","les ions Cu²⁺"],
+["Dans une solution neutre :","[H₃O⁺] = [HO⁻]","[H₃O⁺] > [HO⁻]","[HO⁻] > [H₃O⁺]","il n'y a pas d'ions"],
+["Pour une mesure précise du pH, on utilise :","un pH-mètre","du papier pH","un thermomètre","un ampèremètre"],
+["Quand on dilue une solution acide, son pH :","augmente et se rapproche de 7","diminue","ne change pas","dépasse 7"],
+["Quand on dilue une solution basique, son pH :","diminue et se rapproche de 7","augmente","ne change pas","devient inférieur à 7"],
+["Pour diluer un acide concentré, on verse :","l'acide dans l'eau","l'eau dans l'acide","les deux rapidement","l'acide dans un récipient sec"],
+["Le vinaigre et le jus de citron sont :","acides","basiques","neutres","des corps purs"],
+["L'eau de Javel et la soude sont :","basiques","acides","neutres","sans danger"],
+["Plus une solution est acide, plus son pH est :","petit","grand","proche de 14","égal à 7"],
+["Les produits acides et basiques concentrés sont :","corrosifs","sans danger","neutres","comestibles"]
+],[
+()=>{const p=ri(0.5,14,0.5);return T(`Une solution a un pH de ${fx(p)}. Elle est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","saturée"]:p>7?["acide","neutre","saturée"]:["acide","basique","concentrée"])},
+()=>{const a=ri(0.5,13.5,0.5);let b=ri(0.5,13.5,0.5);if(a===b)b=a<7?a+1:a-1;return T(`Deux solutions A (pH = ${fx(a)}) et B (pH = ${fx(b)}). La plus acide est :`,a<b?"A":"B",[a<b?"B":"A","elles sont aussi acides","aucune n'est acide"])},
+()=>{const p=ri(1,5,0.5);return T(`On dilue une solution acide de pH ${fx(p)}. Le nouveau pH :`,`est compris entre ${fx(p)} et 7`,[`est inférieur à ${fx(p)}`,"est supérieur à 7","reste égal"])},
+()=>{const p=ri(9,13,0.5);return T(`On dilue une solution basique de pH ${fx(p)}. Le nouveau pH :`,`est compris entre 7 et ${fx(p)}`,[`est supérieur à ${fx(p)}`,"est inférieur à 7","reste égal"])},
+()=>{const p=ri(1,13);return N(`Une solution a [HO⁻] = 10⁻${p} mol/L (25 °C, [H₃O⁺] × [HO⁻] = 10⁻¹⁴). Son pH :`,14-p,"",[p,7,14+p])},
+()=>{const V=ri(5,100,5),k=pick([2,5,10,20,50,100]);return N(`On prélève ${V} mL d'une solution acide et on ajoute de l'eau pour la diluer ${k} fois. Volume d'eau ajouté :`,V*(k-1),"mL",[V*k,V/k,V+k])},
+()=>{const L=pick([7,14,21,28,35]),p=ri(0.5,13.5,0.5);return N(`Une échelle de pH graduée de 0 à 14 mesure ${L} cm. À quelle distance de la graduation 0 se trouve pH = ${fx(p)} ?`,p*L/14,"cm",[(14-p)*L/14,p,p*14/L])},
+()=>{const a=ri(1,12),k=ri(1,Math.min(5,13-a));return N(`Le pH d'une solution passe de ${a+k} à ${a}. Par combien la concentration [H₃O⁺] est-elle multipliée ?`,10**k,"",[k,10*k,10**-k])},
+()=>{const p=ri(1,6);return N(`Une solution a [H₃O⁺] = 10⁻${p} mol/L. Son pH :`,p,"",[14-p,p+1,7])},
+()=>{const p=ri(1,13);return N(`Une solution a un pH de ${p}. Concentration [H₃O⁺] :`,10**-p,"mol/L",[10**(p-14),10**p,p/10])},
+()=>{const k=pick([10,100,1000]),p=ri(1,6-Math.log10(k));return N(`On dilue ${k} fois une solution d'acide fort de pH ${p}. Nouveau pH :`,p+Math.log10(k),"",[p,p-Math.log10(k),p*Math.log10(k)])}
+]),
+// 5 Masse, volume et poids
+chap([
+["L'unité de masse dans le système international est :","le kilogramme","le newton","le litre","le gramme par litre"],
+["La masse se mesure avec :","une balance","un dynamomètre","une éprouvette","un thermomètre"],
+["Le poids se mesure avec :","un dynamomètre","une balance","une éprouvette","un voltmètre"],
+["La masse volumique s'écrit :","ρ = m / V","ρ = m × V","ρ = V / m","ρ = m + V"],
+["La densité d'un solide ou d'un liquide est :","d = ρ / ρ_eau","d = ρ × ρ_eau","d = m / V","d = ρ_eau / ρ"],
+["La densité s'exprime :","sans unité","en g/cm³","en kg","en N"],
+["Un objet de densité supérieure à 1 placé dans l'eau :","coule","flotte","s'évapore","se dissout toujours"],
+["La relation entre poids et masse est :","P = m g","P = m / g","m = P g","P = m + g"],
+["Le poids est dirigé :","verticalement vers le bas","verticalement vers le haut","horizontalement","au hasard"],
+["La masse d'un corps :","ne dépend pas du lieu","change d'une planète à l'autre","se mesure en newtons","est nulle dans l'espace"],
+["La force de gravitation entre deux corps est :","attractive","répulsive","nulle","électrique"],
+["L'intensité de la pesanteur à l'altitude h est :","g = g₀ R² / (R + h)²","g = g₀ (R + h)² / R²","g = g₀","g = g₀ h / R"],
+["Quand l'altitude augmente, g :","diminue","augmente","ne change pas","s'annule"],
+["1 L est égal à :","1 dm³ = 1 000 cm³","100 cm³","1 m³","10 cm³"]
+],[
+()=>{const m=ri(5,2000,5),V=ri(1,500);return N(`Un objet de ${m} g a un volume de ${V} cm³. Masse volumique :`,m/V,"g/cm³",[V/m,m*V,m/V*1000])},
+()=>{const M=pick(MET);return N(`Densité d'un métal de masse volumique ${fx(M[1])} g/cm³ (ρ_eau = 1 g/cm³) :`,M[1],"",[1/M[1],M[1]*1000,M[1]/10])},
+()=>{const r=ri(500,20000,50);return N(`Densité d'un corps de masse volumique ${fx(r)} kg/m³ (ρ_eau = 1 000 kg/m³) :`,r/1000,"",[r,1000/r,r/100])},
+()=>{const m=ri(0.05,100,0.05);return N(`Poids d'un objet de masse ${fx(m)} kg (g = 10 N/kg) :`,10*m,"N",[m/10,m,10+m])},
+()=>{const P=ri(1,900);return N(`Un objet pèse ${P} N (g = 10 N/kg). Sa masse :`,P/10,"kg",[10*P,P,P/100])},
+()=>{const m=ri(50,3000,50);return N(`Poids d'un objet de ${m} g sur la Lune (g = 1,6 N/kg) :`,m/1000*1.6,"N",[m*1.6,m/1000*10,m/1.6])},
+()=>{const h=ri(100,36000,100);return N(`Intensité de la pesanteur à ${fx(h)} km d'altitude (g₀ = 9,8 N/kg ; R = 6 400 km) :`,9.8*6400*6400/((6400+h)**2),"N/kg",[9.8*6400/(6400+h),9.8,9.8*6400*6400/(h*h)])},
+()=>{const ma=ri(1,100),mb=ri(1,100),d=ri(0.1,5,0.1);return N(`Force de gravitation entre ${ma} kg et ${mb} kg distants de ${fx(d)} m (G = 6,67 × 10⁻¹¹ SI) :`,6.67e-11*ma*mb/(d*d),"N",[6.67e-11*ma*mb/d,6.67e-11*ma*mb*d*d,6.67e-11*(ma+mb)/(d*d)])},
+()=>{const v1=ri(20,80,2),d=ri(2,40);return N(`L'eau d'une éprouvette passe de ${v1} mL à ${v1+d} mL quand on y plonge un caillou. Volume du caillou :`,d,"cm³",[v1+d,v1,2*d])},
+()=>{const M=pick(MET),m=ri(10,1000,10);return T(`Une pièce de ${m} g a un volume de ${fx(m/M[1])} cm³. Elle est en :`,M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[0]))}
+]),
+// 6 Équilibre d'un solide soumis à deux forces
+chap([
+["Un solide soumis à deux forces est en équilibre si ces forces :","ont même droite d'action, sens contraires et même intensité","ont le même sens","sont perpendiculaires","ont des intensités différentes"],
+["La condition d'équilibre s'écrit :","F₁ + F₂ = 0 (vecteurs)","F₁ = F₂ (vecteurs)","F₁ × F₂ = 0","F₁ − F₂ = P"],
+["Pour un solide posé sur un plan horizontal, la réaction R du plan :","est verticale, vers le haut, de même intensité que le poids","est horizontale","est nulle","est plus grande que le poids"],
+["Pour un solide suspendu à un fil, la tension du fil :","a la même droite d'action que le poids et la même intensité","est horizontale","est nulle","est double du poids"],
+["À l'équilibre, un fil qui soutient un solide est :","vertical","horizontal","incliné de 45°","quelconque"],
+["Pour un solide suspendu à un ressort, à l'équilibre :","T = P","T = 2P","T = 0","T > P"],
+["La tension d'un ressort s'écrit :","T = k × Δℓ","T = k / Δℓ","T = Δℓ / k","T = k + Δℓ"],
+["Le point d'application du poids est :","le centre de gravité G","le point de contact","le point d'attache du fil","le sol"],
+["Le point d'application de la tension d'un fil est :","le point d'attache du fil sur le solide","le centre de la Terre","le centre de gravité","le sol"],
+["L'unité de la constante de raideur k est :","N/m","N","m","kg"],
+["Un solide qui flotte à la surface de l'eau est soumis à son poids et :","à la poussée de l'eau","à aucune autre force","à la tension d'un fil","à la force magnétique"],
+["Si deux forces appliquées à un solide immobile ne sont pas opposées, le solide :","ne reste pas en équilibre","reste en équilibre","disparaît","se déforme toujours"]
+],[
+()=>{const m=ri(0.05,20,0.05);return N(`Un solide de ${fx(m)} kg est posé sur une table horizontale (g = 10 N/kg). Intensité de la réaction de la table :`,10*m,"N",[m,m/10,20*m])},
+()=>{const m=ri(50,2000,50);return N(`Un solide de ${m} g est suspendu à un fil, à l'équilibre (g = 10 N/kg). Tension du fil :`,m/100,"N",[m*10,m/10,m/1000])},
+()=>{const k=ri(5,200,5),m=ri(50,1000,50);return N(`Un solide de ${m} g est suspendu à un ressort de raideur ${k} N/m (g = 10 N/kg). Allongement à l'équilibre :`,m/1000*10/k*100,"cm",[m*10/k,k/(m/100)*100,m/k])},
+()=>{const k=ri(5,200,5),x=ri(1,30);return N(`Un ressort de raideur ${k} N/m est allongé de ${x} cm à l'équilibre. Poids du solide suspendu :`,k*x/100,"N",[k*x,k/x,x/k])},
+()=>{const T0=ri(1,50,0.5),x=ri(1,25);return N(`Un ressort allongé de ${x} cm soutient un solide de poids ${fx(T0)} N. Constante de raideur :`,T0/(x/100),"N/m",[T0*x,T0/x,x/T0])},
+()=>{const l0=ri(10,30),k=ri(10,100,10),m=ri(50,500,50);return N(`Ressort de longueur à vide ${l0} cm et de raideur ${k} N/m ; on suspend ${m} g (g = 10 N/kg). Longueur finale :`,l0+m/1000*10/k*100,"cm",[l0,m/1000*10/k*100,l0+m/k])},
+()=>{const P=ri(1,100),e=pick([1,2,5,10]);return N(`Le poids d'un solide vaut ${P} N. À l'échelle 1 cm ↔ ${e} N, longueur du vecteur représentant la réaction du support :`,P/e,"cm",[P*e,e/P,P/(2*e)])},
+()=>{const V=ri(10,500,10),r=ri(200,900,50);return N(`Un solide de ${V} cm³ et de masse volumique ${r} kg/m³ flotte sur l'eau (g = 10 N/kg). Intensité de la poussée de l'eau :`,r*V*1e-6*10,"N",[r*V*10,1000*V*1e-6*10,r*V*1e-6])}
+]),
+// 7 Résistance électrique
+chap([
+["L'unité de la résistance électrique est :","l'ohm (Ω)","le volt","l'ampère","le watt"],
+["La résistance se mesure avec :","un ohmmètre","un ampèremètre","une balance","un dynamomètre"],
+["La loi d'Ohm s'écrit :","U = R × I","U = R / I","I = R × U","R = U × I"],
+["La caractéristique U = f(I) d'un conducteur ohmique est :","une droite passant par l'origine","une courbe","une droite horizontale","un cercle"],
+["L'ampèremètre se branche :","en série","en dérivation","aux bornes de la pile","n'importe comment"],
+["Le voltmètre se branche :","en dérivation","en série","dans la branche principale seulement","à la place du générateur"],
+["On commence une mesure avec :","le plus grand calibre","le plus petit calibre","n'importe quel calibre","le calibre zéro"],
+["Pour des résistances en série :","R_eq = R₁ + R₂","1 / R_eq = 1 / R₁ + 1 / R₂","R_eq = R₁ × R₂","R_eq = R₁ − R₂"],
+["Pour des résistances en parallèle :","1 / R_eq = 1 / R₁ + 1 / R₂","R_eq = R₁ + R₂","R_eq = R₁ × R₂","R_eq = R₁ − R₂"],
+["Dans le code des couleurs, le 3ᵉ anneau indique :","le nombre de zéros","le premier chiffre","la précision","la puissance"],
+["Dans le code des couleurs, le 4ᵉ anneau indique :","la précision (tolérance)","le nombre de zéros","le premier chiffre","la tension"],
+["La couleur « rouge » correspond au chiffre :","2","1","3","0"],
+["La couleur « marron » correspond au chiffre :","1","2","0","9"],
+["1 kΩ est égal à :","1 000 Ω","100 Ω","10 Ω","0,001 Ω"],
+["Plus la résistance d'un circuit série est grande, plus l'intensité est :","faible","grande","constante","nulle"]
+],[
+()=>{const a=ri(1,9),b=ri(0,9),z=ri(0,5);const R=(10*a+b)*10**z;return T(`Anneaux : ${COL[a]} – ${COL[b]} – ${COL[z]}. Valeur de la résistance :`,fx(R,4)+" Ω",[fx((10*b+a)*10**z,4)+" Ω",fx((10*a+b)*10**(z+1),4)+" Ω",fx((a+b)*10**z,4)+" Ω",fx((10*a+b+10)*10**z,4)+" Ω",fx(R*100,4)+" Ω"])},
+()=>{const a=ri(1,9),b=ri(0,9),z=ri(0,4);const R=(10*a+b)*10**z;return T(`Quelles sont les couleurs des trois premiers anneaux d'une résistance de ${fx(R,4)} Ω ?`,`${COL[a]} – ${COL[b]} – ${COL[z]}`,[`${COL[b]} – ${COL[a]} – ${COL[z]}`,`${COL[a]} – ${COL[b]} – ${COL[(z+1)%10]}`,`${COL[a]} – ${COL[z]} – ${COL[b]}`,`${COL[(a+1)%10]} – ${COL[b]} – ${COL[z]}`,`${COL[a]} – ${COL[(b+1)%10]} – ${COL[(z+2)%10]}`])},
+()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return N(`Tension aux bornes d'une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I,"V",[R/I,I/R,R+I])},
+()=>{const U=ri(1,24,0.5),I=ri(0.01,0.5,0.01);return N(`Une résistance a ${fx(U)} V à ses bornes pour ${fx(I)} A. Sa valeur :`,U/I,"Ω",[U*I,I/U,U+I])},
+()=>{const U=ri(1,24,0.5),R=ri(10,1000,10);return N(`Intensité dans une résistance de ${R} Ω soumise à ${fx(U)} V :`,U/R,"A",[U*R,R/U,U/R*100])},
+()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en série :`,a+b,"Ω",[a*b/(a+b),Math.abs(a-b),a*b])},
+()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en parallèle :`,a*b/(a+b),"Ω",[a+b,(a+b)/2,a*b])},
+()=>{const R=ri(10,500,10),n=ri(2,6);return N(`${n} résistances identiques de ${R} Ω en parallèle. Résistance équivalente :`,R/n,"Ω",[R*n,R,R+n])},
+()=>{const k=ri(5,95),C=pick([1,3,10]);return N(`Ampèremètre analogique : 100 divisions, calibre ${C} A, l'aiguille indique ${k} divisions. Intensité :`,k*C/100,"A",[k*100/C,k/C,k*C])}
+]),
+// 8 Puissance et énergie électrique
+chap([
+["L'unité de la puissance est :","le watt (W)","le joule (J)","le volt (V)","l'ohm (Ω)"],
+["La puissance reçue par un appareil en continu est :","P = U × I","P = U / I","P = R / I","P = U + I"],
+["L'énergie électrique consommée s'écrit :","E = P × t","E = P / t","E = U / I","E = P + t"],
+["L'unité légale d'énergie est :","le joule","le watt","le kilowatt","l'ampère"],
+["1 kWh est égal à :","3,6 × 10⁶ J","3 600 J","1 000 J","100 J"],
+["La puissance nominale d'un appareil est :","la puissance qu'il reçoit en fonctionnement normal","sa puissance maximale de destruction","sa tension","sa masse"],
+["Le compteur électrique mesure :","l'énergie consommée (en kWh)","la tension","la résistance","la masse"],
+["Le prix à payer est :","nombre de kWh × prix d'un kWh","puissance × prix","tension × intensité","nombre d'appareils × prix"],
+["Un fusible ou un disjoncteur protège contre :","les surintensités","les baisses de tension","la lumière","l'humidité"],
+["Brancher trop d'appareils sur une même prise peut provoquer :","une surintensité et un échauffement des fils","une baisse de la facture","un refroidissement","rien"],
+["Pour un conducteur ohmique, la puissance peut s'écrire :","P = R × I²","P = R / I","P = R × I","P = I / R²"],
+["Un appareil de plus grande puissance utilisé pendant la même durée :","consomme plus d'énergie","consomme moins d'énergie","consomme la même énergie","ne consomme rien"],
+["Les fils électriques doivent être :","adaptés à l'intensité qu'ils transportent","toujours les plus fins possible","sans gaine","en plastique"]
+],[
+()=>{const U=pick([6,12,110,220,230]),I=ri(0.1,15,0.1);return N(`Un appareil fonctionne sous ${U} V et est traversé par ${fx(I)} A. Puissance reçue :`,U*I,"W",[U/I,I/U,U+I])},
+()=>{const P=ri(20,6500,10);return N(`Un appareil de ${P} W fonctionne sous 220 V. Intensité du courant :`,P/220,"A",[P*220,220/P,P/110])},
+()=>{const P=ri(5,6500,5),t=ri(0.5,12,0.5);return N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P/t,P*t/100])},
+()=>{const P=ri(5,3000,5),t=ri(1,600);return N(`Un appareil de ${P} W fonctionne ${t} s. Énergie consommée :`,P*t,"J",[P/t,P*t/1000,t/P])},
+()=>{const E=ri(0.5,100,0.5);return N(`Convertir ${fx(E)} kWh en joules :`,E*3.6e6,"J",[E*3600,E*1000,E*3.6e5])},
+()=>{const P=ri(50,3000,50),h=ri(1,10),pr=ri(2,10);return N(`Un appareil de ${P} W fonctionne ${h} h par jour pendant 30 jours ; 1 kWh coûte ${pr} ouguiyas. Prix à payer :`,P*h*30/1000*pr,"ouguiyas",[P*h*30*pr,P*h*30/1000,P*h*pr/1000])},
+()=>{const a=ri(20,500,10),b=ri(50,800,10),c=ri(500,3000,100),F=pick([10,16,20]);const I=(a+b+c)/220;return T(`Une lampe de ${a} W, une télévision de ${b} W et un fer de ${c} W fonctionnent ensemble sous 220 V, protégés par un fusible de ${F} A. Le fusible fond-il ?`,I>F?`oui, car I = ${fx(I)} A > ${F} A`:`non, car I = ${fx(I)} A < ${F} A`,I>F?[`non, car I = ${fx(I)} A < ${F} A`,"oui, toujours","impossible à savoir"]:[`oui, car I = ${fx(I)} A > ${F} A`,"oui, toujours","impossible à savoir"])},
+()=>{const I=ri(100,600,10),U=12,t=ri(1,10);return N(`Un démarreur de voiture (12 V) est traversé par ${I} A pendant ${t} s. Énergie consommée :`,U*I*t,"J",[U*I,U*I/t,I*t])},
+()=>{const R=ri(5,200,5),I=ri(0.1,5,0.1);return N(`Puissance dissipée par une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])}
+]),
+// 9 Réflexion et réfraction
+chap([
+["La réflexion totale peut se produire quand la lumière passe :", "d'un milieu plus réfringent vers un milieu moins réfringent", "de l'air vers l'eau", "de l'air vers le verre", "de l'eau vers le verre"],
+["La lumière qui arrive sur une surface rugueuse subit :", "une réflexion diffuse (dans toutes les directions)", "une réflexion dans une seule direction", "une réfraction totale", "aucune réflexion"],
+["Lors d'une réflexion, l'angle de réflexion est :","égal à l'angle d'incidence","double de l'angle d'incidence","toujours 90°","nul"],
+["Les angles d'incidence et de réflexion sont mesurés par rapport à :","la normale","la surface du miroir","l'horizontale","le rayon réfléchi"],
+["L'image d'un objet dans un miroir plan est :","symétrique de l'objet par rapport au miroir","plus grande que l'objet","renversée de haut en bas","toujours réelle"],
+["La réfraction est le changement de direction de la lumière quand elle :","traverse la surface de séparation de deux milieux transparents","rencontre un miroir","s'éteint","est absorbée"],
+["La loi de Descartes pour la réfraction s'écrit :","n₁ sin i₁ = n₂ sin i₂","n₁ i₂ = n₂ i₁","n₁ cos i₁ = n₂ cos i₂","sin i₁ = sin i₂"],
+["L'indice de réfraction de l'air est environ :","1","1,33","1,5","0"],
+["L'indice de réfraction de l'eau est environ :","1,33","1","1,5","2"],
+["Quand la lumière passe de l'air dans le verre, le rayon réfracté :","se rapproche de la normale","s'écarte de la normale","n'est pas dévié","disparaît"],
+["Un rayon qui arrive perpendiculairement à la surface (i = 0) :","n'est pas dévié","est dévié de 90°","est totalement réfléchi","est absorbé"],
+["Quand l'angle d'incidence augmente, l'angle de réfraction :","augmente aussi","diminue","reste constant","s'annule"],
+["Un prisme décompose la lumière blanche en :","un spectre de couleurs (arc-en-ciel)","lumière noire","une seule couleur","rayons X"],
+["La lumière blanche est :","un mélange de plusieurs couleurs","une lumière monochromatique","une seule radiation","invisible"],
+["Dans le spectre de la lumière blanche, la couleur la plus déviée par un prisme est :","le violet","le rouge","le jaune","le vert"],
+["Un milieu plus réfringent a un indice de réfraction :","plus grand","plus petit","égal à 1","nul"]
+],[
+()=>{const i=ri(5,85,0.5);return N(`Un rayon arrive sur un miroir plan avec un angle d'incidence de ${fx(i)}°. Angle de réflexion :`,i,"°",[90-i,2*i,180-i])},
+()=>{const a=ri(5,85,0.5);return N(`Un rayon fait un angle de ${fx(a)}° avec la surface d'un miroir. Angle d'incidence :`,90-a,"°",[a,2*a,180-a])},
+()=>{const i=ri(5,85,0.5);return N(`Angle d'incidence ${fx(i)}° sur un miroir. Angle entre le rayon incident et le rayon réfléchi :`,2*i,"°",[i,180-2*i,90-i])},
+()=>{const d=ri(0.2,5,0.1);return N(`Un objet est à ${fx(d)} m devant un miroir plan. Distance entre l'objet et son image :`,2*d,"m",[d,d/2,4*d])},
+()=>{const i=ri(10,80,0.5),n=pick([1.33,1.5,1.6,2.42]);return N(`Un rayon passe de l'air (n = 1) dans un milieu d'indice ${fx(n)} avec i₁ = ${i}°. Angle de réfraction i₂ :`,Math.asin(Math.sin(i*Math.PI/180)/n)*180/Math.PI,"°",[i,i*n,i/n+12],2)},
+()=>{const i=ri(10,70,1),n=pick([1.33,1.5,1.6]);return N(`Air (n = 1) → milieu d'indice ${fx(n)}, i₁ = ${i}°. Valeur de sin i₂ :`,Math.sin(i*Math.PI/180)/n,"",[Math.sin(i*Math.PI/180),Math.sin(i*Math.PI/180)*n,1-Math.sin(i*Math.PI/180)/n],2)},
+()=>{const r=ri(5,45,0.5);return N(`Un rayon passe de l'air dans l'eau (n = 1,33) ; l'angle de réfraction vaut ${r}°. Angle d'incidence :`,Math.asin(1.33*Math.sin(r*Math.PI/180))*180/Math.PI,"°",[r,r/1.33,2*r],2)},
+()=>{const n=pick([1.33,1.5,1.6,2.42]);const l=Math.asin(1/n)*180/Math.PI;return N(`Angle limite de réfraction pour la lumière passant de l'air dans un milieu d'indice ${fx(n)} (sin λ = 1 / n) :`,l,"°",[90-l,l/2,90/n],2)}
+]),
+// 10 Lentilles minces
+chap([
+["L'accommodation de l'œil est :", "la déformation du cristallin pour voir net à différentes distances", "le changement de couleur de l'iris", "le mouvement des paupières", "la correction par des lunettes"],
+["La presbytie est :", "la perte d'accommodation pour les objets proches", "une mauvaise vision de loin seulement", "une mauvaise vision des couleurs", "une maladie de l'iris"],
+["Un objet placé à la distance d = 2f d'une lentille convergente donne une image :", "réelle, renversée, de même taille", "virtuelle, droite, plus grande", "réelle, droite, plus petite", "située à l'infini"],
+["Une lentille convergente est :","à bords minces","à bords épais","plane","opaque"],
+["Une lentille divergente est :","à bords épais","à bords minces","un miroir","un prisme"],
+["Un faisceau parallèle à l'axe émerge d'une lentille convergente en passant par :","le foyer image F'","le foyer objet F","le centre optique seulement","nulle part"],
+["Un rayon passant par le centre optique O :","n'est pas dévié","passe par F'","est réfléchi","est absorbé"],
+["Un rayon passant par le foyer objet F émerge :","parallèle à l'axe optique","par F'","par O","perpendiculaire à l'axe"],
+["La vergence d'une lentille s'écrit :","C = 1 / f'","C = f'","C = 2 f'","C = f' / 2"],
+["L'unité de la vergence est :","la dioptrie (δ)","le mètre","le watt","le newton"],
+["Pour calculer C en dioptries, f' doit être exprimée en :","mètres","centimètres","millimètres","kilomètres"],
+["Une lentille convergente a une vergence :","positive","négative","nulle","infinie"],
+["Un objet très éloigné donne, avec une lentille convergente, une image :","dans le plan focal image","sur la lentille","à l'infini","sur l'objet"],
+["L'œil myope voit mal :","de loin","de près","les couleurs","la nuit seulement"],
+["On corrige la myopie avec :","une lentille divergente","une lentille convergente","un miroir","un prisme"],
+["L'œil hypermétrope voit mal :","de près","de loin","les couleurs","rien"],
+["On corrige l'hypermétropie avec :","une lentille convergente","une lentille divergente","un miroir plan","rien"],
+["Dans l'œil, l'image se forme sur :","la rétine","la cornée","l'iris","le cristallin"],
+["Pour l'œil myope, l'image d'un objet éloigné se forme :","en avant de la rétine","derrière la rétine","sur la rétine","sur la cornée"]
+],[
+()=>{const f=ri(1,100);return N(`Vergence d'une lentille convergente de distance focale ${f} cm :`,100/f,"δ",[f/100,f,1/f])},
+()=>{const C=ri(1,70);return N(`Distance focale d'une lentille de vergence ${C} δ :`,100/C,"cm",[C,C/100,1/C])},
+()=>{const f=ri(1,100,1);return N(`Vergence d'une lentille divergente de distance focale ${f} cm (f' = −${f} cm) :`,-100/f,"δ",[100/f,-f/100,-f])},
+()=>{const f=ri(5,30),d=f+ri(2,60);const x=d*f/(d-f);return N(`Objet réel à ${d} cm devant une lentille convergente de ${f} cm de focale. Distance lentille – image (OA' = d f' / (d − f')) :`,x,"cm",[d*f/(d+f),d-f,d+f])},
+()=>{const c1=ri(1,20),c2=ri(1,20);return N(`Deux lentilles convergentes accolées de vergences ${c1} δ et ${c2} δ. Vergence de l'ensemble :`,c1+c2,"δ",[c1*c2,Math.abs(c1-c2),(c1+c2)/2])},
+()=>{const f=ri(1,10);return N(`Une loupe a une distance focale de ${f} cm. Sa vergence :`,100/f,"δ",[f,f/100,10/f])},
+()=>{const f=ri(1.4,2.5,0.1);return N(`L'œil est assimilé à une lentille de distance focale ${fx(f)} cm. Sa vergence :`,100/f,"δ",[f,f/100,1/f])}
+])
+];
