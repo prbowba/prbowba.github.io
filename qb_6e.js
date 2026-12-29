@@ -21,12 +21,12 @@ chap([
 ["Le bitume, partie la plus lourde du pétrole, sert surtout à :","faire le goudron des routes","cuisiner","faire voler les avions","laver les vêtements"],
 ["L'analyse élémentaire sert à déterminer :","la composition centésimale d'un composé","sa couleur","sa température","son volume"]
 ],[
-()=>{const n=ri(1,10);const M=14*n+2;return N(`Pourcentage massique de carbone dans l'alcane C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub> (C = 12 ; H = 1) :`,1200*n/M,"%",[100*(2*n+2)/M,100*n/(3*n+2),1200*n/(14*n)])},
-()=>{const n=ri(1,8),m=ri(1,100);return N(`Combustion complète de ${m} g de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub> (C = 12 ; H = 1). Quantité de CO₂ formée :`,n*m/(14*n+2),"mol",[m/(14*n+2),n*m/12,(n+1)*m/(14*n+2)])},
-()=>{const n=ri(1,8),q=ri(0.1,5,0.1);return N(`Combustion complète de ${fx(q)} mol de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub>. Quantité d'eau formée :`,(n+1)*q,"mol",[n*q,(2*n+2)*q,q])},
-()=>{const n=ri(1,8),q=ri(0.1,5,0.1);return N(`Combustion complète de ${fx(q)} mol de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub>. Quantité de O₂ consommée :`,(3*n+1)/2*q,"mol",[(3*n+1)*q,n*q,(n+1)*q])},
-()=>{const pc=ri(75,92,0.5),M=ri(30,120,2);return N(`Un hydrocarbure contient ${fx(pc)} % de carbone en masse ; sa masse molaire est ${M} g/mol. Masse de carbone dans une mole :`,pc*M/100,"g",[pc,M-pc*M/100,pc*M/1200])},
-()=>{const x=ri(1,8),y=2*x+(x===1?2:pick([2,0,-2]));if(y<2)return N("Masse molaire de C₂H₆ :",30,"g/mol",[26,28,32]);const M=12*x+y;return N(`Un hydrocarbure CₓHᵧ a ${fx(100*12*x/M,3)} % de carbone et une masse molaire de ${M} g/mol. Nombre x d'atomes de carbone :`,x,"",[x+1,y,M/12])}
+()=>{const n=ri(1,10);const M=14*n+2;return XQ(N(`Pourcentage massique de carbone dans l'alcane C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub> (C = 12 ; H = 1) :`,1200*n/M,"%",[100*(2*n+2)/M,100*n/(3*n+2),1200*n/(14*n)]),`M = ${n} × 12 + ${2*n+2} × 1 = ${M} g/mol.¶Masse de carbone dans une mole : ${n} × 12 = ${12*n} g.¶%C = 100 × ${12*n} / ${M} = §`)},
+()=>{const n=ri(1,8),m=ri(1,100);return XQ(N(`Combustion complète de ${m} g de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub> (C = 12 ; H = 1). Quantité de CO₂ formée :`,n*m/(14*n+2),"mol",[m/(14*n+2),n*m/12,(n+1)*m/(14*n+2)]),`M = ${n} × 12 + ${2*n+2} × 1 = ${14*n+2} g/mol. Quantité d'alcane : ${m} / ${14*n+2} = ${fx(m/(14*n+2))} mol.¶Chaque mole d'alcane donne ${n} mol de CO₂ (un par carbone).¶n(CO₂) = ${n} × ${m} / ${14*n+2} = §`)},
+()=>{const n=ri(1,8),q=ri(0.1,5,0.1);return XQ(N(`Combustion complète de ${fx(q)} mol de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub>. Quantité d'eau formée :`,(n+1)*q,"mol",[n*q,(2*n+2)*q,q]),`La molécule contient ${2*n+2} atomes H. Chaque molécule d'eau en prend 2.¶Une mole d'alcane donne ${2*n+2} / 2 = ${n+1} mol d'eau.¶n(H₂O) = ${n+1} × ${fx(q)} = §`)},
+()=>{const n=ri(1,8),q=ri(0.1,5,0.1);return XQ(N(`Combustion complète de ${fx(q)} mol de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub>. Quantité de O₂ consommée :`,(3*n+1)/2*q,"mol",[(3*n+1)*q,n*q,(n+1)*q]),`CₙH₂ₙ₊₂ + ½(3n + 1) O₂ → n CO₂ + (n + 1) H₂O, avec n = ${n}.¶Une mole d'alcane consomme (3 × ${n} + 1) / 2 = ${fx((3*n+1)/2)} mol de O₂.¶n(O₂) = ${fx((3*n+1)/2)} × ${fx(q)} = §`)},
+()=>{const pc=ri(75,92,0.5),M=ri(30,120,2);return XQ(N(`Un hydrocarbure contient ${fx(pc)} % de carbone en masse ; sa masse molaire est ${M} g/mol. Masse de carbone dans une mole :`,pc*M/100,"g",[pc,M-pc*M/100,pc*M/1200]),`Une mole a une masse de ${M} g, et ${fx(pc)} % de cette masse est du carbone.¶m(C) = ${M} × ${fx(pc)} / 100 = §`)},
+()=>{const x=ri(1,8),y=2*x+(x===1?2:pick([2,0,-2]));if(y<2)return XQ(N("Masse molaire de C₂H₆ :",30,"g/mol",[26,28,32]),`M = 2 × 12 + 6 × 1 = §`);const M=12*x+y;return XQ(N(`Un hydrocarbure CₓHᵧ a ${fx(100*12*x/M,3)} % de carbone et une masse molaire de ${M} g/mol. Nombre x d'atomes de carbone :`,x,"",[x+1,y,M/12]),`Masse de carbone dans une mole : ${M} × ${fx(100*12*x/M,3)} / 100 ≈ ${12*x} g.¶Un atome de carbone correspond à 12 g/mol.¶x = ${12*x} / 12 = §`)}
 ]),
 // 2 Alcanes
 chap([
@@ -64,17 +64,17 @@ chap([
 ["Le trichlorométhane CHCl₃ s'appelle aussi :","chloroforme","tétrachlorure de carbone","chlorure de méthyle","dichlore"],
 ["Lors de la chloration du méthane, chaque substitution libère :","une molécule de HCl","une molécule de H₂","une molécule de Cl₂","de l'eau"]
 ],[
-()=>{const n=ri(1,20);return N(`Nombre d'atomes d'hydrogène de l'alcane à ${n} atomes de carbone :`,2*n+2,"",[2*n,2*n-2,n+2])},
-()=>{const n=ri(1,15);return N(`Masse molaire de l'alcane à ${n} atome(s) de carbone (C = 12 ; H = 1) :`,14*n+2,"g/mol",[14*n,12*n,14*n-2])},
-()=>{const n=ri(1,15);return N(`Un alcane a pour masse molaire ${14*n+2} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,2*n+2])},
-()=>{const n=ri(1,10),V=ri(1,50);return N(`Volume de dioxygène (même conditions) nécessaire pour brûler complètement ${V} L de l'alcane à ${n} carbone(s) :`,(3*n+1)/2*V,"L",[n*V,(n+1)*V,(3*n+1)*V])},
-()=>{const n=ri(1,10),V=ri(1,50);return N(`Volume de CO₂ (mêmes conditions) formé par la combustion complète de ${V} L de l'alcane à ${n} carbone(s) :`,n*V,"L",[(n+1)*V,V,(3*n+1)/2*V])},
-()=>{const n=ri(1,8),m=ri(1,100);return N(`Quantité de matière dans ${m} g de l'alcane à ${n} carbone(s) :`,m/(14*n+2),"mol",[m/(12*n),m*(14*n+2),m/(14*n)])},
-()=>{const n=ri(1,6);return N(`Monochloration de l'alcane à ${n} carbone(s) : masse molaire du dérivé CₙH₂ₙ₊₁Cl (Cl = 35,5) :`,14*n+1+35.5,"g/mol",[14*n+2+35.5,14*n+35.5,14*n+2])},
-()=>{const n=ri(1,12);return N(`Nombre total de liaisons covalentes dans l'alcane à ${n} carbone(s) :`,3*n+1,"",[4*n,2*n+2,3*n])},
-()=>{const n=ri(1,8);return N(`Combustion complète de l'alcane à ${n} carbone(s) : nombre de moles de O₂ consommées par mole d'alcane :`,(3*n+1)/2,"mol",[n,n+1,3*n+1])},
-()=>{const n=ri(1,8),m=ri(1,10)*(14*n+2)/10;return N(`Masse d'eau formée par la combustion complète de ${fx(m)} g de l'alcane à ${n} carbone(s) (C = 12 ; H = 1 ; O = 16) :`,m/(14*n+2)*(n+1)*18,"g",[m/(14*n+2)*n*18,m/(14*n+2)*(n+1)*44,m/(14*n+2)*18])},
-()=>{const n=ri(1,8);return N(`Pourcentage massique de carbone dans l'alcane à ${n} carbone(s) :`,1200*n/(14*n+2),"%",[100*(2*n+2)/(14*n+2),100*n/(3*n+2),1200/(14*n+2)])}
+()=>{const n=ri(1,20);return XQ(N(`Nombre d'atomes d'hydrogène de l'alcane à ${n} atomes de carbone :`,2*n+2,"",[2*n,2*n-2,n+2]),`Un alcane a pour formule CₙH₂ₙ₊₂, avec n = ${n}.¶Nombre d'atomes H = 2 × ${n} + 2 = §`)},
+()=>{const n=ri(1,15);return XQ(N(`Masse molaire de l'alcane à ${n} atome(s) de carbone (C = 12 ; H = 1) :`,14*n+2,"g/mol",[14*n,12*n,14*n-2]),`Formule CₙH₂ₙ₊₂ : ${n} atome(s) C et ${2*n+2} atomes H.¶M = ${n} × 12 + ${2*n+2} × 1 = §`)},
+()=>{const n=ri(1,15);return XQ(N(`Un alcane a pour masse molaire ${14*n+2} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,2*n+2]),`M = 12n + 2n + 2 = 14n + 2.¶14n = ${14*n+2} − 2 = ${14*n}.¶n = ${14*n} / 14 = §`)},
+()=>{const n=ri(1,10),V=ri(1,50);return XQ(N(`Volume de dioxygène (même conditions) nécessaire pour brûler complètement ${V} L de l'alcane à ${n} carbone(s) :`,(3*n+1)/2*V,"L",[n*V,(n+1)*V,(3*n+1)*V]),`CₙH₂ₙ₊₂ + ½(3n + 1) O₂ → n CO₂ + (n + 1) H₂O, avec n = ${n}.¶Les volumes de gaz sont proportionnels aux quantités : il faut ${fx((3*n+1)/2)} L de O₂ pour 1 L d'alcane.¶V = ${fx((3*n+1)/2)} × ${V} = §`)},
+()=>{const n=ri(1,10),V=ri(1,50);return XQ(N(`Volume de CO₂ (mêmes conditions) formé par la combustion complète de ${V} L de l'alcane à ${n} carbone(s) :`,n*V,"L",[(n+1)*V,V,(3*n+1)/2*V]),`Une molécule d'alcane contient ${n} carbone(s) : elle donne ${n} molécule(s) de CO₂.¶Les volumes de gaz sont proportionnels aux quantités.¶V = ${n} × ${V} = §`)},
+()=>{const n=ri(1,8),m=ri(1,100);return XQ(N(`Quantité de matière dans ${m} g de l'alcane à ${n} carbone(s) :`,m/(14*n+2),"mol",[m/(12*n),m*(14*n+2),m/(14*n)]),`M = 14 × ${n} + 2 = ${14*n+2} g/mol.¶n = m / M = ${m} / ${14*n+2} = §`)},
+()=>{const n=ri(1,6);return XQ(N(`Monochloration de l'alcane à ${n} carbone(s) : masse molaire du dérivé CₙH₂ₙ₊₁Cl (Cl = 35,5) :`,14*n+1+35.5,"g/mol",[14*n+2+35.5,14*n+35.5,14*n+2]),`Un atome H est remplacé par un atome Cl : il reste ${2*n+1} atomes H.¶M = ${n} × 12 + ${2*n+1} × 1 + 35,5 = §`)},
+()=>{const n=ri(1,12);return XQ(N(`Nombre total de liaisons covalentes dans l'alcane à ${n} carbone(s) :`,3*n+1,"",[4*n,2*n+2,3*n]),`Liaisons C–C : ${n} − 1 = ${n-1}. Liaisons C–H : ${2*n+2}.¶Total = ${n-1} + ${2*n+2} = §`)},
+()=>{const n=ri(1,8);return XQ(N(`Combustion complète de l'alcane à ${n} carbone(s) : nombre de moles de O₂ consommées par mole d'alcane :`,(3*n+1)/2,"mol",[n,n+1,3*n+1]),`CₙH₂ₙ₊₂ + ½(3n + 1) O₂ → n CO₂ + (n + 1) H₂O.¶Avec n = ${n} : n(O₂) = (3 × ${n} + 1) / 2 = §`)},
+()=>{const n=ri(1,8),m=ri(1,10)*(14*n+2)/10;return XQ(N(`Masse d'eau formée par la combustion complète de ${fx(m)} g de l'alcane à ${n} carbone(s) (C = 12 ; H = 1 ; O = 16) :`,m/(14*n+2)*(n+1)*18,"g",[m/(14*n+2)*n*18,m/(14*n+2)*(n+1)*44,m/(14*n+2)*18]),`Quantité d'alcane : ${fx(m)} / ${14*n+2} = ${fx(m/(14*n+2))} mol.¶Une mole d'alcane donne ${n+1} mol d'eau, et M(H₂O) = 18 g/mol.¶m = ${fx(m/(14*n+2))} × ${n+1} × 18 = §`)},
+()=>{const n=ri(1,8);return XQ(N(`Pourcentage massique de carbone dans l'alcane à ${n} carbone(s) :`,1200*n/(14*n+2),"%",[100*(2*n+2)/(14*n+2),100*n/(3*n+2),1200/(14*n+2)]),`M = 14 × ${n} + 2 = ${14*n+2} g/mol. Masse de carbone dans une mole : ${12*n} g.¶%C = 100 × ${12*n} / ${14*n+2} = §`)}
 
 ]),
 // 3 Alcènes et alcynes
@@ -97,14 +97,14 @@ chap([
 ["L'hydrogénation complète d'un alcyne donne :","un alcane","un alcène seulement","un alcool","un acide"],
 ["Un hydrocarbure qui décolore l'eau de brome est :","insaturé","saturé","aromatique toujours","inerte"]
 ],[
-()=>{const n=ri(2,15);return N(`Masse molaire de l'alcène à ${n} atomes de carbone (C = 12 ; H = 1) :`,14*n,"g/mol",[14*n+2,14*n-2,12*n])},
-()=>{const n=ri(2,15);return N(`Masse molaire de l'alcyne à ${n} atomes de carbone (C = 12 ; H = 1) :`,14*n-2,"g/mol",[14*n,14*n+2,12*n])},
-()=>{const n=ri(2,12);return N(`Un alcène a une masse molaire de ${14*n} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,2*n])},
-()=>{const n=ri(2,8),m=ri(1,100);return N(`Masse de dibrome (M = 160 g/mol) qui s'additionne sur ${m} g de l'alcène à ${n} carbones :`,m/(14*n)*160,"g",[m*160,m/(14*n),m/(14*n)*80])},
-()=>{const n=ri(2,8),m=ri(1,100);return N(`Masse de dihydrogène (M = 2 g/mol) nécessaire pour hydrogéner complètement ${m} g de l'alcyne à ${n} carbones :`,2*2*m/(14*n-2),"g",[2*m/(14*n-2),m/(14*n),4*m/(14*n)])},
-()=>{const k=ri(100,20000,100);return N(`Un polyéthylène (–CH₂–CH₂–)ₙ a une masse molaire de ${fx(k*28)} g/mol. Indice de polymérisation n :`,k,"",[k*2,k/2,k*28])},
-()=>{const m=ri(10,1000,10);return N(`Polymérisation de ${m} g d'éthylène (rendement total). Masse de polyéthylène obtenue :`,m,"g",[m/28,28*m,m/2])},
-()=>{const n=ri(2,8),V=ri(1,50);return N(`Volume de dihydrogène (mêmes conditions) pour hydrogéner complètement ${V} L de l'alcène à ${n} carbones :`,V,"L",[2*V,V/2,n*V])}
+()=>{const n=ri(2,15);return XQ(N(`Masse molaire de l'alcène à ${n} atomes de carbone (C = 12 ; H = 1) :`,14*n,"g/mol",[14*n+2,14*n-2,12*n]),`Formule CₙH₂ₙ : ${n} atomes C et ${2*n} atomes H.¶M = ${n} × 12 + ${2*n} × 1 = §`)},
+()=>{const n=ri(2,15);return XQ(N(`Masse molaire de l'alcyne à ${n} atomes de carbone (C = 12 ; H = 1) :`,14*n-2,"g/mol",[14*n,14*n+2,12*n]),`Formule CₙH₂ₙ₋₂ : ${n} atomes C et ${2*n-2} atomes H.¶M = ${n} × 12 + ${2*n-2} × 1 = §`)},
+()=>{const n=ri(2,12);return XQ(N(`Un alcène a une masse molaire de ${14*n} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,2*n]),`Un alcène CₙH₂ₙ a pour masse molaire M = 12n + 2n = 14n.¶n = ${14*n} / 14 = §`)},
+()=>{const n=ri(2,8),m=ri(1,100);return XQ(N(`Masse de dibrome (M = 160 g/mol) qui s'additionne sur ${m} g de l'alcène à ${n} carbones :`,m/(14*n)*160,"g",[m*160,m/(14*n),m/(14*n)*80]),`M(alcène) = 14 × ${n} = ${14*n} g/mol. Quantité d'alcène : ${m} / ${14*n} = ${fx(m/(14*n))} mol.¶Une double liaison fixe une molécule Br₂ : 1 mol pour 1 mol.¶m(Br₂) = ${m} × 160 / ${14*n} = §`)},
+()=>{const n=ri(2,8),m=ri(1,100);return XQ(N(`Masse de dihydrogène (M = 2 g/mol) nécessaire pour hydrogéner complètement ${m} g de l'alcyne à ${n} carbones :`,2*2*m/(14*n-2),"g",[2*m/(14*n-2),m/(14*n),4*m/(14*n)]),`M(alcyne) = 14 × ${n} − 2 = ${14*n-2} g/mol. Quantité d'alcyne : ${fx(m/(14*n-2))} mol.¶Une triple liaison fixe 2 molécules H₂ pour donner l'alcane.¶m(H₂) = ${m} × 2 × 2 / ${14*n-2} = §`)},
+()=>{const k=ri(100,20000,100);return XQ(N(`Un polyéthylène (–CH₂–CH₂–)ₙ a une masse molaire de ${fx(k*28)} g/mol. Indice de polymérisation n :`,k,"",[k*2,k/2,k*28]),`Masse molaire du motif –CH₂–CH₂– : 2 × 12 + 4 × 1 = 28 g/mol.¶n = ${28*k} / 28 = §`)},
+()=>{const m=ri(10,1000,10);return XQ(N(`Polymérisation de ${m} g d'éthylène (rendement total). Masse de polyéthylène obtenue :`,m,"g",[m/28,28*m,m/2]),`n CH₂=CH₂ → (–CH₂–CH₂–)ₙ : toutes les molécules s'attachent, rien n'est perdu.¶La masse se conserve : m = §`)},
+()=>{const n=ri(2,8),V=ri(1,50);return XQ(N(`Volume de dihydrogène (mêmes conditions) pour hydrogéner complètement ${V} L de l'alcène à ${n} carbones :`,V,"L",[2*V,V/2,n*V]),`CₙH₂ₙ + H₂ → CₙH₂ₙ₊₂ : une molécule d'alcène fixe une molécule H₂.¶Les volumes de gaz sont égaux : V(H₂) = §`)}
 ]),
 // 4 Composés aromatiques
 chap([
@@ -127,13 +127,13 @@ chap([
 ["L'addition de Cl₂ sur le benzène à la lumière donne :","l'hexachlorocyclohexane C₆H₆Cl₆","le chlorobenzène","le toluène","le phénol"],
 
 ],[
-()=>{const m=ri(1,200);return N(`Quantité de matière dans ${m} g de benzène (C = 12 ; H = 1) :`,m/78,"mol",[m*78,m/72,m/84])},
-()=>{const m=ri(1,200),r=ri(50,100,5);return N(`On nitre ${m} g de benzène (M = 78) avec un rendement de ${r} %. Masse de nitrobenzène obtenue (M = 123 g/mol) :`,m/78*123*r/100,"g",[m/78*123,m*r/100,m/123*78*r/100])},
-()=>{const m=ri(1,200);return N(`Hydrogénation totale de ${m} g de benzène (M = 78). Masse de cyclohexane obtenue (M = 84 g/mol) :`,m/78*84,"g",[m,m/84*78,m*84])},
-()=>{const m=ri(1,100);return N(`Masse de dihydrogène nécessaire pour hydrogéner totalement ${m} g de benzène (M = 78 ; M(H₂) = 2) :`,3*2*m/78,"g",[2*m/78,m/78,6*m])},
-()=>{return N(`Pourcentage massique de carbone dans le benzène (C = 12 ; H = 1) :`,7200/78,"%",[600/78,100/6,50])},
-()=>{const n=ri(1,6);return N(`Masse molaire du composé C₆${6-n>1?"H<sub>"+(6-n)+"</sub>":6-n===1?"H":""}Cl${n>1?"<sub>"+n+"</sub>":""} obtenu par ${n} substitution(s) de H par Cl sur le benzène (Cl = 35,5) :`,78-n+35.5*n,"g/mol",[78+35.5*n,78-n,78+34.5])},
-()=>{const m=ri(1,200);return N(`Quantité de matière dans ${m} g de toluène C₇H₈ (C = 12 ; H = 1) :`,m/92,"mol",[m*92,m/78,m/106])}
+()=>{const m=ri(1,200);return XQ(N(`Quantité de matière dans ${m} g de benzène (C = 12 ; H = 1) :`,m/78,"mol",[m*78,m/72,m/84]),`M(C₆H₆) = 6 × 12 + 6 × 1 = 78 g/mol.¶n = m / M = ${m} / 78 = §`)},
+()=>{const m=ri(1,200),r=ri(50,100,5);return XQ(N(`On nitre ${m} g de benzène (M = 78) avec un rendement de ${r} %. Masse de nitrobenzène obtenue (M = 123 g/mol) :`,m/78*123*r/100,"g",[m/78*123,m*r/100,m/123*78*r/100]),`C₆H₆ + HNO₃ → C₆H₅–NO₂ + H₂O : 78 g de benzène peuvent donner 123 g de nitrobenzène.¶Rendement : ${r} %.¶m = ${m} × 123 × ${r} / (78 × 100) = §`)},
+()=>{const m=ri(1,200);return XQ(N(`Hydrogénation totale de ${m} g de benzène (M = 78). Masse de cyclohexane obtenue (M = 84 g/mol) :`,m/78*84,"g",[m,m/84*78,m*84]),`C₆H₆ + 3 H₂ → C₆H₁₂ : 78 g de benzène donnent 84 g de cyclohexane.¶m = ${m} × 84 / 78 = §`)},
+()=>{const m=ri(1,100);return XQ(N(`Masse de dihydrogène nécessaire pour hydrogéner totalement ${m} g de benzène (M = 78 ; M(H₂) = 2) :`,3*2*m/78,"g",[2*m/78,m/78,6*m]),`C₆H₆ + 3 H₂ → C₆H₁₂ : une mole de benzène (78 g) fixe 3 mol de H₂, soit 3 × 2 = 6 g.¶m(H₂) = ${m} × 6 / 78 = §`)},
+()=>{return XQ(N(`Pourcentage massique de carbone dans le benzène (C = 12 ; H = 1) :`,7200/78,"%",[600/78,100/6,50]),`M(C₆H₆) = 78 g/mol. Masse de carbone dans une mole : 6 × 12 = 72 g.¶%C = 100 × 72 / 78 = §`)},
+()=>{const n=ri(1,6);return XQ(N(`Masse molaire du composé C₆${6-n>1?"H<sub>"+(6-n)+"</sub>":6-n===1?"H":""}Cl${n>1?"<sub>"+n+"</sub>":""} obtenu par ${n} substitution(s) de H par Cl sur le benzène (Cl = 35,5) :`,78-n+35.5*n,"g/mol",[78+35.5*n,78-n,78+34.5]),`Le benzène a 6 atomes H. On en remplace ${n} : il reste ${6-n} H et on ajoute ${n} Cl.¶M = 6 × 12 + ${6-n} × 1 + ${n} × 35,5 = §`)},
+()=>{const m=ri(1,200);return XQ(N(`Quantité de matière dans ${m} g de toluène C₇H₈ (C = 12 ; H = 1) :`,m/92,"mol",[m*92,m/78,m/106]),`M(C₇H₈) = 7 × 12 + 8 × 1 = 92 g/mol.¶n = m / M = ${m} / 92 = §`)}
 ]),
 // 5 Fonctions oxygénées, amines, isomérie
 chap([
@@ -158,18 +158,18 @@ chap([
 ["CH₃–O–CH₃ (méthoxyméthane) est un isomère de :","l'éthanol","l'éthanal","l'acide éthanoïque","le méthanol"],
 ["La formule générale des alcools saturés est :","CₙH₂ₙ₊₁OH","CₙH₂ₙO₂","CₙH₂ₙO","CₙH₂ₙ₊₂"]
 ],[
-()=>{const n=ri(1,10);return N(`Masse molaire de l'alcool saturé CₙH₂ₙ₊₁OH pour n = ${n} (C = 12 ; H = 1 ; O = 16) :`,14*n+18,"g/mol",[14*n+16,14*n+2,14*n+32])},
-()=>{const n=ri(1,10);return N(`Masse molaire de l'acide carboxylique saturé CₙH₂ₙO₂ pour n = ${n} (C = 12 ; H = 1 ; O = 16) :`,14*n+32,"g/mol",[14*n+16,14*n+18,14*n+30])},
-()=>{const n=ri(1,10);return N(`Masse molaire de l'aldéhyde saturé CₙH₂ₙO pour n = ${n} :`,14*n+16,"g/mol",[14*n+18,14*n+32,14*n])},
-()=>{const n=ri(1,8);return N(`Pourcentage massique d'oxygène dans l'alcool CₙH₂ₙ₊₁OH avec n = ${n} :`,1600/(14*n+18),"%",[1600/(14*n+16),1600/(14*n+32),3200/(14*n+18)])},
-()=>{const n=ri(1,8);return N(`Un alcool saturé a pour masse molaire ${14*n+18} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,2*n])},
-()=>{const n=ri(1,8);return N(`Un acide carboxylique saturé a pour masse molaire ${14*n+32} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,n+2])},
-()=>{const n=ri(1,8);return N(`Pourcentage massique d'oxygène dans l'acide CₙH₂ₙO₂ avec n = ${n} :`,3200/(14*n+32),"%",[1600/(14*n+32),3200/(14*n+18),3200/(14*n)])},
-()=>{const n=ri(1,8),m=ri(1,200);return N(`Quantité de matière dans ${m} g de l'alcool saturé à ${n} atome(s) de carbone (C = 12 ; H = 1 ; O = 16) :`,m/(14*n+18),"mol",[m*(14*n+18),m/(14*n+16),m/(14*n+32)])},
-()=>{const n=ri(1,8),m=ri(1,200);return N(`Quantité de matière dans ${m} g de l'acide carboxylique saturé à ${n} atome(s) de carbone :`,m/(14*n+32),"mol",[m/(14*n+18),m*(14*n+32),m/(14*n+16)])},
-()=>{const n=ri(1,8),q=ri(0.01,3,0.01);return N(`Masse de ${fx(q)} mol de l'aldéhyde saturé à ${n} atome(s) de carbone :`,q*(14*n+16),"g",[q/(14*n+16),q*(14*n+18),q*14*n])},
-()=>{const n=ri(2,8),p=+(1600/(14*n+18)).toFixed(1);return N(`Un alcool saturé contient ${fx(p)} % d'oxygène en masse. Sa masse molaire (M = 16 × 100 / %O) :`,1600/p,"g/mol",[100*p/16,p*16,1600/p+14])},
-()=>{const n=ri(1,6);return N(`Masse molaire de l'amine primaire saturée CₙH₂ₙ₊₁NH₂ pour n = ${n} (N = 14) :`,14*n+17,"g/mol",[14*n+16,14*n+18,14*n+14])}
+()=>{const n=ri(1,10);return XQ(N(`Masse molaire de l'alcool saturé CₙH₂ₙ₊₁OH pour n = ${n} (C = 12 ; H = 1 ; O = 16) :`,14*n+18,"g/mol",[14*n+16,14*n+2,14*n+32]),`La molécule contient ${n} C, ${2*n+2} H (avec celui de –OH) et 1 O.¶M = ${n} × 12 + ${2*n+2} × 1 + 16 = §`)},
+()=>{const n=ri(1,10);return XQ(N(`Masse molaire de l'acide carboxylique saturé CₙH₂ₙO₂ pour n = ${n} (C = 12 ; H = 1 ; O = 16) :`,14*n+32,"g/mol",[14*n+16,14*n+18,14*n+30]),`La molécule contient ${n} C, ${2*n} H et 2 O.¶M = ${n} × 12 + ${2*n} × 1 + 2 × 16 = §`)},
+()=>{const n=ri(1,10);return XQ(N(`Masse molaire de l'aldéhyde saturé CₙH₂ₙO pour n = ${n} :`,14*n+16,"g/mol",[14*n+18,14*n+32,14*n]),`La molécule contient ${n} C, ${2*n} H et 1 O.¶M = ${n} × 12 + ${2*n} × 1 + 16 = §`)},
+()=>{const n=ri(1,8);return XQ(N(`Pourcentage massique d'oxygène dans l'alcool CₙH₂ₙ₊₁OH avec n = ${n} :`,1600/(14*n+18),"%",[1600/(14*n+16),1600/(14*n+32),3200/(14*n+18)]),`M = 14 × ${n} + 18 = ${14*n+18} g/mol. Une mole contient 16 g d'oxygène.¶%O = 100 × 16 / ${14*n+18} = §`)},
+()=>{const n=ri(1,8);return XQ(N(`Un alcool saturé a pour masse molaire ${14*n+18} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,2*n]),`Un alcool saturé CₙH₂ₙ₊₁OH a pour masse molaire M = 14n + 18.¶14n = ${14*n+18} − 18 = ${14*n}.¶n = ${14*n} / 14 = §`)},
+()=>{const n=ri(1,8);return XQ(N(`Un acide carboxylique saturé a pour masse molaire ${14*n+32} g/mol. Nombre d'atomes de carbone :`,n,"",[n+1,n-1,n+2]),`Un acide saturé CₙH₂ₙO₂ a pour masse molaire M = 14n + 32.¶14n = ${14*n+32} − 32 = ${14*n}.¶n = ${14*n} / 14 = §`)},
+()=>{const n=ri(1,8);return XQ(N(`Pourcentage massique d'oxygène dans l'acide CₙH₂ₙO₂ avec n = ${n} :`,3200/(14*n+32),"%",[1600/(14*n+32),3200/(14*n+18),3200/(14*n)]),`M = 14 × ${n} + 32 = ${14*n+32} g/mol. Une mole contient 2 × 16 = 32 g d'oxygène.¶%O = 100 × 32 / ${14*n+32} = §`)},
+()=>{const n=ri(1,8),m=ri(1,200);return XQ(N(`Quantité de matière dans ${m} g de l'alcool saturé à ${n} atome(s) de carbone (C = 12 ; H = 1 ; O = 16) :`,m/(14*n+18),"mol",[m*(14*n+18),m/(14*n+16),m/(14*n+32)]),`M = 14 × ${n} + 18 = ${14*n+18} g/mol.¶n = m / M = ${m} / ${14*n+18} = §`)},
+()=>{const n=ri(1,8),m=ri(1,200);return XQ(N(`Quantité de matière dans ${m} g de l'acide carboxylique saturé à ${n} atome(s) de carbone :`,m/(14*n+32),"mol",[m/(14*n+18),m*(14*n+32),m/(14*n+16)]),`M = 14 × ${n} + 32 = ${14*n+32} g/mol.¶n = m / M = ${m} / ${14*n+32} = §`)},
+()=>{const n=ri(1,8),q=ri(0.01,3,0.01);return XQ(N(`Masse de ${fx(q)} mol de l'aldéhyde saturé à ${n} atome(s) de carbone :`,q*(14*n+16),"g",[q/(14*n+16),q*(14*n+18),q*14*n]),`M = 14 × ${n} + 16 = ${14*n+16} g/mol.¶m = n × M = ${fx(q)} × ${14*n+16} = §`)},
+()=>{const n=ri(2,8),p=+(1600/(14*n+18)).toFixed(1);return XQ(N(`Un alcool saturé contient ${fx(p)} % d'oxygène en masse. Sa masse molaire (M = 16 × 100 / %O) :`,1600/p,"g/mol",[100*p/16,p*16,1600/p+14]),`La molécule contient un seul atome O, soit 16 g par mole. Ces 16 g représentent ${fx(p)} % de M.¶M = 16 × 100 / ${fx(p)} = §`)},
+()=>{const n=ri(1,6);return XQ(N(`Masse molaire de l'amine primaire saturée CₙH₂ₙ₊₁NH₂ pour n = ${n} (N = 14) :`,14*n+17,"g/mol",[14*n+16,14*n+18,14*n+14]),`La molécule contient ${n} C, ${2*n+3} H et 1 N.¶M = ${n} × 12 + ${2*n+3} × 1 + 14 = §`)}
 ]),
 // 6 Oxydoréduction
 chap([
@@ -194,14 +194,14 @@ chap([
 ["Quand le nombre d'oxydation d'un élément augmente, il subit :","une oxydation","une réduction","une neutralisation","aucune transformation"],
 ["Dans la classification électrochimique, le métal le plus réducteur est placé :","en bas (potentiel le plus faible)","en haut","au milieu","n'importe où"]
 ],[
-()=>{const sp=pick([["SO₄²⁻","S",6],["NO₃⁻","N",5],["MnO₄⁻","Mn",7],["Cr₂O₇²⁻","Cr",6],["H₂SO₄","S",6],["SO₂","S",4],["NO₂","N",4],["CO₂","C",4],["Fe₂O₃","Fe",3],["NH₃","N",-3],["H₂O₂","O",-1],["CH₄","C",-4],["ClO⁻","Cl",1],["NO","N",2]]);const r=x=>["−IV","−III","−II","−I","0","+I","+II","+III","+IV","+V","+VI","+VII"][x+4];return T(`Nombre d'oxydation de ${sp[1]} dans ${sp[0]} :`,r(sp[2]),[r(Math.max(-4,Math.min(7,sp[2]+1))),r(Math.max(-4,Math.min(7,sp[2]-2))),r(Math.max(-4,Math.min(7,-sp[2])))].concat([r(0),r(2),r(-2)]))},
-()=>{const m=ri(0.5,30,0.5);return N(`Zn + Cu²⁺ → Zn²⁺ + Cu. On fait réagir ${fx(m)} g de zinc (M = 65,4 g/mol) avec un excès d'ions Cu²⁺. Masse de cuivre déposée (M = 63,5) :`,m/65.4*63.5,"g",[m,m/63.5*65.4,m*63.5])},
-()=>{const C=ri(0.05,1,0.05),V=ri(50,500,50);return N(`Fe + Cu²⁺ → Fe²⁺ + Cu. ${V} mL de solution de Cu²⁺ à ${fx(C)} mol/L réagissent avec un excès de fer. Masse de cuivre déposée (M = 63,5) :`,C*V/1000*63.5,"g",[C*V*63.5,C*63.5,C*V/1000*56])},
-()=>{const n=ri(0.01,1,0.01);return N(`Zn → Zn²⁺ + 2 e⁻. Nombre de moles d'électrons cédés par ${fx(n)} mol de zinc :`,2*n,"mol",[n,n/2,4*n])},
-()=>{const C=ri(0.01,0.2,0.01),V=ri(10,30,1),C2=ri(0.01,0.2,0.01);return N(`Dosage : MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. ${V} mL de MnO₄⁻ à ${fx(C)} mol/L réagissent. Quantité de Fe²⁺ dosée :`,5*C*V/1000,"mol",[C*V/1000,C*V/5000,5*C*V])},
-()=>{const m=ri(0.5,30,0.5);return N(`Fe + Cu²⁺ → Fe²⁺ + Cu. Masse de fer (M = 56) consommée pour déposer ${fx(m)} g de cuivre (M = 63,5) :`,m/63.5*56,"g",[m,m/56*63.5,m*56])},
-()=>{const n=ri(0.01,2,0.01);return N(`Cu²⁺ + 2 e⁻ → Cu. Quantité d'électrons captés pour former ${fx(n)} mol de cuivre :`,2*n,"mol",[n,n/2,3*n])},
-()=>{const m=ri(0.5,20,0.5);return N(`2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu. ${fx(m)} g d'aluminium (M = 27) réagissent avec un excès de Cu²⁺. Quantité de cuivre formée :`,m/27*1.5,"mol",[m/27,m/27/1.5,m/27*3])}
+()=>{const sp=pick([["SO₄²⁻","S",6],["NO₃⁻","N",5],["MnO₄⁻","Mn",7],["Cr₂O₇²⁻","Cr",6],["H₂SO₄","S",6],["SO₂","S",4],["NO₂","N",4],["CO₂","C",4],["Fe₂O₃","Fe",3],["NH₃","N",-3],["H₂O₂","O",-1],["CH₄","C",-4],["ClO⁻","Cl",1],["NO","N",2]]);const r=x=>["−IV","−III","−II","−I","0","+I","+II","+III","+IV","+V","+VI","+VII"][x+4];return XQ(T(`Nombre d'oxydation de ${sp[1]} dans ${sp[0]} :`,r(sp[2]),[r(Math.max(-4,Math.min(7,sp[2]+1))),r(Math.max(-4,Math.min(7,sp[2]-2))),r(Math.max(-4,Math.min(7,-sp[2])))].concat([r(0),r(2),r(-2)])),`Règles : O a le nombre −II (−I dans H₂O₂), H a le nombre +I.¶La somme des nombres d'oxydation est égale à la charge de l'espèce (0 pour une molécule).¶On calcule pour ${sp[0]} et on trouve ${r(sp[2])} pour ${sp[1]}.`)},
+()=>{const m=ri(0.5,30,0.5);return XQ(N(`Zn + Cu²⁺ → Zn²⁺ + Cu. On fait réagir ${fx(m)} g de zinc (M = 65,4 g/mol) avec un excès d'ions Cu²⁺. Masse de cuivre déposée (M = 63,5) :`,m/65.4*63.5,"g",[m,m/63.5*65.4,m*63.5]),`D'après l'équation, 1 mol de Zn donne 1 mol de Cu.¶n(Zn) = ${fx(m)} / 65,4 = ${fx(m/65.4)} mol = n(Cu).¶m(Cu) = ${fx(m)} × 63,5 / 65,4 = §`)},
+()=>{const C=ri(0.05,1,0.05),V=ri(50,500,50);return XQ(N(`Fe + Cu²⁺ → Fe²⁺ + Cu. ${V} mL de solution de Cu²⁺ à ${fx(C)} mol/L réagissent avec un excès de fer. Masse de cuivre déposée (M = 63,5) :`,C*V/1000*63.5,"g",[C*V*63.5,C*63.5,C*V/1000*56]),`n(Cu²⁺) = C V = ${fx(C)} × ${fx(V/1000)} = ${fx(C*V/1000)} mol.¶D'après l'équation, 1 mol de Cu²⁺ donne 1 mol de Cu.¶m(Cu) = ${fx(C*V/1000)} × 63,5 = §`)},
+()=>{const n=ri(0.01,1,0.01);return XQ(N(`Zn → Zn²⁺ + 2 e⁻. Nombre de moles d'électrons cédés par ${fx(n)} mol de zinc :`,2*n,"mol",[n,n/2,4*n]),`Chaque atome de zinc cède 2 électrons.¶n(e⁻) = 2 × ${fx(n)} = §`)},
+()=>{const C=ri(0.01,0.2,0.01),V=ri(10,30,1),C2=ri(0.01,0.2,0.01);return XQ(N(`Dosage : MnO₄⁻ + 5 Fe²⁺ + 8 H⁺ → Mn²⁺ + 5 Fe³⁺ + 4 H₂O. ${V} mL de MnO₄⁻ à ${fx(C)} mol/L réagissent. Quantité de Fe²⁺ dosée :`,5*C*V/1000,"mol",[C*V/1000,C*V/5000,5*C*V]),`n(MnO₄⁻) = C V = ${fx(C)} × ${fx(V/1000)} = ${fx(C*V/1000)} mol.¶D'après l'équation, 1 mol de MnO₄⁻ réagit avec 5 mol de Fe²⁺.¶n(Fe²⁺) = 5 × ${fx(C*V/1000)} = §`)},
+()=>{const m=ri(0.5,30,0.5);return XQ(N(`Fe + Cu²⁺ → Fe²⁺ + Cu. Masse de fer (M = 56) consommée pour déposer ${fx(m)} g de cuivre (M = 63,5) :`,m/63.5*56,"g",[m,m/56*63.5,m*56]),`n(Cu) = ${fx(m)} / 63,5 = ${fx(m/63.5)} mol. D'après l'équation, n(Fe) = n(Cu).¶m(Fe) = ${fx(m)} × 56 / 63,5 = §`)},
+()=>{const n=ri(0.01,2,0.01);return XQ(N(`Cu²⁺ + 2 e⁻ → Cu. Quantité d'électrons captés pour former ${fx(n)} mol de cuivre :`,2*n,"mol",[n,n/2,3*n]),`Chaque ion Cu²⁺ capte 2 électrons.¶n(e⁻) = 2 × ${fx(n)} = §`)},
+()=>{const m=ri(0.5,20,0.5);return XQ(N(`2 Al + 3 Cu²⁺ → 2 Al³⁺ + 3 Cu. ${fx(m)} g d'aluminium (M = 27) réagissent avec un excès de Cu²⁺. Quantité de cuivre formée :`,m/27*1.5,"mol",[m/27,m/27/1.5,m/27*3]),`n(Al) = ${fx(m)} / 27 = ${fx(m/27)} mol.¶D'après l'équation, 2 mol de Al donnent 3 mol de Cu.¶n(Cu) = 3 × ${fx(m/27)} / 2 = §`)}
 ]),
 // 7 Piles
 chap([
@@ -226,11 +226,11 @@ chap([
 ["Couvrir le fer de zinc s'appelle :","la galvanisation","la polymérisation","la distillation","la neutralisation"],
 ["Une pile transforme l'énergie :","chimique en énergie électrique","électrique en énergie chimique","lumineuse en chaleur","mécanique en chimique"]
 ],[
-()=>{const c=[["Zn²⁺/Zn",-0.76],["Fe²⁺/Fe",-0.44],["Pb²⁺/Pb",-0.13],["Cu²⁺/Cu",0.34],["Ag⁺/Ag",0.8],["Al³⁺/Al",-1.66],["Ni²⁺/Ni",-0.25],["Mg²⁺/Mg",-2.37]];let a=pick(c),b=pick(c);while(a===b)b=pick(c);const E=Math.abs(a[1]-b[1]);return N(`Pile formée des couples ${a[0]} (E° = ${fx(a[1])} V) et ${b[0]} (E° = ${fx(b[1])} V). Sa f.é.m. :`,E,"V",[Math.abs(a[1]+b[1]),E/2,Math.abs(a[1])+Math.abs(b[1])+0.1],3)},
-()=>{const c=[["Zn",-0.76],["Fe",-0.44],["Pb",-0.13],["Cu",0.34],["Ag",0.8],["Al",-1.66],["Ni",-0.25]];let a=pick(c),b=pick(c);while(a===b)b=pick(c);const p=a[1]>b[1]?a:b,n=a[1]>b[1]?b:a;return T(`Pile ${a[0]}/${b[0]} (E°(${a[0]}) = ${fx(a[1])} V ; E°(${b[0]}) = ${fx(b[1])} V). Le pôle positif est :`,`l'électrode de ${p[0]}`,[`l'électrode de ${n[0]}`,"le pont salin","les deux électrodes"])},
-()=>{const I=ri(0.05,1,0.05),t=ri(10,600,10);return N(`Une pile débite ${fx(I)} A pendant ${t} min. Quantité d'électricité :`,I*t*60,"C",[I*t,I*t/60,I*t*3600])},
-()=>{const I=ri(0.05,1,0.05),t=ri(10,300,10);const Q=I*t*60;return N(`Pile Daniell débitant ${fx(I)} A pendant ${t} min (F = 96 500 C/mol). Masse de zinc consommée (M = 65,4) :`,Q/96500/2*65.4,"g",[Q/96500*65.4,Q/96500/2,Q*65.4])},
-()=>{const E=pick([1.1,1.56,1.5,1.2]),r=ri(0.5,2.5,0.5),I=ri(0.05,0.3,0.05);return N(`Pile de f.é.m. ${fx(E)} V et de résistance interne ${fx(r)} Ω débitant ${fx(I)} A. Tension à ses bornes :`,E-r*I,"V",[E+r*I,E,r*I])}
+()=>{const c=[["Zn²⁺/Zn",-0.76],["Fe²⁺/Fe",-0.44],["Pb²⁺/Pb",-0.13],["Cu²⁺/Cu",0.34],["Ag⁺/Ag",0.8],["Al³⁺/Al",-1.66],["Ni²⁺/Ni",-0.25],["Mg²⁺/Mg",-2.37]];let a=pick(c),b=pick(c);while(a===b)b=pick(c);const E=Math.abs(a[1]-b[1]);return XQ(N(`Pile formée des couples ${a[0]} (E° = ${fx(a[1])} V) et ${b[0]} (E° = ${fx(b[1])} V). Sa f.é.m. :`,E,"V",[Math.abs(a[1]+b[1]),E/2,Math.abs(a[1])+Math.abs(b[1])+0.1],3),`Le pôle + est le couple de plus grand potentiel : ${fx(Math.max(a[1],b[1]))} V. Le pôle − est l'autre : ${fx(Math.min(a[1],b[1]))} V.¶E = E°(+) − E°(−).¶E = ${fx(Math.max(a[1],b[1]))} − (${fx(Math.min(a[1],b[1]))}) = §`)},
+()=>{const c=[["Zn",-0.76],["Fe",-0.44],["Pb",-0.13],["Cu",0.34],["Ag",0.8],["Al",-1.66],["Ni",-0.25]];let a=pick(c),b=pick(c);while(a===b)b=pick(c);const p=a[1]>b[1]?a:b,n=a[1]>b[1]?b:a;return XQ(T(`Pile ${a[0]}/${b[0]} (E°(${a[0]}) = ${fx(a[1])} V ; E°(${b[0]}) = ${fx(b[1])} V). Le pôle positif est :`,`l'électrode de ${p[0]}`,[`l'électrode de ${n[0]}`,"le pont salin","les deux électrodes"]),`Le pôle positif est l'électrode du couple qui a le plus grand potentiel E°.¶${fx(p[1])} V est plus grand que ${fx(n[1])} V : c'est l'électrode de ${p[0]}.`)},
+()=>{const I=ri(0.05,1,0.05),t=ri(10,600,10);return XQ(N(`Une pile débite ${fx(I)} A pendant ${t} min. Quantité d'électricité :`,I*t*60,"C",[I*t,I*t/60,I*t*3600]),`Q = I t, avec t en secondes : ${t} min = ${t*60} s.¶Q = ${fx(I)} × ${t*60} = §`)},
+()=>{const I=ri(0.05,1,0.05),t=ri(10,300,10);const Q=I*t*60;return XQ(N(`Pile Daniell débitant ${fx(I)} A pendant ${t} min (F = 96 500 C/mol). Masse de zinc consommée (M = 65,4) :`,Q/96500/2*65.4,"g",[Q/96500*65.4,Q/96500/2,Q*65.4]),`Charge : Q = I t = ${fx(I)} × ${t*60} = ${fx(Q)} C.¶Quantité d'électrons : n(e⁻) = Q / F = ${fx(Q/96500)} mol.¶Zn → Zn²⁺ + 2 e⁻ : n(Zn) = n(e⁻) / 2.¶m = ${fx(Q/96500)} × 65,4 / 2 = §`)},
+()=>{const E=pick([1.1,1.56,1.5,1.2]),r=ri(0.5,2.5,0.5),I=ri(0.05,0.3,0.05);return XQ(N(`Pile de f.é.m. ${fx(E)} V et de résistance interne ${fx(r)} Ω débitant ${fx(I)} A. Tension à ses bornes :`,E-r*I,"V",[E+r*I,E,r*I]),`U = E − r I.¶U = ${fx(E)} − ${fx(r)} × ${fx(I)} = §`)}
 ]),
 // 8 Cinématique
 chap([
@@ -252,16 +252,16 @@ chap([
 ["Dans un mouvement circulaire uniforme, la vitesse angulaire est :","constante","nulle","croissante","variable"],
 ["La relation entre vitesse linéaire et vitesse angulaire est :","v = R ω","v = ω / R","v = R / ω","v = R + ω"]
 ],[
-()=>{const v=ri(1,40),t=ri(1,120);return N(`Un mobile en MRU à ${v} m/s pendant ${t} s. Distance parcourue :`,v*t,"m",[v/t,t/v,v+t])},
-()=>{const v=ri(10,150,5);return N(`Convertir ${v} km/h en m/s :`,v/3.6,"m/s",[v*3.6,v/36,v/1000])},
-()=>{const v=ri(1,50,0.5);return N(`Convertir ${fx(v)} m/s en km/h :`,v*3.6,"km/h",[v/3.6,v*36,v*1000])},
-()=>{const a=ri(0.5,5,0.5),t=ri(1,20);return N(`Un mobile part du repos avec a = ${fx(a)} m/s². Distance parcourue en ${t} s :`,0.5*a*t*t,"m",[a*t*t,a*t,0.5*a*t])},
-()=>{const a=ri(0.5,5,0.5),t=ri(1,20),v0=ri(0,10);return N(`MRUV : v₀ = ${v0} m/s, a = ${fx(a)} m/s². Vitesse à t = ${t} s :`,v0+a*t,"m/s",[a*t,v0*t+a,v0+0.5*a*t])},
-()=>{const v0=ri(5,30),a=ri(1,8,0.5);return N(`Une voiture roulant à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Distance de freinage :`,v0*v0/(2*a),"m",[v0*v0/a,v0/a,v0*v0*a/2])},
-()=>{const v0=ri(5,30),a=ri(1,8,0.5);return N(`Une voiture à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Durée du freinage :`,v0/a,"s",[v0*a,v0*v0/(2*a),a/v0])},
-()=>{const R=ri(0.1,5,0.1),w=ri(1,30);return N(`Un point tourne sur un cercle de rayon ${fx(R)} m à ω = ${w} rad/s. Vitesse linéaire :`,R*w,"m/s",[w/R,R/w,2*Math.PI*R*w])},
-()=>{const n=ri(10,3000,10);return N(`Une roue tourne à ${n} tours/min. Vitesse angulaire :`,n*2*Math.PI/60,"rad/s",[n/60,n*2*Math.PI,n*60/(2*Math.PI)])},
-()=>{const v1=ri(5,30),v2=ri(5,30),d=ri(100,2000,50);return N(`Deux mobiles partent l'un vers l'autre, distants de ${d} m, à ${v1} m/s et ${v2} m/s (MRU). Instant de la rencontre :`,d/(v1+v2),"s",[d/Math.abs(v1-v2||1),d/v1,d*(v1+v2)])}
+()=>{const v=ri(1,40),t=ri(1,120);return XQ(N(`Un mobile en MRU à ${v} m/s pendant ${t} s. Distance parcourue :`,v*t,"m",[v/t,t/v,v+t]),`MRU : la vitesse est constante, d = v × t.¶d = ${v} × ${t} = §`)},
+()=>{const v=ri(10,150,5);return XQ(N(`Convertir ${v} km/h en m/s :`,v/3.6,"m/s",[v*3.6,v/36,v/1000]),`1 m/s = 3,6 km/h : on divise par 3,6.¶v = ${v} / 3,6 = §`)},
+()=>{const v=ri(1,50,0.5);return XQ(N(`Convertir ${fx(v)} m/s en km/h :`,v*3.6,"km/h",[v/3.6,v*36,v*1000]),`1 m/s = 3,6 km/h : on multiplie par 3,6.¶v = ${fx(v)} × 3,6 = §`)},
+()=>{const a=ri(0.5,5,0.5),t=ri(1,20);return XQ(N(`Un mobile part du repos avec a = ${fx(a)} m/s². Distance parcourue en ${t} s :`,0.5*a*t*t,"m",[a*t*t,a*t,0.5*a*t]),`Départ du repos : v₀ = 0, donc d = ½ a t².¶d = 0,5 × ${fx(a)} × ${t}² = §`)},
+()=>{const a=ri(0.5,5,0.5),t=ri(1,20),v0=ri(0,10);return XQ(N(`MRUV : v₀ = ${v0} m/s, a = ${fx(a)} m/s². Vitesse à t = ${t} s :`,v0+a*t,"m/s",[a*t,v0*t+a,v0+0.5*a*t]),`MRUV : v = v₀ + a t.¶v = ${v0} + ${fx(a)} × ${t} = §`)},
+()=>{const v0=ri(5,30),a=ri(1,8,0.5);return XQ(N(`Une voiture roulant à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Distance de freinage :`,v0*v0/(2*a),"m",[v0*v0/a,v0/a,v0*v0*a/2]),`v² − v₀² = 2 a d, avec v = 0 à l'arrêt et une décélération : 0 − v₀² = −2 a d.¶Donc d = v₀² / (2 a).¶d = ${v0}² / (2 × ${fx(a)}) = §`)},
+()=>{const v0=ri(5,30),a=ri(1,8,0.5);return XQ(N(`Une voiture à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Durée du freinage :`,v0/a,"s",[v0*a,v0*v0/(2*a),a/v0]),`v = v₀ − a t, et v = 0 à l'arrêt, donc t = v₀ / a.¶t = ${v0} / ${fx(a)} = §`)},
+()=>{const R=ri(0.1,5,0.1),w=ri(1,30);return XQ(N(`Un point tourne sur un cercle de rayon ${fx(R)} m à ω = ${w} rad/s. Vitesse linéaire :`,R*w,"m/s",[w/R,R/w,2*Math.PI*R*w]),`v = R ω.¶v = ${fx(R)} × ${w} = §`)},
+()=>{const n=ri(10,3000,10);return XQ(N(`Une roue tourne à ${n} tours/min. Vitesse angulaire :`,n*2*Math.PI/60,"rad/s",[n/60,n*2*Math.PI,n*60/(2*Math.PI)]),`Un tour correspond à 2π rad et une minute à 60 s.¶ω = 2 × π × ${n} / 60 = §`)},
+()=>{const v1=ri(5,30),v2=ri(5,30),d=ri(100,2000,50);return XQ(N(`Deux mobiles partent l'un vers l'autre, distants de ${d} m, à ${v1} m/s et ${v2} m/s (MRU). Instant de la rencontre :`,d/(v1+v2),"s",[d/Math.abs(v1-v2||1),d/v1,d*(v1+v2)]),`Les mobiles vont l'un vers l'autre : la distance diminue de ${v1} + ${v2} = ${v1+v2} m chaque seconde.¶t = ${d} / ${v1+v2} = §`)}
 ]),
 // 9 Travail et puissance
 chap([
@@ -279,15 +279,15 @@ chap([
 ["1 mégawatt (MW) est égal à :","10⁶ W","10³ W","10⁹ W","100 W"],
 ["Le travail de la réaction normale d'un support pendant un glissement est :","nul","positif","négatif","égal au poids"]
 ],[
-()=>{const F=ri(5,500,5),d=ri(1,50),a=pick([0,30,45,60,90,120,180]);return N(`Une force de ${F} N déplace son point d'application de ${d} m ; angle entre force et déplacement : ${a}°. Travail :`,F*d*cosd(a),"J",[F*d,F*d*sind(a)||F*d/2,-F*d*cosd(a)||F*d*2])},
-()=>{const m=ri(1,100),h=ri(1,50);return N(`Travail du poids d'un corps de ${m} kg qui descend de ${h} m (g = 10 N/kg) :`,m*10*h,"J",[-m*10*h,m*h,m*10/h])},
-()=>{const m=ri(1,100),h=ri(1,50);return N(`Travail du poids d'un corps de ${m} kg qui monte de ${h} m (g = 10 N/kg) :`,-m*10*h,"J",[m*10*h,m*h,-m*h])},
-()=>{const W=ri(100,50000,100),t=ri(1,300);return N(`Un travail de ${fx(W)} J est effectué en ${t} s. Puissance moyenne :`,W/t,"W",[W*t,t/W,W/t/1000])},
-()=>{const F=ri(10,2000,10),v=ri(0.5,30,0.5);return N(`Une force de ${F} N, parallèle à la vitesse, s'applique à un objet à ${fx(v)} m/s. Puissance :`,F*v,"W",[F/v,v/F,F*v/2])},
-()=>{const m=ri(1,80),L=ri(1,20),a=ri(5,60,5);return N(`Un corps de ${m} kg descend un plan incliné de ${a}° sur ${L} m (g = 10 N/kg). Travail du poids :`,m*10*L*Math.sin(a*DR),"J",[m*10*L*Math.cos(a*DR),m*10*L,-m*10*L*Math.sin(a*DR)])},
-()=>{const P=ri(100,5000,100),t=ri(1,60);return N(`Un moteur de ${P} W fonctionne ${t} min. Travail fourni :`,P*t*60,"J",[P*t,P/t,P*t*3600])},
-()=>{const m=ri(50,2000,50),h=ri(2,30),t=ri(5,120);return N(`Une grue soulève ${m} kg de ${h} m en ${t} s à vitesse constante (g = 10 N/kg). Puissance :`,m*10*h/t,"W",[m*10*h,m*h/t,m*10*t/h])},
-()=>{const f=ri(5,200,5),d=ri(1,100);return N(`Une force de frottement de ${f} N s'oppose au déplacement sur ${d} m. Travail des frottements :`,-f*d,"J",[f*d,0,-f/d])}
+()=>{const F=ri(5,500,5),d=ri(1,50),a=pick([0,30,45,60,90,120,180]);return XQ(N(`Une force de ${F} N déplace son point d'application de ${d} m ; angle entre force et déplacement : ${a}°. Travail :`,F*d*cosd(a),"J",[F*d,F*d*sind(a)||F*d/2,-F*d*cosd(a)||F*d*2]),`W = F × AB × cos α.¶W = ${F} × ${d} × cos ${a}° = §`)},
+()=>{const m=ri(1,100),h=ri(1,50);return XQ(N(`Travail du poids d'un corps de ${m} kg qui descend de ${h} m (g = 10 N/kg) :`,m*10*h,"J",[-m*10*h,m*h,m*10/h]),`Le corps descend : le poids est moteur, son travail est positif. W = m g h.¶W = ${m} × 10 × ${h} = §`)},
+()=>{const m=ri(1,100),h=ri(1,50);return XQ(N(`Travail du poids d'un corps de ${m} kg qui monte de ${h} m (g = 10 N/kg) :`,-m*10*h,"J",[m*10*h,m*h,-m*h]),`Le corps monte : le poids est résistant, son travail est négatif. W = − m g h.¶W = −${m} × 10 × ${h} = §`)},
+()=>{const W=ri(100,50000,100),t=ri(1,300);return XQ(N(`Un travail de ${fx(W)} J est effectué en ${t} s. Puissance moyenne :`,W/t,"W",[W*t,t/W,W/t/1000]),`P = W / t.¶P = ${W} / ${t} = §`)},
+()=>{const F=ri(10,2000,10),v=ri(0.5,30,0.5);return XQ(N(`Une force de ${F} N, parallèle à la vitesse, s'applique à un objet à ${fx(v)} m/s. Puissance :`,F*v,"W",[F/v,v/F,F*v/2]),`La force est parallèle à la vitesse : cos 0° = 1, donc P = F × v.¶P = ${F} × ${fx(v)} = §`)},
+()=>{const m=ri(1,80),L=ri(1,20),a=ri(5,60,5);return XQ(N(`Un corps de ${m} kg descend un plan incliné de ${a}° sur ${L} m (g = 10 N/kg). Travail du poids :`,m*10*L*Math.sin(a*DR),"J",[m*10*L*Math.cos(a*DR),m*10*L,-m*10*L*Math.sin(a*DR)]),`Hauteur de descente : h = L sin α = ${L} × sin ${a}° = ${fx(L*Math.sin(a*DR))} m.¶W = m g h.¶W = ${m} × 10 × ${L} × sin ${a}° = §`)},
+()=>{const P=ri(100,5000,100),t=ri(1,60);return XQ(N(`Un moteur de ${P} W fonctionne ${t} min. Travail fourni :`,P*t*60,"J",[P*t,P/t,P*t*3600]),`W = P × t, avec t en secondes : ${t} min = ${t*60} s.¶W = ${P} × ${t*60} = §`)},
+()=>{const m=ri(50,2000,50),h=ri(2,30),t=ri(5,120);return XQ(N(`Une grue soulève ${m} kg de ${h} m en ${t} s à vitesse constante (g = 10 N/kg). Puissance :`,m*10*h/t,"W",[m*10*h,m*h/t,m*10*t/h]),`Vitesse constante : la force de la grue est égale au poids, F = m g = ${m*10} N.¶Travail : W = F h = ${m*10} × ${h} = ${m*10*h} J.¶P = W / t = ${m*10*h} / ${t} = §`)},
+()=>{const f=ri(5,200,5),d=ri(1,100);return XQ(N(`Une force de frottement de ${f} N s'oppose au déplacement sur ${d} m. Travail des frottements :`,-f*d,"J",[f*d,0,-f/d]),`Le frottement est opposé au déplacement : α = 180° et cos 180° = −1.¶W = −${f} × ${d} = §`)}
 ]),
 // 10 Énergie mécanique
 chap([
@@ -308,16 +308,16 @@ chap([
 ["L'énergie perdue par frottements se retrouve sous forme :","de chaleur","de masse","de lumière uniquement","d'énergie potentielle"],
 ["Au point le plus haut d'un saut vertical, la vitesse est :","nulle","maximale","égale à g","constante"]
 ],[
-()=>{const m=ri(0.1,1500,0.1),v=ri(1,40);return N(`Énergie cinétique d'un corps de ${fx(m)} kg à ${v} m/s :`,0.5*m*v*v,"J",[m*v*v,0.5*m*v,m*v])},
-()=>{const m=ri(0.1,100,0.1),h=ri(1,100);return N(`Énergie potentielle de pesanteur d'un corps de ${fx(m)} kg à ${h} m (référence au sol, g = 10 N/kg) :`,m*10*h,"J",[m*h,0.5*m*10*h,m*10/h])},
-()=>{const k=ri(10,500,10),x=ri(1,20);return N(`Énergie potentielle élastique d'un ressort (k = ${k} N/m) comprimé de ${x} cm :`,0.5*k*(x/100)**2,"J",[k*x/100,0.5*k*x*x,k*(x/100)**2])},
-()=>{const h=ri(1,80);return N(`Un corps tombe sans vitesse initiale d'une hauteur de ${h} m sans frottements (g = 10 N/kg). Vitesse à l'arrivée au sol (v = √<span class="rt">2 g h</span>) :`,Math.sqrt(20*h),"m/s",[20*h,Math.sqrt(10*h),10*h])},
-()=>{const v=ri(2,30);return N(`On lance un corps verticalement vers le haut à ${v} m/s (g = 10 N/kg, sans frottements). Hauteur maximale :`,v*v/20,"m",[v*v/10,v/20,v/10])},
-()=>{const m=ri(1,20),v1=ri(1,10),v2=ri(11,30);return N(`La vitesse d'un corps de ${m} kg passe de ${v1} m/s à ${v2} m/s. Somme des travaux des forces :`,0.5*m*(v2*v2-v1*v1),"J",[0.5*m*(v2-v1)**2,m*(v2*v2-v1*v1),0.5*m*(v2*v2+v1*v1)])},
-()=>{const m=ri(0.5,10,0.5),h=ri(1,20),v=ri(1,Math.floor(Math.sqrt(20*h))-1);const W=0.5*m*v*v-m*10*h;return N(`Un corps de ${fx(m)} kg glisse d'une hauteur de ${h} m sans vitesse initiale et arrive en bas à ${v} m/s (g = 10 N/kg). Travail des frottements :`,W,"J",[-W,m*10*h,0.5*m*v*v])},
-()=>{const k=ri(50,500,10),x=ri(2,20),m=ri(0.05,1,0.05);return N(`Un ressort (k = ${k} N/m) comprimé de ${x} cm lance horizontalement une bille de ${fx(m)} kg sans frottements. Vitesse de la bille :`,Math.sqrt(k*(x/100)**2/m),"m/s",[k*(x/100)**2/m,Math.sqrt(k*x*x/m),Math.sqrt(k*(x/100)/m)])},
-()=>{const m=ri(1,10),L=ri(1,10),a=ri(10,60,5);return N(`Un corps de ${m} kg part du repos et glisse sans frottements sur ${L} m le long d'un plan incliné de ${a}° (g = 10 N/kg). Vitesse finale :`,Math.sqrt(2*10*L*Math.sin(a*DR)),"m/s",[Math.sqrt(2*10*L),Math.sqrt(2*10*L*Math.cos(a*DR)),2*10*L*Math.sin(a*DR)])},
-()=>{const v=pick([10,15,20,25,30]),f=pick([4000,5000,6000,8000]),m=pick([800,1000,1200]);return N(`Une voiture de ${m} kg roule à ${v} m/s. Force de freinage : ${f} N. Distance de freinage :`,m*v*v/(2*f),"m",[m*v*v/f,m*v/f,v*v/20+0.5])}
+()=>{const m=ri(0.1,1500,0.1),v=ri(1,40);return XQ(N(`Énergie cinétique d'un corps de ${fx(m)} kg à ${v} m/s :`,0.5*m*v*v,"J",[m*v*v,0.5*m*v,m*v]),`Ec = ½ m v².¶Ec = 0,5 × ${fx(m)} × ${v}² = §`)},
+()=>{const m=ri(0.1,100,0.1),h=ri(1,100);return XQ(N(`Énergie potentielle de pesanteur d'un corps de ${fx(m)} kg à ${h} m (référence au sol, g = 10 N/kg) :`,m*10*h,"J",[m*h,0.5*m*10*h,m*10/h]),`Epp = m g z, avec la référence au sol.¶Epp = ${fx(m)} × 10 × ${h} = §`)},
+()=>{const k=ri(10,500,10),x=ri(1,20);return XQ(N(`Énergie potentielle élastique d'un ressort (k = ${k} N/m) comprimé de ${x} cm :`,0.5*k*(x/100)**2,"J",[k*x/100,0.5*k*x*x,k*(x/100)**2]),`Epe = ½ k x², avec x en mètres : ${x} cm = ${fx(x/100)} m.¶Epe = 0,5 × ${k} × ${fx(x/100)}² = §`)},
+()=>{const h=ri(1,80);return XQ(N(`Un corps tombe sans vitesse initiale d'une hauteur de ${h} m sans frottements (g = 10 N/kg). Vitesse à l'arrivée au sol (v = √<span class="rt">2 g h</span>) :`,Math.sqrt(20*h),"m/s",[20*h,Math.sqrt(10*h),10*h]),`Théorème de l'énergie cinétique : ½ m v² − 0 = m g h.¶La masse se simplifie : v² = 2 g h.¶v = √<span class="rt">2 × 10 × ${h}</span> = §`)},
+()=>{const v=ri(2,30);return XQ(N(`On lance un corps verticalement vers le haut à ${v} m/s (g = 10 N/kg, sans frottements). Hauteur maximale :`,v*v/20,"m",[v*v/10,v/20,v/10]),`Théorème de l'énergie cinétique jusqu'au sommet : 0 − ½ m v² = − m g h.¶Donc h = v² / (2 g).¶h = ${v}² / (2 × 10) = §`)},
+()=>{const m=ri(1,20),v1=ri(1,10),v2=ri(11,30);return XQ(N(`La vitesse d'un corps de ${m} kg passe de ${v1} m/s à ${v2} m/s. Somme des travaux des forces :`,0.5*m*(v2*v2-v1*v1),"J",[0.5*m*(v2-v1)**2,m*(v2*v2-v1*v1),0.5*m*(v2*v2+v1*v1)]),`Théorème de l'énergie cinétique : la somme des travaux est égale à la variation de Ec.¶ΣW = ½ m (v₂² − v₁²).¶ΣW = 0,5 × ${m} × (${v2}² − ${v1}²) = §`)},
+()=>{const m=ri(0.5,10,0.5),h=ri(1,20),v=ri(1,Math.floor(Math.sqrt(20*h))-1);const W=0.5*m*v*v-m*10*h;return XQ(N(`Un corps de ${fx(m)} kg glisse d'une hauteur de ${h} m sans vitesse initiale et arrive en bas à ${v} m/s (g = 10 N/kg). Travail des frottements :`,W,"J",[-W,m*10*h,0.5*m*v*v]),`Théorème de l'énergie cinétique : ½ m v² − 0 = W(poids) + W(frottements).¶W(poids) = m g h = ${fx(m*10*h)} J et ½ m v² = ${fx(0.5*m*v*v)} J.¶W(frottements) = ${fx(0.5*m*v*v)} − ${fx(m*10*h)} = §`)},
+()=>{const k=ri(50,500,10),x=ri(2,20),m=ri(0.05,1,0.05);return XQ(N(`Un ressort (k = ${k} N/m) comprimé de ${x} cm lance horizontalement une bille de ${fx(m)} kg sans frottements. Vitesse de la bille :`,Math.sqrt(k*(x/100)**2/m),"m/s",[k*(x/100)**2/m,Math.sqrt(k*x*x/m),Math.sqrt(k*(x/100)/m)]),`L'énergie du ressort devient de l'énergie cinétique : ½ m v² = ½ k x², avec x = ${fx(x/100)} m.¶Donc v² = k x² / m.¶v = √<span class="rt">${k} × ${fx(x/100)}² / ${fx(m)}</span> = §`)},
+()=>{const m=ri(1,10),L=ri(1,10),a=ri(10,60,5);return XQ(N(`Un corps de ${m} kg part du repos et glisse sans frottements sur ${L} m le long d'un plan incliné de ${a}° (g = 10 N/kg). Vitesse finale :`,Math.sqrt(2*10*L*Math.sin(a*DR)),"m/s",[Math.sqrt(2*10*L),Math.sqrt(2*10*L*Math.cos(a*DR)),2*10*L*Math.sin(a*DR)]),`Hauteur de descente : h = L sin α.¶Théorème de l'énergie cinétique : ½ m v² = m g L sin α, donc v² = 2 g L sin α.¶v = √<span class="rt">2 × 10 × ${L} × (sin ${a}°)</span> = §`)},
+()=>{const v=pick([10,15,20,25,30]),f=pick([4000,5000,6000,8000]),m=pick([800,1000,1200]);return XQ(N(`Une voiture de ${m} kg roule à ${v} m/s. Force de freinage : ${f} N. Distance de freinage :`,m*v*v/(2*f),"m",[m*v*v/f,m*v/f,v*v/20+0.5]),`Théorème de l'énergie cinétique jusqu'à l'arrêt : 0 − ½ m v² = − F d.¶Donc d = m v² / (2 F).¶d = ${m} × ${v}² / (2 × ${f}) = §`)}
 ]),
 // 11 Transferts thermiques
 chap([
@@ -334,14 +334,14 @@ chap([
 ["Le transfert de chaleur se fait spontanément :","du corps chaud vers le corps froid","du froid vers le chaud","dans les deux sens également","jamais"],
 ["Le métal est un bon conducteur thermique, le bois est :","un mauvais conducteur (isolant thermique)","un excellent conducteur","un métal","une source de chaleur"]
 ],[
-()=>{const m=ri(0.1,10,0.1),d=ri(5,80);return N(`Chaleur nécessaire pour chauffer ${fx(m)} kg d'eau de ${d} °C (c = 4 180 J·kg⁻¹·K⁻¹) :`,m*4180*d,"J",[4180*d,m*4180,m*d])},
-()=>{const m=ri(0.1,5,0.1),c=pick([450,900,385,130]),d=ri(5,200,5);return N(`Chaleur pour chauffer ${fx(m)} kg d'un métal (c = ${c} J·kg⁻¹·K⁻¹) de ${d} °C :`,m*c*d,"J",[c*d,m*c,m*d])},
-()=>{const m=ri(0.05,5,0.05);return N(`Chaleur nécessaire pour faire fondre ${fx(m)} kg de glace à 0 °C (L_f = 334 kJ/kg) :`,m*334,"kJ",[334/m,m*4.18,m*3.34])},
-()=>{const m1=ri(0.1,1,0.05),t1=ri(10,30),m2=ri(0.1,1,0.05),t2=ri(50,90);return N(`On mélange ${fx(m1)} kg d'eau à ${t1} °C et ${fx(m2)} kg d'eau à ${t2} °C (calorimètre parfait). Température finale :`,(m1*t1+m2*t2)/(m1+m2),"°C",[(t1+t2)/2,(m1*t2+m2*t1)/(m1+m2),t2-t1])},
-()=>{const Q=ri(1000,500000,1000),m=ri(0.5,5,0.5);return N(`Une masse de ${fx(m)} kg d'eau reçoit ${fx(Q)} J (c = 4 180 J·kg⁻¹·K⁻¹). Élévation de température :`,Q/(m*4180),"°C",[Q/4180,Q*m/4180,Q/m])},
-()=>{const P=ri(500,3000,100),m=ri(0.5,3,0.5),d=ri(20,80,5);return N(`Une bouilloire de ${P} W chauffe ${fx(m)} kg d'eau de ${d} °C (pertes négligées, c = 4 180). Durée du chauffage :`,m*4180*d/P,"s",[P/(m*4180*d),m*4180*d,m*4180*d/P/60])},
-()=>{const t=ri(-50,150);return N(`Convertir ${t} °C en kelvins :`,t+273,"K",[t-273,273-t,t])},
-()=>{const m=ri(0.1,2,0.1),c=pick([450,900,385]),t1=ri(80,150,10),me=ri(0.5,2,0.1),te=ri(10,25);const tf=(m*c*t1+me*4180*te)/(m*c+me*4180);return N(`Un bloc de ${fx(m)} kg (c = ${c}) à ${t1} °C est plongé dans ${fx(me)} kg d'eau à ${te} °C. Température d'équilibre :`,tf,"°C",[(t1+te)/2,(m*t1+me*te)/(m+me),te+(t1-te)*m/me])}
+()=>{const m=ri(0.1,10,0.1),d=ri(5,80);return XQ(N(`Chaleur nécessaire pour chauffer ${fx(m)} kg d'eau de ${d} °C (c = 4 180 J·kg⁻¹·K⁻¹) :`,m*4180*d,"J",[4180*d,m*4180,m*d]),`Q = m c Δθ.¶Q = ${fx(m)} × 4180 × ${d} = §`)},
+()=>{const m=ri(0.1,5,0.1),c=pick([450,900,385,130]),d=ri(5,200,5);return XQ(N(`Chaleur pour chauffer ${fx(m)} kg d'un métal (c = ${c} J·kg⁻¹·K⁻¹) de ${d} °C :`,m*c*d,"J",[c*d,m*c,m*d]),`Q = m c Δθ.¶Q = ${fx(m)} × ${c} × ${d} = §`)},
+()=>{const m=ri(0.05,5,0.05);return XQ(N(`Chaleur nécessaire pour faire fondre ${fx(m)} kg de glace à 0 °C (L_f = 334 kJ/kg) :`,m*334,"kJ",[334/m,m*4.18,m*3.34]),`La glace est déjà à 0 °C : elle change seulement d'état, Q = m L_f.¶Q = ${fx(m)} × 334 = §`)},
+()=>{const m1=ri(0.1,1,0.05),t1=ri(10,30),m2=ri(0.1,1,0.05),t2=ri(50,90);return XQ(N(`On mélange ${fx(m1)} kg d'eau à ${t1} °C et ${fx(m2)} kg d'eau à ${t2} °C (calorimètre parfait). Température finale :`,(m1*t1+m2*t2)/(m1+m2),"°C",[(t1+t2)/2,(m1*t2+m2*t1)/(m1+m2),t2-t1]),`La chaleur cédée par l'eau chaude est reçue par l'eau froide : m₁ c (θ − θ₁) + m₂ c (θ − θ₂) = 0.¶c se simplifie : θ = (m₁ θ₁ + m₂ θ₂) / (m₁ + m₂).¶θ = (${fx(m1)} × ${t1} + ${fx(m2)} × ${t2}) / (${fx(m1)} + ${fx(m2)}) = §`)},
+()=>{const Q=ri(1000,500000,1000),m=ri(0.5,5,0.5);return XQ(N(`Une masse de ${fx(m)} kg d'eau reçoit ${fx(Q)} J (c = 4 180 J·kg⁻¹·K⁻¹). Élévation de température :`,Q/(m*4180),"°C",[Q/4180,Q*m/4180,Q/m]),`Q = m c Δθ, donc Δθ = Q / (m c).¶Δθ = ${Q} / (${fx(m)} × 4180) = §`)},
+()=>{const P=ri(500,3000,100),m=ri(0.5,3,0.5),d=ri(20,80,5);return XQ(N(`Une bouilloire de ${P} W chauffe ${fx(m)} kg d'eau de ${d} °C (pertes négligées, c = 4 180). Durée du chauffage :`,m*4180*d/P,"s",[P/(m*4180*d),m*4180*d,m*4180*d/P/60]),`Chaleur nécessaire : Q = m c Δθ = ${fx(m)} × 4180 × ${d} = ${fx(m*4180*d)} J.¶P = Q / t, donc t = Q / P.¶t = ${fx(m)} × 4180 × ${d} / ${P} = §`)},
+()=>{const t=ri(-50,150);return XQ(N(`Convertir ${t} °C en kelvins :`,t+273,"K",[t-273,273-t,t]),`T = θ + 273.¶T = ${t} + 273 = §`)},
+()=>{const m=ri(0.1,2,0.1),c=pick([450,900,385]),t1=ri(80,150,10),me=ri(0.5,2,0.1),te=ri(10,25);const tf=(m*c*t1+me*4180*te)/(m*c+me*4180);return XQ(N(`Un bloc de ${fx(m)} kg (c = ${c}) à ${t1} °C est plongé dans ${fx(me)} kg d'eau à ${te} °C. Température d'équilibre :`,tf,"°C",[(t1+te)/2,(m*t1+me*te)/(m+me),te+(t1-te)*m/me]),`Système isolé : m c (θ − θ₁) + m′ c′ (θ − θ₂) = 0.¶Donc θ = (m c θ₁ + m′ c′ θ₂) / (m c + m′ c′).¶θ = (${fx(m)} × ${c} × ${t1} + ${fx(me)} × 4180 × ${te}) / (${fx(m)} × ${c} + ${fx(me)} × 4180) = §`)}
 ]),
 // 12 Champ magnétique
 chap([
@@ -362,12 +362,12 @@ chap([
 ["Le bonhomme d'Ampère montre le sens du champ avec :","son bras gauche","son bras droit","sa tête","ses pieds"],
 ["Le pôle Nord d'une aiguille aimantée pointe vers :","le Nord géographique","le Sud géographique","l'Est","le haut"]
 ],[
-()=>{const N0=ri(100,2000,50),L=ri(0.1,1,0.05),I=ri(0.1,5,0.1);return N(`Solénoïde de ${N0} spires, longueur ${fx(L)} m, parcouru par ${fx(I)} A. Champ au centre (μ₀ = 4π × 10⁻⁷) :`,4*Math.PI*1e-7*N0/L*I,"T",[4*Math.PI*1e-7*N0*I,4*Math.PI*1e-7*N0*L*I,1e-7*N0/L*I])},
-()=>{const n=ri(500,5000,100),I=ri(0.1,5,0.1);return N(`Solénoïde comportant ${n} spires par mètre, parcouru par ${fx(I)} A. Champ (μ₀ = 4π × 10⁻⁷) :`,4*Math.PI*1e-7*n*I,"T",[4*Math.PI*1e-7*n/I,1e-7*n*I,4*Math.PI*n*I])},
-()=>{const B=ri(1,20)*1e-3,n=ri(500,5000,100);return N(`On veut B = ${fx(B)} T dans un solénoïde de ${n} spires/m (μ₀ = 4π × 10⁻⁷). Intensité nécessaire :`,B/(4*Math.PI*1e-7*n),"A",[B*4*Math.PI*1e-7*n,B/n,n/B])},
-()=>{const a=ri(5,85);const B1=2e-5,B2=B1*Math.tan(a*DR);return N(`Une aiguille aimantée dévie de ${a}° sous l'effet d'un champ B perpendiculaire au champ terrestre horizontal B_h = 2 × 10⁻⁵ T. Valeur de B (B = B_h tan α) :`,B2,"T",[B1*Math.sin(a*DR),B1*Math.cos(a*DR),B1/Math.tan(a*DR)])},
-()=>{const B1=ri(1,10),B2=ri(1,10);return N(`Deux champs perpendiculaires de ${B1} mT et ${B2} mT se superposent. Intensité du champ résultant :`,Math.sqrt(B1*B1+B2*B2),"mT",[B1+B2,Math.abs(B1-B2),B1*B2])},
-()=>{const B1=ri(1,10),B2=ri(1,10);return N(`Deux champs perpendiculaires de ${B1} mT et ${B2} mT : angle du champ résultant avec le premier :`,Math.atan(B2/B1)/DR,"°",[Math.atan(B1/B2)/DR,45,90-Math.atan(B1/B2)/DR+5],3)}
+()=>{const N0=ri(100,2000,50),L=ri(0.1,1,0.05),I=ri(0.1,5,0.1);return XQ(N(`Solénoïde de ${N0} spires, longueur ${fx(L)} m, parcouru par ${fx(I)} A. Champ au centre (μ₀ = 4π × 10⁻⁷) :`,4*Math.PI*1e-7*N0/L*I,"T",[4*Math.PI*1e-7*N0*I,4*Math.PI*1e-7*N0*L*I,1e-7*N0/L*I]),`Nombre de spires par mètre : n = N / L = ${N0} / ${fx(L)} = ${fx(N0/L)}.¶B = μ₀ n I.¶B = 4 × π × 10⁻⁷ × ${N0} × ${fx(I)} / ${fx(L)} = §`)},
+()=>{const n=ri(500,5000,100),I=ri(0.1,5,0.1);return XQ(N(`Solénoïde comportant ${n} spires par mètre, parcouru par ${fx(I)} A. Champ (μ₀ = 4π × 10⁻⁷) :`,4*Math.PI*1e-7*n*I,"T",[4*Math.PI*1e-7*n/I,1e-7*n*I,4*Math.PI*n*I]),`B = μ₀ n I.¶B = 4 × π × 10⁻⁷ × ${n} × ${fx(I)} = §`)},
+()=>{const B=ri(1,20)*1e-3,n=ri(500,5000,100);return XQ(N(`On veut B = ${fx(B)} T dans un solénoïde de ${n} spires/m (μ₀ = 4π × 10⁻⁷). Intensité nécessaire :`,B/(4*Math.PI*1e-7*n),"A",[B*4*Math.PI*1e-7*n,B/n,n/B]),`B = μ₀ n I, donc I = B / (μ₀ n).¶I = ${fx(B)} / (4 × π × 10⁻⁷ × ${n}) = §`)},
+()=>{const a=ri(5,85);const B1=2e-5,B2=B1*Math.tan(a*DR);return XQ(N(`Une aiguille aimantée dévie de ${a}° sous l'effet d'un champ B perpendiculaire au champ terrestre horizontal B_h = 2 × 10⁻⁵ T. Valeur de B (B = B_h tan α) :`,B2,"T",[B1*Math.sin(a*DR),B1*Math.cos(a*DR),B1/Math.tan(a*DR)]),`L'aiguille s'aligne sur le champ total. B et B_h sont perpendiculaires : tan α = B / B_h.¶B = B_h tan α.¶B = 2 × 10⁻⁵ × tan ${a}° = §`)},
+()=>{const B1=ri(1,10),B2=ri(1,10);return XQ(N(`Deux champs perpendiculaires de ${B1} mT et ${B2} mT se superposent. Intensité du champ résultant :`,Math.sqrt(B1*B1+B2*B2),"mT",[B1+B2,Math.abs(B1-B2),B1*B2]),`Les deux champs sont perpendiculaires. Théorème de Pythagore : B² = B₁² + B₂².¶B = √<span class="rt">${B1}² + ${B2}²</span> = §`)},
+()=>{const B1=ri(1,10),B2=ri(1,10);return XQ(N(`Deux champs perpendiculaires de ${B1} mT et ${B2} mT : angle du champ résultant avec le premier :`,Math.atan(B2/B1)/DR,"°",[Math.atan(B1/B2)/DR,45,90-Math.atan(B1/B2)/DR+5],3),`Les deux champs sont perpendiculaires : tan α = B₂ / B₁ = ${B2} / ${B1} = ${fx(B2/B1)}.¶α = arctan(${fx(B2/B1)}) = §`)}
 ]),
 // 13 Champ électrostatique et ddp
 chap([
@@ -384,13 +384,13 @@ chap([
 ["L'énergie potentielle électrique d'une charge q au potentiel V est :","Ep = q V","Ep = q / V","Ep = V / q","Ep = q + V"],
 ["Une charge déplacée sur une équipotentielle :","reçoit un travail nul","reçoit un travail maximal","perd sa charge","accélère toujours"]
 ],[
-()=>{const q=ri(1,100),U=ri(10,5000,10);return N(`Travail de la force électrique sur une charge de ${q} nC entre A et B avec U_AB = ${U} V :`,q*1e-9*U,"J",[q*U,q*1e-9/U,U/(q*1e-9)])},
-()=>{const E=ri(100,10000,100),d=ri(1,50),a=pick([0,30,45,60,90]);return N(`Champ uniforme ${fx(E)} V/m ; AB = ${d} cm fait un angle de ${a}° avec le champ. U_AB :`,E*d/100*cosd(a),"V",[E*d*cosd(a)||E*d,E*d/100,E*d/100*sind(a)||E*d/50])},
-()=>{const U=ri(10,5000,10);return N(`Un électron est accéléré sous une tension de ${U} V. Énergie cinétique gagnée :`,U*1.6e-19,"J",[U,U/1.6e-19,U*9.1e-31])},
-()=>{const U=ri(10,5000,10);return N(`Énergie gagnée en eV par un électron accéléré sous ${U} V :`,U,"eV",[U*1.6e-19,U/2,2*U])},
-()=>{const U=ri(100,2000,50);return N(`Un électron (m = 9,1 × 10⁻³¹ kg) part du repos et est accéléré sous ${U} V. Vitesse acquise (v = √<span class="rt">2 e U / m</span>) :`,Math.sqrt(2*1.6e-19*U/9.1e-31),"m/s",[2*1.6e-19*U/9.1e-31,Math.sqrt(1.6e-19*U/9.1e-31),Math.sqrt(2*U/9.1e-31)])},
-()=>{const VA=ri(-100,100,5),VB=ri(-100,100,5),q=ri(1,10);if(VA===VB)return N("V_A = 50 V ; V_B = 20 V. U_AB :",30,"V",[-30,70,2.5]);return N(`Une charge de ${q} μC passe de A (V_A = ${VA} V) à B (V_B = ${VB} V). Travail de la force électrique :`,q*1e-6*(VA-VB),"J",[q*1e-6*(VB-VA),q*(VA-VB),q*1e-6*(VA+VB)])},
-()=>{const U=ri(50,5000,50),d=ri(0.5,10,0.5);return N(`Deux plaques distantes de ${fx(d)} cm sont soumises à ${U} V. Champ :`,U/(d/100),"V/m",[U*d,U/d,U*d/100])}
+()=>{const q=ri(1,100),U=ri(10,5000,10);return XQ(N(`Travail de la force électrique sur une charge de ${q} nC entre A et B avec U_AB = ${U} V :`,q*1e-9*U,"J",[q*U,q*1e-9/U,U/(q*1e-9)]),`W = q U_AB, avec q = ${q} × 10⁻⁹ C.¶W = ${q} × 10⁻⁹ × ${U} = §`)},
+()=>{const E=ri(100,10000,100),d=ri(1,50),a=pick([0,30,45,60,90]);return XQ(N(`Champ uniforme ${fx(E)} V/m ; AB = ${d} cm fait un angle de ${a}° avec le champ. U_AB :`,E*d/100*cosd(a),"V",[E*d*cosd(a)||E*d,E*d/100,E*d/100*sind(a)||E*d/50]),`U_AB = E × AB × cos α, avec AB = ${fx(d/100)} m.¶U_AB = ${E} × ${fx(d/100)} × cos ${a}° = §`)},
+()=>{const U=ri(10,5000,10);return XQ(N(`Un électron est accéléré sous une tension de ${U} V. Énergie cinétique gagnée :`,U*1.6e-19,"J",[U,U/1.6e-19,U*9.1e-31]),`L'énergie gagnée est égale au travail de la force électrique : Ec = e U.¶Ec = 1,6 × 10⁻¹⁹ × ${U} = §`)},
+()=>{const U=ri(10,5000,10);return XQ(N(`Énergie gagnée en eV par un électron accéléré sous ${U} V :`,U,"eV",[U*1.6e-19,U/2,2*U]),`Une charge e accélérée sous 1 V gagne 1 eV.¶Sous ${U} V, elle gagne ${U} eV.`)},
+()=>{const U=ri(100,2000,50);return XQ(N(`Un électron (m = 9,1 × 10⁻³¹ kg) part du repos et est accéléré sous ${U} V. Vitesse acquise (v = √<span class="rt">2 e U / m</span>) :`,Math.sqrt(2*1.6e-19*U/9.1e-31),"m/s",[2*1.6e-19*U/9.1e-31,Math.sqrt(1.6e-19*U/9.1e-31),Math.sqrt(2*U/9.1e-31)]),`Théorème de l'énergie cinétique : ½ m v² − 0 = e U, donc v² = 2 e U / m.¶v = √<span class="rt">2 × 1,6 × 10⁻¹⁹ × ${U} / (9,1 × 10⁻³¹)</span> = §`)},
+()=>{const VA=ri(-100,100,5),VB=ri(-100,100,5),q=ri(1,10);if(VA===VB)return XQ(N("V_A = 50 V ; V_B = 20 V. U_AB :",30,"V",[-30,70,2.5]),`U_AB = V_A − V_B.¶U_AB = 50 − 20 = §`);return XQ(N(`Une charge de ${q} μC passe de A (V_A = ${VA} V) à B (V_B = ${VB} V). Travail de la force électrique :`,q*1e-6*(VA-VB),"J",[q*1e-6*(VB-VA),q*(VA-VB),q*1e-6*(VA+VB)]),`W = q (V_A − V_B), avec q = ${q} × 10⁻⁶ C.¶V_A − V_B = ${VA} − (${VB}) = ${VA-VB} V.¶W = ${q} × 10⁻⁶ × (${VA-VB}) = §`)},
+()=>{const U=ri(50,5000,50),d=ri(0.5,10,0.5);return XQ(N(`Deux plaques distantes de ${fx(d)} cm sont soumises à ${U} V. Champ :`,U/(d/100),"V/m",[U*d,U/d,U*d/100]),`E = U / d, avec d = ${fx(d/100)} m.¶E = ${U} / ${fx(d/100)} = §`)}
 ]),
 // 14 Puissance électrique
 chap([
@@ -415,17 +415,17 @@ chap([
 ["Le fusible protège un circuit grâce à :","l'effet Joule (il fond)","l'effet photoélectrique","la réflexion","l'induction"],
 ["Pour un conducteur ohmique, P peut aussi s'écrire :","P = U² / R","P = U R","P = R / U²","P = U / R²"]
 ],[
-()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,2,0.1);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance perdue par effet Joule à l'intérieur :`,r*I*I,"W",[E*I,r*I,(E-r*I)*I])},
-()=>{const n=ri(2,6),E=pick([1.5,4.5,9]),r=ri(0.5,2,0.5);return N(`${n} piles identiques (E = ${fx(E)} V, r = ${fx(r)} Ω) en série. Force électromotrice totale :`,n*E,"V",[E,n*E/2,E+n])},
-()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,1.5,0.1);return N(`Rendement d'un générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A :`,100*(E-r*I)/E,"%",[100*r*I/E,100*E/(E-r*I),100-r*I])},
-()=>{const U=ri(1,230),I=ri(0.1,10,0.1);return N(`Puissance reçue par un dipôle : U = ${U} V, I = ${fx(I)} A :`,U*I,"W",[U/I,I/U,U*I*I])},
-()=>{const R=ri(1,500),I=ri(0.1,5,0.1);return N(`Puissance dissipée par effet Joule dans ${R} Ω traversé par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
-()=>{const U=ri(6,230),R=ri(5,500,5);return N(`Puissance dissipée par un conducteur ohmique de ${R} Ω sous ${U} V :`,U*U/R,"W",[U*R,U/R,R/(U*U)])},
-()=>{const Ep=ri(3,200),rp=ri(0.5,10,0.5),I=ri(0.1,5,0.1);return N(`Moteur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Puissance utile (mécanique) :`,Ep*I,"W",[(Ep+rp*I)*I,rp*I*I,Ep/I])},
-()=>{const Ep=ri(3,200),rp=ri(0.5,10,0.5),I=ri(0.1,5,0.1);return N(`Moteur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Rendement :`,100*Ep/(Ep+rp*I),"%",[100*rp*I/(Ep+rp*I),100*(Ep+rp*I)/Ep,100*Ep/(rp*I+1)])},
-()=>{const P=ri(100,3000,100),t=ri(1,10,0.5);return N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P*t*3600,P/t])},
-()=>{const E=ri(6,24),r=ri(0.5,3,0.5),I=ri(0.1,Math.min(3,Math.floor(10*0.6*E/r)/10),0.1);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance fournie au circuit extérieur :`,(E-r*I)*I,"W",[E*I,r*I*I,(E+r*I)*I])},
-()=>{const R=ri(10,200,10),I=ri(0.5,5,0.5),t=ri(1,30);return N(`Chaleur dégagée par un résistor de ${R} Ω parcouru par ${fx(I)} A pendant ${t} min :`,R*I*I*t*60,"J",[R*I*I*t,R*I*t*60,R*I*I/t])}
+()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,2,0.1);return XQ(N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance perdue par effet Joule à l'intérieur :`,r*I*I,"W",[E*I,r*I,(E-r*I)*I]),`La résistance interne chauffe : P_J = r I².¶P_J = ${fx(r)} × ${fx(I)}² = §`)},
+()=>{const n=ri(2,6),E=pick([1.5,4.5,9]),r=ri(0.5,2,0.5);return XQ(N(`${n} piles identiques (E = ${fx(E)} V, r = ${fx(r)} Ω) en série. Force électromotrice totale :`,n*E,"V",[E,n*E/2,E+n]),`En série, les f.é.m. s'ajoutent.¶E(totale) = ${n} × ${fx(E)} = §`)},
+()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,1.5,0.1);return XQ(N(`Rendement d'un générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A :`,100*(E-r*I)/E,"%",[100*r*I/E,100*E/(E-r*I),100-r*I]),`Tension aux bornes : U = E − r I = ${E} − ${fx(r)} × ${fx(I)} = ${fx(E-r*I)} V.¶Rendement = U I / (E I) = U / E.¶Rendement = 100 × ${fx(E-r*I)} / ${E} = §`)},
+()=>{const U=ri(1,230),I=ri(0.1,10,0.1);return XQ(N(`Puissance reçue par un dipôle : U = ${U} V, I = ${fx(I)} A :`,U*I,"W",[U/I,I/U,U*I*I]),`P = U I.¶P = ${U} × ${fx(I)} = §`)},
+()=>{const R=ri(1,500),I=ri(0.1,5,0.1);return XQ(N(`Puissance dissipée par effet Joule dans ${R} Ω traversé par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2]),`Loi de Joule : P = R I².¶P = ${R} × ${fx(I)}² = §`)},
+()=>{const U=ri(6,230),R=ri(5,500,5);return XQ(N(`Puissance dissipée par un conducteur ohmique de ${R} Ω sous ${U} V :`,U*U/R,"W",[U*R,U/R,R/(U*U)]),`P = U I et I = U / R, donc P = U² / R.¶P = ${U}² / ${R} = §`)},
+()=>{const Ep=ri(3,200),rp=ri(0.5,10,0.5),I=ri(0.1,5,0.1);return XQ(N(`Moteur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Puissance utile (mécanique) :`,Ep*I,"W",[(Ep+rp*I)*I,rp*I*I,Ep/I]),`La puissance utile du moteur est P = E′ I.¶P = ${Ep} × ${fx(I)} = §`)},
+()=>{const Ep=ri(3,200),rp=ri(0.5,10,0.5),I=ri(0.1,5,0.1);return XQ(N(`Moteur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Rendement :`,100*Ep/(Ep+rp*I),"%",[100*rp*I/(Ep+rp*I),100*(Ep+rp*I)/Ep,100*Ep/(rp*I+1)]),`Tension aux bornes : U = E′ + r′ I = ${Ep} + ${fx(rp)} × ${fx(I)} = ${fx(Ep+rp*I)} V.¶Rendement = E′ I / (U I) = E′ / U.¶Rendement = 100 × ${Ep} / ${fx(Ep+rp*I)} = §`)},
+()=>{const P=ri(100,3000,100),t=ri(1,10,0.5);return XQ(N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P*t*3600,P/t]),`On met la puissance en kilowatts : ${P} W = ${fx(P/1000)} kW.¶W = P × t = ${fx(P/1000)} × ${fx(t)} = §`)},
+()=>{const E=ri(6,24),r=ri(0.5,3,0.5),I=ri(0.1,Math.min(3,Math.floor(10*0.6*E/r)/10),0.1);return XQ(N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance fournie au circuit extérieur :`,(E-r*I)*I,"W",[E*I,r*I*I,(E+r*I)*I]),`Tension aux bornes : U = E − r I = ${E} − ${fx(r)} × ${fx(I)} = ${fx(E-r*I)} V.¶P = U I = ${fx(E-r*I)} × ${fx(I)} = §`)},
+()=>{const R=ri(10,200,10),I=ri(0.5,5,0.5),t=ri(1,30);return XQ(N(`Chaleur dégagée par un résistor de ${R} Ω parcouru par ${fx(I)} A pendant ${t} min :`,R*I*I*t*60,"J",[R*I*I*t,R*I*t*60,R*I*I/t]),`Loi de Joule : Q = R I² t, avec t = ${t} × 60 = ${t*60} s.¶Q = ${R} × ${fx(I)}² × ${t*60} = §`)}
 ]),
 // 15 Condensateur
 chap([
@@ -443,13 +443,13 @@ chap([
 ["Un condensateur électrolytique :","a un pôle + et un pôle − à respecter","se branche dans n'importe quel sens","n'a pas d'isolant","fonctionne seulement en alternatif"],
 ["Pour un condensateur plan, si l'on rapproche les armatures, la capacité :","augmente","diminue","ne change pas","s'annule"]
 ],[
-()=>{const C=ri(1,1000),U=ri(1,200);return N(`Charge d'un condensateur de ${C} μF sous ${U} V :`,C*1e-6*U,"C",[C*U,C*1e-6/U,U/(C*1e-6)])},
-()=>{const C=ri(1,1000),U=ri(1,200);return N(`Énergie stockée dans un condensateur de ${C} μF sous ${U} V :`,0.5*C*1e-6*U*U,"J",[C*1e-6*U,C*1e-6*U*U,0.5*C*U*U])},
-()=>{const a=ri(1,500),b=ri(1,500);return N(`Capacité équivalente de ${a} μF et ${b} μF en dérivation :`,a+b,"μF",[a*b/(a+b),Math.abs(a-b),a*b])},
-()=>{const a=ri(1,500),b=ri(1,500);return N(`Capacité équivalente de ${a} μF et ${b} μF en série :`,a*b/(a+b),"μF",[a+b,(a+b)/2,a*b])},
-()=>{const S=ri(10,500,10),e=ri(0.1,5,0.1),er=pick([1,2,4,5]);const C=8.85e-12*er*S*1e-4/(e*1e-3);return N(`Condensateur plan : S = ${S} cm², e = ${fx(e)} mm, ε_r = ${er} (ε₀ = 8,85 × 10⁻¹² SI). Capacité :`,C,"F",[C*1000,C/1000,8.85e-12*er*S/e])},
-()=>{const Q=ri(1,500),U=ri(1,100);return N(`Un condensateur porte ${Q} μC sous ${U} V. Capacité :`,Q/U,"μF",[Q*U,U/Q,Q/U*1000])},
-()=>{const C=ri(10,1000,10),I=ri(1,100),t=ri(1,60);return N(`Un condensateur de ${C} μF est chargé par un courant constant de ${I} μA pendant ${t} s. Tension atteinte :`,I*t/C,"V",[C/(I*t),I*C*t,I/C])}
+()=>{const C=ri(1,1000),U=ri(1,200);return XQ(N(`Charge d'un condensateur de ${C} μF sous ${U} V :`,C*1e-6*U,"C",[C*U,C*1e-6/U,U/(C*1e-6)]),`Q = C U, avec C = ${C} × 10⁻⁶ F.¶Q = ${C} × 10⁻⁶ × ${U} = §`)},
+()=>{const C=ri(1,1000),U=ri(1,200);return XQ(N(`Énergie stockée dans un condensateur de ${C} μF sous ${U} V :`,0.5*C*1e-6*U*U,"J",[C*1e-6*U,C*1e-6*U*U,0.5*C*U*U]),`E = ½ C U², avec C = ${C} × 10⁻⁶ F.¶E = 0,5 × ${C} × 10⁻⁶ × ${U}² = §`)},
+()=>{const a=ri(1,500),b=ri(1,500);return XQ(N(`Capacité équivalente de ${a} μF et ${b} μF en dérivation :`,a+b,"μF",[a*b/(a+b),Math.abs(a-b),a*b]),`En dérivation, les capacités s'ajoutent.¶C_eq = ${a} + ${b} = §`)},
+()=>{const a=ri(1,500),b=ri(1,500);return XQ(N(`Capacité équivalente de ${a} μF et ${b} μF en série :`,a*b/(a+b),"μF",[a+b,(a+b)/2,a*b]),`En série : 1 / C_eq = 1 / C₁ + 1 / C₂, donc C_eq = C₁ C₂ / (C₁ + C₂).¶C_eq = ${a} × ${b} / (${a} + ${b}) = §`)},
+()=>{const S=ri(10,500,10),e=ri(0.1,5,0.1),er=pick([1,2,4,5]);const C=8.85e-12*er*S*1e-4/(e*1e-3);return XQ(N(`Condensateur plan : S = ${S} cm², e = ${fx(e)} mm, ε_r = ${er} (ε₀ = 8,85 × 10⁻¹² SI). Capacité :`,C,"F",[C*1000,C/1000,8.85e-12*er*S/e]),`C = ε₀ ε_r S / e, avec S = ${S} × 10⁻⁴ m² et e = ${fx(e)} × 10⁻³ m.¶C = 8,85 × 10⁻¹² × ${er} × ${S} × 10⁻⁴ / (${fx(e)} × 10⁻³) = §`)},
+()=>{const Q=ri(1,500),U=ri(1,100);return XQ(N(`Un condensateur porte ${Q} μC sous ${U} V. Capacité :`,Q/U,"μF",[Q*U,U/Q,Q/U*1000]),`Q = C U, donc C = Q / U. Avec Q en μC, on obtient C en μF.¶C = ${Q} / ${U} = §`)},
+()=>{const C=ri(10,1000,10),I=ri(1,100),t=ri(1,60);return XQ(N(`Un condensateur de ${C} μF est chargé par un courant constant de ${I} μA pendant ${t} s. Tension atteinte :`,I*t/C,"V",[C/(I*t),I*C*t,I/C]),`Charge reçue : Q = I t = ${I} × ${t} = ${I*t} μC.¶U = Q / C.¶U = ${I*t} / ${C} = §`)}
 ]),
 // 16 Courant alternatif
 chap([
@@ -473,14 +473,14 @@ chap([
 ["Dans un conducteur ohmique en alternatif, la puissance moyenne est :","P = U_eff I_eff","P = U_max I_max","P = 0","P = U_max / I_eff"],
 ["Un transformateur fonctionne :","en courant alternatif","en courant continu","sans courant","avec une pile"]
 ],[
-()=>{const k=ri(1,4,0.5),s=pick([0.5,1,2,5]);return N(`Sur un oscilloscope, une tension continue donne un décalage de ${fx(k)} divisions ; sensibilité ${fx(s)} V/div. Tension :`,k*s,"V",[k/s,s/k,k+s])},
-()=>{const U=pick([12,24,110,220,230,380]);return N(`Tension efficace ${U} V. Tension maximale (U_max = U × √<span class="rt">2</span>) :`,U*Math.SQRT2,"V",[U/Math.SQRT2,2*U,U])},
-()=>{const Um=ri(5,400,5);return N(`Tension maximale ${Um} V. Tension efficace :`,Um/Math.SQRT2,"V",[Um*Math.SQRT2,Um/2,Um])},
-()=>{const T=ri(1,100);return N(`Période ${T} ms. Fréquence :`,1000/T,"Hz",[T,T/1000,1/T])},
-()=>{const f=ri(10,1000,10);return N(`Fréquence ${f} Hz. Pulsation :`,2*Math.PI*f,"rad/s",[f/(2*Math.PI),Math.PI*f,2*f])},
-()=>{const d=ri(1,10,0.5),s=pick([0.5,1,2,5,10]);return N(`Oscilloscope : la période occupe ${fx(d)} divisions ; balayage ${fx(s)} ms/div. Fréquence :`,1000/(d*s),"Hz",[d*s,1/(d*s),100/(d*s)])},
-()=>{const d=ri(1,5,0.5),s=pick([1,2,5,10,20,50]);return N(`Oscilloscope : U_max occupe ${fx(d)} divisions ; sensibilité ${s} V/div. Tension efficace :`,d*s/Math.SQRT2,"V",[d*s,d*s*Math.SQRT2,d/s])},
-()=>{const U=ri(10,230),R=ri(10,500,10);return N(`Un résistor de ${R} Ω est alimenté sous ${U} V efficaces. Puissance moyenne :`,U*U/R,"W",[2*U*U/R,U/R,U*R])},
-()=>{const N1=ri(100,2000,50),N2=ri(10,500,10),U1=pick([220,230,110]);return N(`Transformateur : N₁ = ${N1} spires, N₂ = ${N2} spires, U₁ = ${U1} V. Tension secondaire U₂ = U₁ × N₂ / N₁ :`,U1*N2/N1,"V",[U1*N1/N2,U1,N2/N1])}
+()=>{const k=ri(1,4,0.5),s=pick([0.5,1,2,5]);return XQ(N(`Sur un oscilloscope, une tension continue donne un décalage de ${fx(k)} divisions ; sensibilité ${fx(s)} V/div. Tension :`,k*s,"V",[k/s,s/k,k+s]),`Tension = nombre de divisions × sensibilité.¶U = ${fx(k)} × ${fx(s)} = §`)},
+()=>{const U=pick([12,24,110,220,230,380]);return XQ(N(`Tension efficace ${U} V. Tension maximale (U_max = U × √<span class="rt">2</span>) :`,U*Math.SQRT2,"V",[U/Math.SQRT2,2*U,U]),`U_max = U × √<span class="rt">2</span>.¶U_max = ${U} × √<span class="rt">2</span> = §`)},
+()=>{const Um=ri(5,400,5);return XQ(N(`Tension maximale ${Um} V. Tension efficace :`,Um/Math.SQRT2,"V",[Um*Math.SQRT2,Um/2,Um]),`U = U_max / √<span class="rt">2</span>.¶U = ${Um} / √<span class="rt">2</span> = §`)},
+()=>{const T=ri(1,100);return XQ(N(`Période ${T} ms. Fréquence :`,1000/T,"Hz",[T,T/1000,1/T]),`f = 1 / T, avec T en secondes : ${T} ms = ${fx(T/1000)} s.¶f = 1 / (${fx(T/1000)}) = §`)},
+()=>{const f=ri(10,1000,10);return XQ(N(`Fréquence ${f} Hz. Pulsation :`,2*Math.PI*f,"rad/s",[f/(2*Math.PI),Math.PI*f,2*f]),`ω = 2π f.¶ω = 2 × π × ${f} = §`)},
+()=>{const d=ri(1,10,0.5),s=pick([0.5,1,2,5,10]);return XQ(N(`Oscilloscope : la période occupe ${fx(d)} divisions ; balayage ${fx(s)} ms/div. Fréquence :`,1000/(d*s),"Hz",[d*s,1/(d*s),100/(d*s)]),`Période : T = ${fx(d)} × ${fx(s)} = ${fx(d*s)} ms = ${fx(d*s/1000)} s.¶f = 1 / T = 1 / (${fx(d*s/1000)}) = §`)},
+()=>{const d=ri(1,5,0.5),s=pick([1,2,5,10,20,50]);return XQ(N(`Oscilloscope : U_max occupe ${fx(d)} divisions ; sensibilité ${s} V/div. Tension efficace :`,d*s/Math.SQRT2,"V",[d*s,d*s*Math.SQRT2,d/s]),`Tension maximale : U_max = ${fx(d)} × ${s} = ${fx(d*s)} V.¶U = U_max / √<span class="rt">2</span> = ${fx(d*s)} / √<span class="rt">2</span> = §`)},
+()=>{const U=ri(10,230),R=ri(10,500,10);return XQ(N(`Un résistor de ${R} Ω est alimenté sous ${U} V efficaces. Puissance moyenne :`,U*U/R,"W",[2*U*U/R,U/R,U*R]),`P = U² / R, avec la tension efficace.¶P = ${U}² / ${R} = §`)},
+()=>{const N1=ri(100,2000,50),N2=ri(10,500,10),U1=pick([220,230,110]);return XQ(N(`Transformateur : N₁ = ${N1} spires, N₂ = ${N2} spires, U₁ = ${U1} V. Tension secondaire U₂ = U₁ × N₂ / N₁ :`,U1*N2/N1,"V",[U1*N1/N2,U1,N2/N1]),`La tension est proportionnelle au nombre de spires : U₂ / U₁ = N₂ / N₁.¶U₂ = ${U1} × ${N2} / ${N1} = §`)}
 ])
 ];

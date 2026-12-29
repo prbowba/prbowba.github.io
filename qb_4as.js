@@ -36,15 +36,15 @@ chap([
 ["On fabrique les avions en aluminium car il est :","léger et résistant à la corrosion","lourd et cassant","attiré par l'aimant","isolant"],
 ["Pour séparer l'acier de l'aluminium, on utilise :","un aimant","de l'eau","un filtre","une flamme"]
 ],[
-()=>{const M=pick(MET),V=ri(2,200,2);return T(`Un objet métallique a une masse de ${fx(M[1]*V)} g et un volume de ${V} cm³. Ce métal est probablement :`,(/^[aeiou]/.test(M[0])?"l'":"le ")+M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>(/^[aeiou]/.test(x[0])?"l'":"le ")+x[0]))},
-()=>{const M=pick(MET),V=ri(1,500);return N(`Masse d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de volume ${V} cm³ :`,M[1]*V,"g",[V/M[1],M[1]+V,M[1]*V/10])},
-()=>{const M=pick(MET),m=ri(10,2000,10);return N(`Volume d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de masse ${m} g :`,m/M[1],"cm³",[m*M[1],M[1]/m,m-M[1]])},
-()=>{const a=ri(2,20),b=ri(2,10),c=ri(1,5),M=pick(MET);return N(`Un lingot en ${M[0]} (ρ = ${fx(M[1])} g/cm³) mesure ${a} cm × ${b} cm × ${c} cm. Sa masse :`,M[1]*a*b*c,"g",[a*b*c,M[1]*(a+b+c),M[1]*a*b])},
-()=>{const m=ri(100,5000,50),p=ri(2,6,0.5);return N(`Une pièce de fonte de ${m} g contient ${fx(p)} % de carbone. Masse de carbone :`,m*p/100,"g",[m/p,m*p,m-m*p/100])},
-()=>{const m=ri(100,2000,50),p=ri(55,90,5);return N(`Un laiton de ${m} g contient ${p} % de cuivre. Masse de zinc :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)])},
-()=>{const mc=ri(200,900,10),me=ri(20,60,5);return N(`On fond ${mc} g de cuivre avec ${me} g d'étain pour faire du bronze. Pourcentage de cuivre dans l'alliage :`,100*mc/(mc+me),"%",[100*me/(mc+me),100*mc/me,mc/(mc+me)])},
-()=>{const m=ri(20,500,10),p=ri(10,90,5);return N(`Un bijou de ${m} g contient ${p} % d'or, le reste est du cuivre. Masse de cuivre :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)])},
-()=>{const a=ri(50,900,10),c=ri(3,5,0.5);return N(`Un acier inoxydable de ${a} g contient ${fx(c*4)} % de chrome. Masse de chrome :`,a*c*4/100,"g",[a-a*c*4/100,a*c*4,a/(c*4)])}
+()=>{const M=pick(MET),V=ri(2,200,2);return XQ(T(`Un objet métallique a une masse de ${fx(M[1]*V)} g et un volume de ${V} cm³. Ce métal est probablement :`,(/^[aeiou]/.test(M[0])?"l'":"le ")+M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>(/^[aeiou]/.test(x[0])?"l'":"le ")+x[0])),`On calcule la masse volumique : ρ = m / V = ${fx(M[1]*V)} / ${V} = ${fx(M[1])} g/cm³.¶On compare avec le tableau : c'est la valeur du métal « ${M[0]} ».`)},
+()=>{const M=pick(MET),V=ri(1,500);return XQ(N(`Masse d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de volume ${V} cm³ :`,M[1]*V,"g",[V/M[1],M[1]+V,M[1]*V/10]),`ρ = m / V, donc m = ρ × V.¶m = ${fx(M[1])} × ${V} = §`)},
+()=>{const M=pick(MET),m=ri(10,2000,10);return XQ(N(`Volume d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de masse ${m} g :`,m/M[1],"cm³",[m*M[1],M[1]/m,m-M[1]]),`ρ = m / V, donc V = m / ρ.¶V = ${m} / ${fx(M[1])} = §`)},
+()=>{const a=ri(2,20),b=ri(2,10),c=ri(1,5),M=pick(MET);return XQ(N(`Un lingot en ${M[0]} (ρ = ${fx(M[1])} g/cm³) mesure ${a} cm × ${b} cm × ${c} cm. Sa masse :`,M[1]*a*b*c,"g",[a*b*c,M[1]*(a+b+c),M[1]*a*b]),`Volume du lingot : ${a} × ${b} × ${c} = ${a*b*c} cm³.¶m = ρ × V = ${fx(M[1])} × ${a*b*c} = §`)},
+()=>{const m=ri(100,5000,50),p=ri(2,6,0.5);return XQ(N(`Une pièce de fonte de ${m} g contient ${fx(p)} % de carbone. Masse de carbone :`,m*p/100,"g",[m/p,m*p,m-m*p/100]),`${fx(p)} % veut dire ${fx(p)} g de carbone pour 100 g de fonte.¶m = ${m} × ${fx(p)} / 100 = §`)},
+()=>{const m=ri(100,2000,50),p=ri(55,90,5);return XQ(N(`Un laiton de ${m} g contient ${p} % de cuivre. Masse de zinc :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)]),`Le laiton contient du cuivre et du zinc. Pourcentage de zinc : 100 − ${p} = ${100-p} %.¶m = ${m} × ${100-p} / 100 = §`)},
+()=>{const mc=ri(200,900,10),me=ri(20,60,5);return XQ(N(`On fond ${mc} g de cuivre avec ${me} g d'étain pour faire du bronze. Pourcentage de cuivre dans l'alliage :`,100*mc/(mc+me),"%",[100*me/(mc+me),100*mc/me,mc/(mc+me)]),`Masse totale : ${mc} + ${me} = ${mc+me} g.¶Pourcentage de cuivre = 100 × ${mc} / ${mc+me} = §`)},
+()=>{const m=ri(20,500,10),p=ri(10,90,5);return XQ(N(`Un bijou de ${m} g contient ${p} % d'or, le reste est du cuivre. Masse de cuivre :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)]),`Pourcentage de cuivre : 100 − ${p} = ${100-p} %.¶m = ${m} × ${100-p} / 100 = §`)},
+()=>{const a=ri(50,900,10),c=ri(3,5,0.5);return XQ(N(`Un acier inoxydable de ${a} g contient ${fx(c*4)} % de chrome. Masse de chrome :`,a*c*4/100,"g",[a-a*c*4/100,a*c*4,a/(c*4)]),`${fx(c*4)} % veut dire ${fx(c*4)} g de chrome pour 100 g d'acier.¶m = ${a} × ${fx(c*4)} / 100 = §`)}
 ]),
 // 2 Réactions chimiques
 chap([
@@ -67,15 +67,15 @@ chap([
 ["Pour éteindre l'huile en feu dans une casserole, on :","pose un couvercle","verse de l'eau","souffle dessus","ajoute de l'huile"],
 ["Le sulfate de cuivre blanc devient bleu en présence :","d'eau","de carbone","de fer","de dioxyde de carbone"]
 ],[
-()=>{const m=ri(1,200),S=pick([["carbone C",12],["fer Fe",56],["magnésium Mg",24],["sodium Na",23],["eau H₂O",18],["dioxygène O₂",32],["dioxyde de carbone CO₂",44],["butane C₄H₁₀",58],["glucose C₆H₁₂O₆",180]]);return N(`Quantité de matière contenue dans ${m} g de ${S[0]} (M = ${S[1]} g/mol) :`,m/S[1],"mol",[m*S[1],S[1]/m,m/(2*S[1])])},
-()=>{const n=ri(0.05,10,0.05),S=pick([["carbone",12],["fer",56],["eau",18],["dioxygène",32],["dioxyde de carbone",44],["butane",58]]);return N(`Masse de ${fx(n)} mol de ${S[0]} (M = ${S[1]} g/mol) :`,n*S[1],"g",[n/S[1],S[1]/n,n+S[1]])},
-()=>{const a=ri(0.3,60,0.3),b=+(a*8/3).toFixed(2);return N(`${fx(a)} g de carbone réagissent entièrement avec ${fx(b)} g de dioxygène. Masse de dioxyde de carbone formée :`,a+b,"g",[b-a,a*b/10,b])},
-()=>{const n=ri(0.5,20,0.5);return N(`C + O₂ → CO₂. On brûle ${fx(n)} mol de carbone. Quantité de CO₂ formée :`,n,"mol",[2*n,n/2,n+1])},
-()=>{const n=ri(1,20);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${2*n} mol de butane. Quantité d'eau formée :`,10*n,"mol",[2*n,8*n,13*n])},
-()=>{const n=ri(1,20);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. Quantité de dioxygène pour brûler ${2*n} mol de butane :`,13*n,"mol",[2*n,26*n,8*n])},
-()=>{const m=ri(12,240,12);return N(`C + O₂ → CO₂. On brûle ${m} g de carbone (M = 12). Masse de CO₂ formée (M = 44 g/mol) :`,m/12*44,"g",[m,m/44*12,m+32])},
-()=>{const n=ri(1,10);return N(`3 Fe + 2 O₂ → Fe₃O₄. On brûle ${3*n} mol de fer. Quantité de dioxygène consommée :`,2*n,"mol",[3*n,n,4*n])},
-()=>{const c=ri(1,8),h=pick(c>1?[2*c+2,2*c]:[4]);return N(`Masse molaire de la molécule C${c>1?"<sub>"+c+"</sub>":""}H<sub>${h}</sub> (C = 12 ; H = 1) :`,12*c+h,"g/mol",[c+h,12*c,12*(c+h)])}
+()=>{const m=ri(1,200),S=pick([["carbone C",12],["fer Fe",56],["magnésium Mg",24],["sodium Na",23],["eau H₂O",18],["dioxygène O₂",32],["dioxyde de carbone CO₂",44],["butane C₄H₁₀",58],["glucose C₆H₁₂O₆",180]]);return XQ(N(`Quantité de matière contenue dans ${m} g de ${S[0]} (M = ${S[1]} g/mol) :`,m/S[1],"mol",[m*S[1],S[1]/m,m/(2*S[1])]),`La quantité de matière est la masse divisée par la masse molaire.¶n = m / M = ${m} / ${S[1]} = §`)},
+()=>{const n=ri(0.05,10,0.05),S=pick([["carbone",12],["fer",56],["eau",18],["dioxygène",32],["dioxyde de carbone",44],["butane",58]]);return XQ(N(`Masse de ${fx(n)} mol de ${S[0]} (M = ${S[1]} g/mol) :`,n*S[1],"g",[n/S[1],S[1]/n,n+S[1]]),`n = m / M, donc m = n × M.¶m = ${fx(n)} × ${S[1]} = §`)},
+()=>{const a=ri(0.3,60,0.3),b=+(a*8/3).toFixed(2);return XQ(N(`${fx(a)} g de carbone réagissent entièrement avec ${fx(b)} g de dioxygène. Masse de dioxyde de carbone formée :`,a+b,"g",[b-a,a*b/10,b]),`La masse se conserve : la masse du produit est la somme des masses des réactifs.¶m = ${fx(a)} + ${fx(b)} = §`)},
+()=>{const n=ri(0.5,20,0.5);return XQ(N(`C + O₂ → CO₂. On brûle ${fx(n)} mol de carbone. Quantité de CO₂ formée :`,n,"mol",[2*n,n/2,n+1]),`D'après l'équation, 1 mol de carbone donne 1 mol de CO₂.¶Les deux quantités sont égales : n(CO₂) = §`)},
+()=>{const n=ri(1,20);return XQ(N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${2*n} mol de butane. Quantité d'eau formée :`,10*n,"mol",[2*n,8*n,13*n]),`D'après l'équation, 2 mol de butane donnent 10 mol d'eau.¶n(H₂O) = 10 × ${2*n} / 2 = §`)},
+()=>{const n=ri(1,20);return XQ(N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. Quantité de dioxygène pour brûler ${2*n} mol de butane :`,13*n,"mol",[2*n,26*n,8*n]),`D'après l'équation, 2 mol de butane réagissent avec 13 mol de O₂.¶n(O₂) = 13 × ${2*n} / 2 = §`)},
+()=>{const m=ri(12,240,12);return XQ(N(`C + O₂ → CO₂. On brûle ${m} g de carbone (M = 12). Masse de CO₂ formée (M = 44 g/mol) :`,m/12*44,"g",[m,m/44*12,m+32]),`n(C) = m / M = ${m} / 12 = ${fx(m/12)} mol.¶1 mol de C donne 1 mol de CO₂ : n(CO₂) = ${fx(m/12)} mol.¶m(CO₂) = n × M = ${fx(m/12)} × 44 = §`)},
+()=>{const n=ri(1,10);return XQ(N(`3 Fe + 2 O₂ → Fe₃O₄. On brûle ${3*n} mol de fer. Quantité de dioxygène consommée :`,2*n,"mol",[3*n,n,4*n]),`D'après l'équation, 3 mol de fer réagissent avec 2 mol de O₂.¶n(O₂) = 2 × ${3*n} / 3 = §`)},
+()=>{const c=ri(1,8),h=pick(c>1?[2*c+2,2*c]:[4]);return XQ(N(`Masse molaire de la molécule C${c>1?"<sub>"+c+"</sub>":""}H<sub>${h}</sub> (C = 12 ; H = 1) :`,12*c+h,"g/mol",[c+h,12*c,12*(c+h)]),`On ajoute les masses de tous les atomes : ${c} atome(s) C et ${h} atomes H.¶M = ${c} × 12 + ${h} × 1 = §`)}
 ]),
 // 3 Préparation d'une solution
 chap([
@@ -94,15 +94,15 @@ chap([
 ["Le facteur de dilution F vaut :","F = C₁ / C₂ = V₂ / V₁","F = C₂ / C₁","F = V₁ / V₂","F = C₁ × C₂"],
 ["Le pourcentage massique d'un soluté est :","(masse de soluté / masse de solution) × 100","(masse de solvant / masse de soluté) × 100","masse de soluté × 100","volume × 100"]
 ],[
-()=>{const m=ri(0.5,100,0.5),V=ri(50,2000,50);return N(`On dissout ${fx(m)} g de soluté dans ${V} mL de solution. Concentration massique :`,m/(V/1000),"g/L",[m/V,m*V/1000,V/m])},
-()=>{const n=ri(0.001,1,0.001),V=ri(50,2000,50);return N(`On dissout ${fx(n)} mol de soluté dans ${V} mL de solution. Concentration molaire :`,n/(V/1000),"mol/L",[n/V,n*V/1000,V/n])},
-()=>{const C=ri(0.01,2,0.01),V=ri(50,1000,50),M=pick([58.5,40,180,342,192,159.5]);return N(`Masse de soluté (M = ${fx(M)} g/mol) à dissoudre pour préparer ${V} mL de solution à ${fx(C)} mol/L :`,C*V/1000*M,"g",[C*V*M,C*M,C*V/1000])},
-()=>{const C=ri(0.01,2,0.01),M=pick([58.5,40,180,342,192,159.5]);return N(`Solution à ${fx(C)} mol/L d'un soluté de masse molaire ${fx(M)} g/mol. Concentration massique :`,C*M,"g/L",[C/M,M/C,C+M])},
-()=>{const Cm=ri(1,100),M=pick([58.5,40,180,342,192,159.5]);return N(`Solution à ${Cm} g/L d'un soluté de masse molaire ${fx(M)} g/mol. Concentration molaire :`,Cm/M,"mol/L",[Cm*M,M/Cm,Cm/100])},
-()=>{const C1=ri(0.1,2,0.1),V1=ri(5,50,5),V2=pick([100,200,250,500]);return N(`On prélève ${V1} mL d'une solution à ${fx(C1)} mol/L et on complète à ${V2} mL. Nouvelle concentration :`,C1*V1/V2,"mol/L",[C1*V2/V1,C1,C1*V1])},
-()=>{const C1=ri(0.5,2,0.1),C2=ri(0.01,0.4,0.01),V2=pick([50,100,200,250,500]);return N(`Volume de solution mère à ${fx(C1)} mol/L à prélever pour préparer ${V2} mL à ${fx(C2)} mol/L :`,C2*V2/C1,"mL",[C1*V2/C2,C1*C2*V2,V2/C1])},
-()=>{const ms=ri(1,50,0.5),mt=ri(100,1000,10);return N(`On dissout ${fx(ms)} g de soluté ; la solution obtenue a une masse de ${mt} g. Pourcentage massique du soluté :`,100*ms/mt,"%",[100*ms/(mt-ms),ms/mt,100*mt/ms])},
-()=>{const F=pick([2,4,5,10,20,25,50]),V2=pick([100,200,250,500,1000]);return N(`On veut diluer ${F} fois une solution pour obtenir ${V2} mL. Volume de solution mère à prélever :`,V2/F,"mL",[V2*F,V2-F,F])}
+()=>{const m=ri(0.5,100,0.5),V=ri(50,2000,50);return XQ(N(`On dissout ${fx(m)} g de soluté dans ${V} mL de solution. Concentration massique :`,m/(V/1000),"g/L",[m/V,m*V/1000,V/m]),`On met le volume en litres : ${V} mL = ${fx(V/1000)} L.¶Cm = m / V = ${fx(m)} / ${fx(V/1000)} = §`)},
+()=>{const n=ri(0.001,1,0.001),V=ri(50,2000,50);return XQ(N(`On dissout ${fx(n)} mol de soluté dans ${V} mL de solution. Concentration molaire :`,n/(V/1000),"mol/L",[n/V,n*V/1000,V/n]),`On met le volume en litres : ${V} mL = ${fx(V/1000)} L.¶C = n / V = ${fx(n)} / ${fx(V/1000)} = §`)},
+()=>{const C=ri(0.01,2,0.01),V=ri(50,1000,50),M=pick([58.5,40,180,342,192,159.5]);return XQ(N(`Masse de soluté (M = ${fx(M)} g/mol) à dissoudre pour préparer ${V} mL de solution à ${fx(C)} mol/L :`,C*V/1000*M,"g",[C*V*M,C*M,C*V/1000]),`Quantité de soluté : n = C × V = ${fx(C)} × ${fx(V/1000)} = ${fx(C*V/1000)} mol.¶Masse : m = n × M.¶m = ${fx(C*V/1000)} × ${fx(M)} = §`)},
+()=>{const C=ri(0.01,2,0.01),M=pick([58.5,40,180,342,192,159.5]);return XQ(N(`Solution à ${fx(C)} mol/L d'un soluté de masse molaire ${fx(M)} g/mol. Concentration massique :`,C*M,"g/L",[C/M,M/C,C+M]),`Un litre contient ${fx(C)} mol, et une mole a une masse de ${fx(M)} g.¶Cm = C × M = ${fx(C)} × ${fx(M)} = §`)},
+()=>{const Cm=ri(1,100),M=pick([58.5,40,180,342,192,159.5]);return XQ(N(`Solution à ${Cm} g/L d'un soluté de masse molaire ${fx(M)} g/mol. Concentration molaire :`,Cm/M,"mol/L",[Cm*M,M/Cm,Cm/100]),`Cm = C × M, donc C = Cm / M.¶C = ${Cm} / ${fx(M)} = §`)},
+()=>{const C1=ri(0.1,2,0.1),V1=ri(5,50,5),V2=pick([100,200,250,500]);return XQ(N(`On prélève ${V1} mL d'une solution à ${fx(C1)} mol/L et on complète à ${V2} mL. Nouvelle concentration :`,C1*V1/V2,"mol/L",[C1*V2/V1,C1,C1*V1]),`La quantité de soluté se conserve : C₁ V₁ = C₂ V₂, donc C₂ = C₁ V₁ / V₂.¶C₂ = ${fx(C1)} × ${V1} / ${V2} = §`)},
+()=>{const C1=ri(0.5,2,0.1),C2=ri(0.01,0.4,0.01),V2=pick([50,100,200,250,500]);return XQ(N(`Volume de solution mère à ${fx(C1)} mol/L à prélever pour préparer ${V2} mL à ${fx(C2)} mol/L :`,C2*V2/C1,"mL",[C1*V2/C2,C1*C2*V2,V2/C1]),`La quantité de soluté se conserve : C₁ V₁ = C₂ V₂, donc V₁ = C₂ V₂ / C₁.¶V₁ = ${fx(C2)} × ${V2} / ${fx(C1)} = §`)},
+()=>{const ms=ri(1,50,0.5),mt=ri(100,1000,10);return XQ(N(`On dissout ${fx(ms)} g de soluté ; la solution obtenue a une masse de ${mt} g. Pourcentage massique du soluté :`,100*ms/mt,"%",[100*ms/(mt-ms),ms/mt,100*mt/ms]),`On divise la masse de soluté par la masse de toute la solution.¶Pourcentage = 100 × ${fx(ms)} / ${mt} = §`)},
+()=>{const F=pick([2,4,5,10,20,25,50]),V2=pick([100,200,250,500,1000]);return XQ(N(`On veut diluer ${F} fois une solution pour obtenir ${V2} mL. Volume de solution mère à prélever :`,V2/F,"mL",[V2*F,V2-F,F]),`Facteur de dilution : F = V₂ / V₁, donc V₁ = V₂ / F.¶V₁ = ${V2} / ${F} = §`)}
 ]),
 // 4 Solutions acides, basiques et neutres
 chap([
@@ -125,13 +125,13 @@ chap([
 ["On ajoute du sucre dans un jus de citron. Son pH :","ne change pas","devient égal à 7","dépasse 7","diminue beaucoup"],
 ["Un yaourt de pH 4 est :","acide","basique","neutre","de l'eau pure"]
 ],[
-()=>{const p=ri(0.5,14,0.5);return T(`Une solution a un pH de ${fx(p)}. Elle est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","saturée"]:p>7?["acide","neutre","saturée"]:["acide","basique","concentrée"])},
-()=>{const a=ri(0.5,13.5,0.5);let b=ri(0.5,13.5,0.5);if(a===b)b=a<7?a+1:a-1;return T(`Deux solutions A (pH = ${fx(a)}) et B (pH = ${fx(b)}). La plus acide est :`,a<b?"A":"B",[a<b?"B":"A","elles sont aussi acides","aucune n'est acide"])},
-()=>{const p=ri(1,5,0.5);return T(`On dilue une solution acide de pH ${fx(p)}. Le nouveau pH :`,`est compris entre ${fx(p)} et 7`,[`est inférieur à ${fx(p)}`,"est supérieur à 7","reste égal"])},
-()=>{const p=ri(9,13,0.5);return T(`On dilue une solution basique de pH ${fx(p)}. Le nouveau pH :`,`est compris entre 7 et ${fx(p)}`,[`est supérieur à ${fx(p)}`,"est inférieur à 7","reste égal"])},
-()=>{const V=ri(5,100,5),k=pick([2,5,10,20,50,100]);return N(`On prélève ${V} mL d'une solution acide et on ajoute de l'eau pour la diluer ${k} fois. Volume d'eau ajouté :`,V*(k-1),"mL",[V*k,V/k,V+k])},
-()=>{const L=pick([7,14,21,28,35]),p=ri(0.5,13.5,0.5);return N(`Une échelle de pH graduée de 0 à 14 mesure ${L} cm. À quelle distance de la graduation 0 se trouve pH = ${fx(p)} ?`,p*L/14,"cm",[(14-p)*L/14,p,p*14/L])},
-()=>{const k=pick([10,100,1000]),p=ri(1,6-Math.log10(k));return N(`On dilue ${k} fois une solution d'acide fort de pH ${p}. Nouveau pH :`,p+Math.log10(k),"",[p,p-Math.log10(k),p*Math.log10(k)])}
+()=>{const p=ri(0.5,14,0.5);return XQ(T(`Une solution a un pH de ${fx(p)}. Elle est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","saturée"]:p>7?["acide","neutre","saturée"]:["acide","basique","concentrée"]),`On compare le pH à 7.¶${p<7?fx(p)+" est plus petit que 7 : la solution est acide.":p>7?fx(p)+" est plus grand que 7 : la solution est basique.":"Le pH est égal à 7 : la solution est neutre."}`)},
+()=>{const a=ri(0.5,13.5,0.5);let b=ri(0.5,13.5,0.5);if(a===b)b=a<7?a+1:a-1;return XQ(T(`Deux solutions A (pH = ${fx(a)}) et B (pH = ${fx(b)}). La plus acide est :`,a<b?"A":"B",[a<b?"B":"A","elles sont aussi acides","aucune n'est acide"]),`Plus le pH est petit, plus la solution est acide.¶${fx(Math.min(a,b))} est plus petit que ${fx(Math.max(a,b))} : c'est la solution ${a<b?"A":"B"}.`)},
+()=>{const p=ri(1,5,0.5);return XQ(T(`On dilue une solution acide de pH ${fx(p)}. Le nouveau pH :`,`est compris entre ${fx(p)} et 7`,[`est inférieur à ${fx(p)}`,"est supérieur à 7","reste égal"]),`En ajoutant de l'eau, la solution devient moins acide : son pH augmente.¶Mais il ne dépasse jamais 7. Il est donc entre ${fx(p)} et 7.`)},
+()=>{const p=ri(9,13,0.5);return XQ(T(`On dilue une solution basique de pH ${fx(p)}. Le nouveau pH :`,`est compris entre 7 et ${fx(p)}`,[`est supérieur à ${fx(p)}`,"est inférieur à 7","reste égal"]),`En ajoutant de l'eau, la solution devient moins basique : son pH diminue.¶Mais il ne descend jamais sous 7. Il est donc entre 7 et ${fx(p)}.`)},
+()=>{const V=ri(5,100,5),k=pick([2,5,10,20,50,100]);return XQ(N(`On prélève ${V} mL d'une solution acide et on ajoute de l'eau pour la diluer ${k} fois. Volume d'eau ajouté :`,V*(k-1),"mL",[V*k,V/k,V+k]),`Diluer ${k} fois : le volume final est ${V} × ${k} = ${V*k} mL.¶On avait déjà ${V} mL.¶Eau ajoutée = ${V*k} − ${V} = §`)},
+()=>{const L=pick([7,14,21,28,35]),p=ri(0.5,13.5,0.5);return XQ(N(`Une échelle de pH graduée de 0 à 14 mesure ${L} cm. À quelle distance de la graduation 0 se trouve pH = ${fx(p)} ?`,p*L/14,"cm",[(14-p)*L/14,p,p*14/L]),`14 unités de pH correspondent à ${L} cm.¶Distance = ${fx(p)} × ${L} / 14 = §`)},
+()=>{const k=pick([10,100,1000]),p=ri(1,6-Math.log10(k));return XQ(N(`On dilue ${k} fois une solution d'acide fort de pH ${p}. Nouveau pH :`,p+Math.log10(k),"",[p,p-Math.log10(k),p*Math.log10(k)]),`Diluer 10 fois un acide fort augmente le pH de 1 ; 100 fois, de 2 ; 1 000 fois, de 3.¶pH = ${p} + ${Math.log10(k)} = §`)}
 ]),
 // 5 Masse, volume et poids
 chap([
@@ -152,17 +152,17 @@ chap([
 ["Quand la distance entre deux corps augmente, la force de gravitation :","diminue","augmente","ne change pas","change de sens"],
 ["Un fil à plomb indique :","la verticale","l'horizontale","le nord","la masse"]
 ],[
-()=>{const m=ri(5,2000,5),V=ri(1,500);return N(`Un objet de ${m} g a un volume de ${V} cm³. Masse volumique :`,m/V,"g/cm³",[V/m,m*V,m/V*1000])},
-()=>{const M=pick(MET);return N(`Densité d'un métal de masse volumique ${fx(M[1])} g/cm³ (ρ_eau = 1 g/cm³) :`,M[1],"",[1/M[1],M[1]*1000,M[1]/10])},
-()=>{const r=ri(500,20000,50);return N(`Densité d'un corps de masse volumique ${fx(r)} kg/m³ (ρ_eau = 1 000 kg/m³) :`,r/1000,"",[r,1000/r,r/100])},
-()=>{const m=ri(0.05,100,0.05);return N(`Poids d'un objet de masse ${fx(m)} kg (g = 10 N/kg) :`,10*m,"N",[m/10,m,10+m])},
-()=>{const P=ri(1,900);return N(`Un objet pèse ${P} N (g = 10 N/kg). Sa masse :`,P/10,"kg",[10*P,P,P/100])},
-()=>{const m=ri(50,3000,50);return N(`Poids d'un objet de ${m} g sur la Lune (g = 1,6 N/kg) :`,m/1000*1.6,"N",[m*1.6,m/1000*10,m/1.6])},
-()=>{const h=ri(100,36000,100);return N(`Intensité de la pesanteur à ${fx(h)} km d'altitude (g₀ = 9,8 N/kg ; R = 6 400 km) :`,9.8*6400*6400/((6400+h)**2),"N/kg",[9.8*6400/(6400+h),9.8,9.8*6400*6400/(h*h)])},
-()=>{const ma=ri(1,100),mb=ri(1,100),d=ri(0.1,5,0.1);return N(`Force de gravitation entre ${ma} kg et ${mb} kg distants de ${fx(d)} m (G = 6,67 × 10⁻¹¹ SI) :`,6.67e-11*ma*mb/(d*d),"N",[6.67e-11*ma*mb/d,6.67e-11*ma*mb*d*d,6.67e-11*(ma+mb)/(d*d)])},
-()=>{const v1=ri(20,80,2),d=ri(2,40);return N(`L'eau d'une éprouvette passe de ${v1} mL à ${v1+d} mL quand on y plonge un caillou. Volume du caillou :`,d,"cm³",[v1+d,v1,2*d])},
-()=>{const M=pick(MET),m=ri(10,1000,10);return T(`Une pièce de ${m} g a un volume de ${fx(m/M[1])} cm³. Elle est en :`,M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[0]))},
-()=>{const a=ri(2,20);return N(`Volume d'un cube d'arête ${a} cm :`,a*a*a,"cm³",[a*a,6*a*a,3*a])}
+()=>{const m=ri(5,2000,5),V=ri(1,500);return XQ(N(`Un objet de ${m} g a un volume de ${V} cm³. Masse volumique :`,m/V,"g/cm³",[V/m,m*V,m/V*1000]),`La masse volumique est la masse divisée par le volume.¶ρ = m / V = ${m} / ${V} = §`)},
+()=>{const M=pick(MET);return XQ(N(`Densité d'un métal de masse volumique ${fx(M[1])} g/cm³ (ρ_eau = 1 g/cm³) :`,M[1],"",[1/M[1],M[1]*1000,M[1]/10]),`d = ρ / ρ_eau.¶d = ${fx(M[1])} / 1 = §`)},
+()=>{const r=ri(500,20000,50);return XQ(N(`Densité d'un corps de masse volumique ${fx(r)} kg/m³ (ρ_eau = 1 000 kg/m³) :`,r/1000,"",[r,1000/r,r/100]),`d = ρ / ρ_eau.¶d = ${r} / 1000 = §`)},
+()=>{const m=ri(0.05,100,0.05);return XQ(N(`Poids d'un objet de masse ${fx(m)} kg (g = 10 N/kg) :`,10*m,"N",[m/10,m,10+m]),`P = m × g.¶P = ${fx(m)} × 10 = §`)},
+()=>{const P=ri(1,900);return XQ(N(`Un objet pèse ${P} N (g = 10 N/kg). Sa masse :`,P/10,"kg",[10*P,P,P/100]),`P = m × g, donc m = P / g.¶m = ${P} / 10 = §`)},
+()=>{const m=ri(50,3000,50);return XQ(N(`Poids d'un objet de ${m} g sur la Lune (g = 1,6 N/kg) :`,m/1000*1.6,"N",[m*1.6,m/1000*10,m/1.6]),`On met la masse en kilogrammes : ${m} g = ${fx(m/1000)} kg.¶P = m × g = ${fx(m/1000)} × 1,6 = §`)},
+()=>{const h=ri(100,36000,100);return XQ(N(`Intensité de la pesanteur à ${fx(h)} km d'altitude (g₀ = 9,8 N/kg ; R = 6 400 km) :`,9.8*6400*6400/((6400+h)**2),"N/kg",[9.8*6400/(6400+h),9.8,9.8*6400*6400/(h*h)]),`g = g₀ R² / (R + h)².¶g = 9,8 × 6400² / (6400 + ${h})² = §`)},
+()=>{const ma=ri(1,100),mb=ri(1,100),d=ri(0.1,5,0.1);return XQ(N(`Force de gravitation entre ${ma} kg et ${mb} kg distants de ${fx(d)} m (G = 6,67 × 10⁻¹¹ SI) :`,6.67e-11*ma*mb/(d*d),"N",[6.67e-11*ma*mb/d,6.67e-11*ma*mb*d*d,6.67e-11*(ma+mb)/(d*d)]),`F = G × m₁ × m₂ / d².¶F = 6,67 × 10⁻¹¹ × ${ma} × ${mb} / (${fx(d)}²) = §`)},
+()=>{const v1=ri(20,80,2),d=ri(2,40);return XQ(N(`L'eau d'une éprouvette passe de ${v1} mL à ${v1+d} mL quand on y plonge un caillou. Volume du caillou :`,d,"cm³",[v1+d,v1,2*d]),`Le caillou prend la place de l'eau : le niveau monte de son volume. 1 mL = 1 cm³.¶V = ${v1+d} − ${v1} = §`)},
+()=>{const M=pick(MET),m=ri(10,1000,10);return XQ(T(`Une pièce de ${m} g a un volume de ${fx(m/M[1])} cm³. Elle est en :`,M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>x[0])),`On calcule la masse volumique : ρ = m / V = ${m} / ${fx(m/M[1])} = ${fx(M[1])} g/cm³.¶On compare avec le tableau : c'est la valeur du métal « ${M[0]} ».`)},
+()=>{const a=ri(2,20);return XQ(N(`Volume d'un cube d'arête ${a} cm :`,a*a*a,"cm³",[a*a,6*a*a,3*a]),`Volume d'un cube : arête × arête × arête.¶V = ${a} × ${a} × ${a} = §`)}
 ]),
 // 6 Équilibre d'un solide soumis à deux forces
 chap([
@@ -185,14 +185,14 @@ chap([
 ["Un solide flotte sur l'eau si sa masse volumique est :","plus petite que celle de l'eau","plus grande que celle de l'eau","égale à celle du fer","nulle"],
 ["Un solide immobile est tiré par deux dynamomètres. Ils indiquent :","la même valeur","des valeurs différentes","toujours zéro","une valeur double pour l'un"]
 ],[
-()=>{const m=ri(0.05,20,0.05);return N(`Un solide de ${fx(m)} kg est posé sur une table horizontale (g = 10 N/kg). Intensité de la réaction de la table :`,10*m,"N",[m,m/10,20*m])},
-()=>{const m=ri(50,2000,50);return N(`Un solide de ${m} g est suspendu à un fil, à l'équilibre (g = 10 N/kg). Tension du fil :`,m/100,"N",[m*10,m/10,m/1000])},
-()=>{const k=ri(5,200,5),m=ri(50,1000,50);return N(`Un solide de ${m} g est suspendu à un ressort de raideur ${k} N/m (g = 10 N/kg). Allongement à l'équilibre :`,m/1000*10/k*100,"cm",[m*10/k,k/(m/100)*100,m/k])},
-()=>{const k=ri(5,200,5),x=ri(1,30);return N(`Un ressort de raideur ${k} N/m est allongé de ${x} cm à l'équilibre. Poids du solide suspendu :`,k*x/100,"N",[k*x,k/x,x/k])},
-()=>{const T0=ri(1,50,0.5),x=ri(1,25);return N(`Un ressort allongé de ${x} cm soutient un solide de poids ${fx(T0)} N. Constante de raideur :`,T0/(x/100),"N/m",[T0*x,T0/x,x/T0])},
-()=>{const l0=ri(10,30),k=ri(10,100,10),m=ri(50,500,50);return N(`Ressort de longueur à vide ${l0} cm et de raideur ${k} N/m ; on suspend ${m} g (g = 10 N/kg). Longueur finale :`,l0+m/1000*10/k*100,"cm",[l0,m/1000*10/k*100,l0+m/k])},
-()=>{const P=ri(1,100),e=pick([1,2,5,10]);return N(`Le poids d'un solide vaut ${P} N. À l'échelle 1 cm ↔ ${e} N, longueur du vecteur représentant la réaction du support :`,P/e,"cm",[P*e,e/P,P/(2*e)])},
-()=>{const V=ri(10,500,10),r=ri(200,900,50);return N(`Un solide de ${V} cm³ et de masse volumique ${r} kg/m³ flotte sur l'eau (g = 10 N/kg). Intensité de la poussée de l'eau :`,r*V*1e-6*10,"N",[r*V*10,1000*V*1e-6*10,r*V*1e-6])}
+()=>{const m=ri(0.05,20,0.05);return XQ(N(`Un solide de ${fx(m)} kg est posé sur une table horizontale (g = 10 N/kg). Intensité de la réaction de la table :`,10*m,"N",[m,m/10,20*m]),`Le solide est en équilibre sous deux forces : le poids et la réaction. Elles ont la même valeur : R = P = m g.¶R = ${fx(m)} × 10 = §`)},
+()=>{const m=ri(50,2000,50);return XQ(N(`Un solide de ${m} g est suspendu à un fil, à l'équilibre (g = 10 N/kg). Tension du fil :`,m/100,"N",[m*10,m/10,m/1000]),`Le solide est en équilibre sous deux forces : le poids et la tension. Donc T = P = m g, avec m = ${fx(m/1000)} kg.¶T = ${fx(m/1000)} × 10 = §`)},
+()=>{const k=ri(5,200,5),m=ri(50,1000,50);return XQ(N(`Un solide de ${m} g est suspendu à un ressort de raideur ${k} N/m (g = 10 N/kg). Allongement à l'équilibre :`,m/1000*10/k*100,"cm",[m*10/k,k/(m/100)*100,m/k]),`À l'équilibre T = P, donc k Δℓ = m g = ${fx(m/1000)} × 10 = ${fx(m/100)} N.¶Δℓ = ${fx(m/100)} / ${k} = ${fx(m/100/k)} m.¶On multiplie par 100 pour avoir des centimètres : Δℓ = 100 × ${fx(m/100)} / ${k} = §`)},
+()=>{const k=ri(5,200,5),x=ri(1,30);return XQ(N(`Un ressort de raideur ${k} N/m est allongé de ${x} cm à l'équilibre. Poids du solide suspendu :`,k*x/100,"N",[k*x,k/x,x/k]),`À l'équilibre P = T = k Δℓ, avec Δℓ = ${fx(x/100)} m.¶P = ${k} × ${fx(x/100)} = §`)},
+()=>{const T0=ri(1,50,0.5),x=ri(1,25);return XQ(N(`Un ressort allongé de ${x} cm soutient un solide de poids ${fx(T0)} N. Constante de raideur :`,T0/(x/100),"N/m",[T0*x,T0/x,x/T0]),`À l'équilibre T = P = ${fx(T0)} N, et T = k Δℓ avec Δℓ = ${fx(x/100)} m.¶k = ${fx(T0)} / ${fx(x/100)} = §`)},
+()=>{const l0=ri(10,30),k=ri(10,100,10),m=ri(50,500,50);return XQ(N(`Ressort de longueur à vide ${l0} cm et de raideur ${k} N/m ; on suspend ${m} g (g = 10 N/kg). Longueur finale :`,l0+m/1000*10/k*100,"cm",[l0,m/1000*10/k*100,l0+m/k]),`À l'équilibre k Δℓ = m g, donc Δℓ = ${fx(m/100)} / ${k} = ${fx(m/100/k)} m = ${fx(m/k)} cm.¶Longueur finale = longueur à vide + allongement.¶ℓ = ${l0} + ${fx(m/k)} = §`)},
+()=>{const P=ri(1,100),e=pick([1,2,5,10]);return XQ(N(`Le poids d'un solide vaut ${P} N. À l'échelle 1 cm ↔ ${e} N, longueur du vecteur représentant la réaction du support :`,P/e,"cm",[P*e,e/P,P/(2*e)]),`À l'équilibre, la réaction a la même valeur que le poids : R = ${P} N.¶1 cm représente ${e} N.¶Longueur = ${P} / ${e} = §`)},
+()=>{const V=ri(10,500,10),r=ri(200,900,50);return XQ(N(`Un solide de ${V} cm³ et de masse volumique ${r} kg/m³ flotte sur l'eau (g = 10 N/kg). Intensité de la poussée de l'eau :`,r*V*1e-6*10,"N",[r*V*10,1000*V*1e-6*10,r*V*1e-6]),`Le solide flotte, il est en équilibre : la poussée est égale au poids.¶Volume : ${V} cm³ = ${fx(V*1e-6)} m³. Masse : m = ρ V = ${r} × ${fx(V*1e-6)} = ${fx(r*V*1e-6)} kg.¶F = P = m g = ${fx(r*V*1e-6)} × 10 = §`)}
 
 ]),
 // 7 Résistance électrique
@@ -213,15 +213,15 @@ chap([
 ["1 kΩ est égal à :","1 000 Ω","100 Ω","10 Ω","0,001 Ω"],
 ["Plus la résistance d'un circuit série est grande, plus l'intensité est :","faible","grande","constante","nulle"]
 ],[
-()=>{const a=ri(1,9),b=ri(0,9),z=ri(0,5);const R=(10*a+b)*10**z;return T(`Anneaux : ${COL[a]} – ${COL[b]} – ${COL[z]}. Valeur de la résistance :`,fx(R,4)+" Ω",[fx((10*b+a)*10**z,4)+" Ω",fx((10*a+b)*10**(z+1),4)+" Ω",fx((a+b)*10**z,4)+" Ω",fx((10*a+b+10)*10**z,4)+" Ω",fx(R*100,4)+" Ω"])},
-()=>{const a=ri(1,9),b=ri(0,9),z=ri(0,4);const R=(10*a+b)*10**z;return T(`Quelles sont les couleurs des trois premiers anneaux d'une résistance de ${fx(R,4)} Ω ?`,`${COL[a]} – ${COL[b]} – ${COL[z]}`,[`${COL[b]} – ${COL[a]} – ${COL[z]}`,`${COL[a]} – ${COL[b]} – ${COL[(z+1)%10]}`,`${COL[a]} – ${COL[z]} – ${COL[b]}`,`${COL[(a+1)%10]} – ${COL[b]} – ${COL[z]}`,`${COL[a]} – ${COL[(b+1)%10]} – ${COL[(z+2)%10]}`])},
-()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return N(`Tension aux bornes d'une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I,"V",[R/I,I/R,R+I])},
-()=>{const U=ri(1,24,0.5),I=ri(0.01,0.5,0.01);return N(`Une résistance a ${fx(U)} V à ses bornes pour ${fx(I)} A. Sa valeur :`,U/I,"Ω",[U*I,I/U,U+I])},
-()=>{const U=ri(1,24,0.5),R=ri(10,1000,10);return N(`Intensité dans une résistance de ${R} Ω soumise à ${fx(U)} V :`,U/R,"A",[U*R,R/U,U/R*100])},
-()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en série :`,a+b,"Ω",[a*b/(a+b),Math.abs(a-b),a*b])},
-()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en parallèle :`,a*b/(a+b),"Ω",[a+b,(a+b)/2,a*b])},
-()=>{const R=ri(10,500,10),n=ri(2,6);return N(`${n} résistances identiques de ${R} Ω en parallèle. Résistance équivalente :`,R/n,"Ω",[R*n,R,R+n])},
-()=>{const k=ri(5,95),C=pick([1,3,10]);return N(`Ampèremètre analogique : 100 divisions, calibre ${C} A, l'aiguille indique ${k} divisions. Intensité :`,k*C/100,"A",[k*100/C,k/C,k*C])}
+()=>{const a=ri(1,9),b=ri(0,9),z=ri(0,5);const R=(10*a+b)*10**z;return XQ(T(`Anneaux : ${COL[a]} – ${COL[b]} – ${COL[z]}. Valeur de la résistance :`,fx(R,4)+" Ω",[fx((10*b+a)*10**z,4)+" Ω",fx((10*a+b)*10**(z+1),4)+" Ω",fx((a+b)*10**z,4)+" Ω",fx((10*a+b+10)*10**z,4)+" Ω",fx(R*100,4)+" Ω"]),`${COL[a]} = ${a}, ${COL[b]} = ${b}, ${COL[z]} = ${z} zéro(s).¶On écrit ${a}${b}, puis ${z} zéro(s).¶R = §`)},
+()=>{const a=ri(1,9),b=ri(0,9),z=ri(0,4);const R=(10*a+b)*10**z;return XQ(T(`Quelles sont les couleurs des trois premiers anneaux d'une résistance de ${fx(R,4)} Ω ?`,`${COL[a]} – ${COL[b]} – ${COL[z]}`,[`${COL[b]} – ${COL[a]} – ${COL[z]}`,`${COL[a]} – ${COL[b]} – ${COL[(z+1)%10]}`,`${COL[a]} – ${COL[z]} – ${COL[b]}`,`${COL[(a+1)%10]} – ${COL[b]} – ${COL[z]}`,`${COL[a]} – ${COL[(b+1)%10]} – ${COL[(z+2)%10]}`]),`Les deux premiers chiffres sont ${a} et ${b} : ${COL[a]} et ${COL[b]}.¶Ils sont suivis de ${z} zéro(s) : ${COL[z]}.`)},
+()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return XQ(N(`Tension aux bornes d'une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I,"V",[R/I,I/R,R+I]),`Loi d'Ohm : U = R × I.¶U = ${R} × ${fx(I)} = §`)},
+()=>{const U=ri(1,24,0.5),I=ri(0.01,0.5,0.01);return XQ(N(`Une résistance a ${fx(U)} V à ses bornes pour ${fx(I)} A. Sa valeur :`,U/I,"Ω",[U*I,I/U,U+I]),`Loi d'Ohm : U = R × I, donc R = U / I.¶R = ${fx(U)} / ${fx(I)} = §`)},
+()=>{const U=ri(1,24,0.5),R=ri(10,1000,10);return XQ(N(`Intensité dans une résistance de ${R} Ω soumise à ${fx(U)} V :`,U/R,"A",[U*R,R/U,U/R*100]),`Loi d'Ohm : U = R × I, donc I = U / R.¶I = ${fx(U)} / ${R} = §`)},
+()=>{const a=ri(10,500,10),b=ri(10,500,10);return XQ(N(`Résistance équivalente de ${a} Ω et ${b} Ω en série :`,a+b,"Ω",[a*b/(a+b),Math.abs(a-b),a*b]),`En série, les résistances s'ajoutent.¶R_eq = ${a} + ${b} = §`)},
+()=>{const a=ri(10,500,10),b=ri(10,500,10);return XQ(N(`Résistance équivalente de ${a} Ω et ${b} Ω en parallèle :`,a*b/(a+b),"Ω",[a+b,(a+b)/2,a*b]),`En parallèle : 1 / R_eq = 1 / R₁ + 1 / R₂, donc R_eq = R₁ × R₂ / (R₁ + R₂).¶R_eq = ${a} × ${b} / (${a} + ${b}) = §`)},
+()=>{const R=ri(10,500,10),n=ri(2,6);return XQ(N(`${n} résistances identiques de ${R} Ω en parallèle. Résistance équivalente :`,R/n,"Ω",[R*n,R,R+n]),`En parallèle, avec ${n} résistances égales, on divise par ${n}.¶R_eq = ${R} / ${n} = §`)},
+()=>{const k=ri(5,95),C=pick([1,3,10]);return XQ(N(`Ampèremètre analogique : 100 divisions, calibre ${C} A, l'aiguille indique ${k} divisions. Intensité :`,k*C/100,"A",[k*100/C,k/C,k*C]),`100 divisions correspondent au calibre ${C} A.¶I = ${k} × ${C} / 100 = §`)}
 ]),
 // 8 Puissance et énergie électrique
 chap([
@@ -242,16 +242,16 @@ chap([
 ["Un court-circuit se produit quand :","la phase touche le neutre","la lampe est éteinte","le fil est trop long","le compteur s'arrête"],
 ["La puissance souscrite dans un contrat est :","la puissance maximale que l'on peut utiliser","l'énergie consommée par mois","la puissance d'une lampe","le prix du kWh"]
 ],[
-()=>{const R=ri(5,200,5),I=ri(0.1,5,0.1);return N(`Puissance dissipée par une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
-()=>{const U=pick([6,12,110,220,230]),I=ri(0.1,15,0.1);return N(`Un appareil fonctionne sous ${U} V et est traversé par ${fx(I)} A. Puissance reçue :`,U*I,"W",[U/I,I/U,U+I])},
-()=>{const P=ri(20,6500,10);return N(`Un appareil de ${P} W fonctionne sous 220 V. Intensité du courant :`,P/220,"A",[P*220,220/P,P/110])},
-()=>{const P=ri(5,6500,5),t=ri(0.5,12,0.5);return N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P/t,P*t/100])},
-()=>{const P=ri(5,3000,5),t=ri(1,600);return N(`Un appareil de ${P} W fonctionne ${t} s. Énergie consommée :`,P*t,"J",[P/t,P*t/1000,t/P])},
-()=>{const E=ri(0.5,100,0.5);return N(`Convertir ${fx(E)} kWh en joules :`,E*3.6e6,"J",[E*3600,E*1000,E*3.6e5])},
-()=>{const P=ri(50,3000,50),h=ri(1,10),pr=ri(2,10);return N(`Un appareil de ${P} W fonctionne ${h} h par jour pendant 30 jours ; 1 kWh coûte ${pr} ouguiyas. Prix à payer :`,P*h*30/1000*pr,"ouguiyas",[P*h*30*pr,P*h*30/1000,P*h*pr/1000])},
-()=>{const a=ri(20,500,10),b=ri(50,800,10),c=ri(500,3000,100),F=pick([10,16,20]);const I=(a+b+c)/220;return T(`Une lampe de ${a} W, une télévision de ${b} W et un fer de ${c} W fonctionnent ensemble sous 220 V, protégés par un fusible de ${F} A. Le fusible fond-il ?`,I>F?`oui, car I = ${fx(I)} A > ${F} A`:`non, car I = ${fx(I)} A < ${F} A`,I>F?[`non, car I = ${fx(I)} A < ${F} A`,"oui, toujours","impossible à savoir"]:[`oui, car I = ${fx(I)} A > ${F} A`,"oui, toujours","impossible à savoir"])},
-()=>{const I=ri(100,600,10),U=12,t=ri(1,10);return N(`Un démarreur de voiture (12 V) est traversé par ${I} A pendant ${t} s. Énergie consommée :`,U*I*t,"J",[U*I,U*I/t,I*t])},
-()=>{const n=ri(2,12),P=pick([25,40,60,75,100]);return N(`${n} lampes de ${P} W sont allumées ensemble sous 220 V. Intensité totale :`,n*P/220,"A",[P/220,n*P*220,220/(n*P)])}
+()=>{const R=ri(5,200,5),I=ri(0.1,5,0.1);return XQ(N(`Puissance dissipée par une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2]),`P = R × I².¶P = ${R} × ${fx(I)}² = §`)},
+()=>{const U=pick([6,12,110,220,230]),I=ri(0.1,15,0.1);return XQ(N(`Un appareil fonctionne sous ${U} V et est traversé par ${fx(I)} A. Puissance reçue :`,U*I,"W",[U/I,I/U,U+I]),`P = U × I.¶P = ${U} × ${fx(I)} = §`)},
+()=>{const P=ri(20,6500,10);return XQ(N(`Un appareil de ${P} W fonctionne sous 220 V. Intensité du courant :`,P/220,"A",[P*220,220/P,P/110]),`P = U × I, donc I = P / U.¶I = ${P} / 220 = §`)},
+()=>{const P=ri(5,6500,5),t=ri(0.5,12,0.5);return XQ(N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P/t,P*t/100]),`On met la puissance en kilowatts : ${P} W = ${fx(P/1000)} kW.¶E = P × t = ${fx(P/1000)} × ${fx(t)} = §`)},
+()=>{const P=ri(5,3000,5),t=ri(1,600);return XQ(N(`Un appareil de ${P} W fonctionne ${t} s. Énergie consommée :`,P*t,"J",[P/t,P*t/1000,t/P]),`E = P × t, avec P en watts et t en secondes.¶E = ${P} × ${t} = §`)},
+()=>{const E=ri(0.5,100,0.5);return XQ(N(`Convertir ${fx(E)} kWh en joules :`,E*3.6e6,"J",[E*3600,E*1000,E*3.6e5]),`1 kWh = 3 600 000 J.¶E = ${fx(E)} × 3600000 = §`)},
+()=>{const P=ri(50,3000,50),h=ri(1,10),pr=ri(2,10);return XQ(N(`Un appareil de ${P} W fonctionne ${h} h par jour pendant 30 jours ; 1 kWh coûte ${pr} ouguiyas. Prix à payer :`,P*h*30/1000*pr,"ouguiyas",[P*h*30*pr,P*h*30/1000,P*h*pr/1000]),`Durée totale : ${h} × 30 = ${h*30} h. Puissance : ${fx(P/1000)} kW.¶Énergie : ${fx(P/1000)} × ${h*30} = ${fx(P*h*30/1000)} kWh.¶Prix = ${fx(P*h*30/1000)} × ${pr} = §`)},
+()=>{const a=ri(20,500,10),b=ri(50,800,10),c=ri(500,3000,100),F=pick([10,16,20]);const I=(a+b+c)/220;return XQ(T(`Une lampe de ${a} W, une télévision de ${b} W et un fer de ${c} W fonctionnent ensemble sous 220 V, protégés par un fusible de ${F} A. Le fusible fond-il ?`,I>F?`oui, car I = ${fx(I)} A > ${F} A`:`non, car I = ${fx(I)} A < ${F} A`,I>F?[`non, car I = ${fx(I)} A < ${F} A`,"oui, toujours","impossible à savoir"]:[`oui, car I = ${fx(I)} A > ${F} A`,"oui, toujours","impossible à savoir"]),`Puissance totale : ${a} + ${b} + ${c} = ${a+b+c} W.¶Intensité : I = P / U = ${a+b+c} / 220 = ${fx(I)} A.¶On compare avec ${F} A : ${I>F?"l'intensité est plus grande, le fusible fond":"l'intensité est plus petite, le fusible ne fond pas"}.`)},
+()=>{const I=ri(100,600,10),U=12,t=ri(1,10);return XQ(N(`Un démarreur de voiture (12 V) est traversé par ${I} A pendant ${t} s. Énergie consommée :`,U*I*t,"J",[U*I,U*I/t,I*t]),`E = P × t et P = U × I, donc E = U × I × t.¶E = 12 × ${I} × ${t} = §`)},
+()=>{const n=ri(2,12),P=pick([25,40,60,75,100]);return XQ(N(`${n} lampes de ${P} W sont allumées ensemble sous 220 V. Intensité totale :`,n*P/220,"A",[P/220,n*P*220,220/(n*P)]),`Puissance totale : ${n} × ${P} = ${n*P} W.¶I = P / U = ${n*P} / 220 = §`)}
 ]),
 // 9 Réflexion et réfraction
 chap([
@@ -274,14 +274,14 @@ chap([
 ["Le champ d'observation d'un miroir est :","la zone que l'œil voit dans le miroir","la distance entre l'œil et le miroir","la couleur du miroir","l'angle de réflexion"],
 ["Un réseau est :","une plaque avec des fentes très fines et serrées","un miroir courbe","une lentille épaisse","un prisme cassé"]
 ],[
-()=>{const i=ri(5,85,0.5);return N(`Un rayon arrive sur un miroir plan avec un angle d'incidence de ${fx(i)}°. Angle de réflexion :`,i,"°",[90-i,2*i,180-i])},
-()=>{const a=ri(5,85,0.5);return N(`Un rayon fait un angle de ${fx(a)}° avec la surface d'un miroir. Angle d'incidence :`,90-a,"°",[a,2*a,180-a])},
-()=>{const i=ri(5,85,0.5);return N(`Angle d'incidence ${fx(i)}° sur un miroir. Angle entre le rayon incident et le rayon réfléchi :`,2*i,"°",[i,180-2*i,90-i])},
-()=>{const d=ri(0.2,5,0.1);return N(`Un objet est à ${fx(d)} m devant un miroir plan. Distance entre l'objet et son image :`,2*d,"m",[d,d/2,4*d])},
-()=>{const i=ri(10,80,0.5),n=pick([1.33,1.5,1.6,2.42]);return N(`Un rayon passe de l'air (n = 1) dans un milieu d'indice ${fx(n)} avec i₁ = ${i}°. Angle de réfraction i₂ :`,Math.asin(Math.sin(i*Math.PI/180)/n)*180/Math.PI,"°",[i,i*n,i/n+12],2)},
-()=>{const i=ri(10,70,1),n=pick([1.33,1.5,1.6]);return N(`Air (n = 1) → milieu d'indice ${fx(n)}, i₁ = ${i}°. Valeur de sin i₂ :`,Math.sin(i*Math.PI/180)/n,"",[Math.sin(i*Math.PI/180),Math.sin(i*Math.PI/180)*n,1-Math.sin(i*Math.PI/180)/n],2)},
-()=>{const r=ri(5,45,0.5);return N(`Un rayon passe de l'air dans l'eau (n = 1,33) ; l'angle de réfraction vaut ${r}°. Angle d'incidence :`,Math.asin(1.33*Math.sin(r*Math.PI/180))*180/Math.PI,"°",[r,r/1.33,2*r],2)},
-()=>{const n=pick([1.33,1.5,1.6,2.42]);const l=Math.asin(1/n)*180/Math.PI;return N(`Angle limite de réfraction pour la lumière passant de l'air dans un milieu d'indice ${fx(n)} (sin λ = 1 / n) :`,l,"°",[90-l,l/2,90/n],2)}
+()=>{const i=ri(5,85,0.5);return XQ(N(`Un rayon arrive sur un miroir plan avec un angle d'incidence de ${fx(i)}°. Angle de réflexion :`,i,"°",[90-i,2*i,180-i]),`Loi de la réflexion : l'angle de réflexion est égal à l'angle d'incidence.¶r = i = §`)},
+()=>{const a=ri(5,85,0.5);return XQ(N(`Un rayon fait un angle de ${fx(a)}° avec la surface d'un miroir. Angle d'incidence :`,90-a,"°",[a,2*a,180-a]),`L'angle d'incidence se mesure avec la normale, qui fait 90° avec le miroir.¶i = 90 − ${fx(a)} = §`)},
+()=>{const i=ri(5,85,0.5);return XQ(N(`Angle d'incidence ${fx(i)}° sur un miroir. Angle entre le rayon incident et le rayon réfléchi :`,2*i,"°",[i,180-2*i,90-i]),`L'angle de réflexion est égal à l'angle d'incidence : ${fx(i)}°.¶Angle entre les deux rayons = ${fx(i)} + ${fx(i)} = §`)},
+()=>{const d=ri(0.2,5,0.1);return XQ(N(`Un objet est à ${fx(d)} m devant un miroir plan. Distance entre l'objet et son image :`,2*d,"m",[d,d/2,4*d]),`L'image est derrière le miroir, à la même distance que l'objet : ${fx(d)} m.¶Distance = ${fx(d)} + ${fx(d)} = §`)},
+()=>{const i=ri(10,80,0.5),n=pick([1.33,1.5,1.6,2.42]);return XQ(N(`Un rayon passe de l'air (n = 1) dans un milieu d'indice ${fx(n)} avec i₁ = ${i}°. Angle de réfraction i₂ :`,Math.asin(Math.sin(i*Math.PI/180)/n)*180/Math.PI,"°",[i,i*n,i/n+12],2),`Loi de Descartes : n₁ sin i₁ = n₂ sin i₂, avec n₁ = 1.¶sin i₂ = sin ${fx(i)}° / ${fx(n)} = ${fx(Math.sin(i*Math.PI/180)/n)}.¶i₂ = arcsin(${fx(Math.sin(i*Math.PI/180)/n)}) ≈ §`)},
+()=>{const i=ri(10,70,1),n=pick([1.33,1.5,1.6]);return XQ(N(`Air (n = 1) → milieu d'indice ${fx(n)}, i₁ = ${i}°. Valeur de sin i₂ :`,Math.sin(i*Math.PI/180)/n,"",[Math.sin(i*Math.PI/180),Math.sin(i*Math.PI/180)*n,1-Math.sin(i*Math.PI/180)/n],2),`Loi de Descartes : 1 × sin i₁ = n₂ × sin i₂.¶sin i₂ = sin ${i}° / ${fx(n)} ≈ §`)},
+()=>{const r=ri(5,45,0.5);return XQ(N(`Un rayon passe de l'air dans l'eau (n = 1,33) ; l'angle de réfraction vaut ${r}°. Angle d'incidence :`,Math.asin(1.33*Math.sin(r*Math.PI/180))*180/Math.PI,"°",[r,r/1.33,2*r],2),`Loi de Descartes : 1 × sin i₁ = 1,33 × sin i₂.¶sin i₁ = 1,33 × sin ${fx(r)}° = ${fx(1.33*Math.sin(r*Math.PI/180))}.¶i₁ = arcsin(${fx(1.33*Math.sin(r*Math.PI/180))}) ≈ §`)},
+()=>{const n=pick([1.33,1.5,1.6,2.42]);const l=Math.asin(1/n)*180/Math.PI;return XQ(N(`Angle limite de réfraction pour la lumière passant de l'air dans un milieu d'indice ${fx(n)} (sin λ = 1 / n) :`,l,"°",[90-l,l/2,90/n],2),`L'angle limite correspond à i₁ = 90° dans l'air : sin 90° = n × sin λ, donc sin λ = 1 / n.¶sin λ = 1 / ${fx(n)} = ${fx(1/n)}.¶λ = arcsin(${fx(1/n)}) ≈ §`)}
 ]),
 // 10 Lentilles minces
 chap([
@@ -310,11 +310,11 @@ chap([
 ["Une image virtuelle :","ne se voit pas sur un écran","se voit sur un écran","est toujours renversée","n'existe pas"],
 ["Le punctum proximum est :","le point le plus proche que l'œil voit net","le point le plus éloigné","le centre de la rétine","un défaut de l'œil"]
 ],[
-()=>{const f=ri(1,100);return N(`Vergence d'une lentille convergente de distance focale ${f} cm :`,100/f,"δ",[f/100,f,1/f])},
-()=>{const C=ri(1,70);return N(`Distance focale d'une lentille de vergence ${C} δ :`,100/C,"cm",[C,C/100,1/C])},
-()=>{const f=ri(1,100,1);return N(`Vergence d'une lentille divergente de distance focale ${f} cm (f' = −${f} cm) :`,-100/f,"δ",[100/f,-f/100,-f])},
-()=>{const f=ri(1,10);return N(`Une loupe a une distance focale de ${f} cm. Sa vergence :`,100/f,"δ",[f,f/100,10/f])},
-()=>{const f=ri(1.4,2.5,0.1);return N(`L'œil est assimilé à une lentille de distance focale ${fx(f)} cm. Sa vergence :`,100/f,"δ",[f,f/100,1/f])},
-()=>{const f=ri(5,30),t=pick([[3,"réelle, renversée, plus petite"],[2,"réelle, renversée, de même taille"],[1.5,"réelle, renversée, plus grande"],[0.5,"virtuelle, droite, plus grande"]]),A=["réelle, renversée, plus petite","réelle, renversée, de même taille","réelle, renversée, plus grande","virtuelle, droite, plus grande"];return T(`Un objet est à ${fx(f*t[0])} cm d'une lentille convergente de distance focale ${f} cm. L'image est :`,t[1],A.filter(x=>x!==t[1]))}
+()=>{const f=ri(1,100);return XQ(N(`Vergence d'une lentille convergente de distance focale ${f} cm :`,100/f,"δ",[f/100,f,1/f]),`C = 1 / f′, avec f′ en mètres : ${f} cm = ${fx(f/100)} m.¶C = 1 / ${fx(f/100)} = §`)},
+()=>{const C=ri(1,70);return XQ(N(`Distance focale d'une lentille de vergence ${C} δ :`,100/C,"cm",[C,C/100,1/C]),`C = 1 / f′, donc f′ = 1 / C = 1 / ${C} = ${fx(1/C)} m.¶On multiplie par 100 pour avoir des centimètres : f′ = 100 / ${C} = §`)},
+()=>{const f=ri(1,100,1);return XQ(N(`Vergence d'une lentille divergente de distance focale ${f} cm (f' = −${f} cm) :`,-100/f,"δ",[100/f,-f/100,-f]),`Lentille divergente : f′ est négative, f′ = −${fx(f/100)} m.¶C = 1 / f′ = −1 / ${fx(f/100)} = §`)},
+()=>{const f=ri(1,10);return XQ(N(`Une loupe a une distance focale de ${f} cm. Sa vergence :`,100/f,"δ",[f,f/100,10/f]),`C = 1 / f′, avec f′ en mètres : ${f} cm = ${fx(f/100)} m.¶C = 1 / ${fx(f/100)} = §`)},
+()=>{const f=ri(1.4,2.5,0.1);return XQ(N(`L'œil est assimilé à une lentille de distance focale ${fx(f)} cm. Sa vergence :`,100/f,"δ",[f,f/100,1/f]),`C = 1 / f′, avec f′ en mètres : ${fx(f)} cm = ${fx(f/100)} m.¶C = 1 / ${fx(f/100)} = §`)},
+()=>{const f=ri(5,30),t=pick([[3,"réelle, renversée, plus petite"],[2,"réelle, renversée, de même taille"],[1.5,"réelle, renversée, plus grande"],[0.5,"virtuelle, droite, plus grande"]]),A=["réelle, renversée, plus petite","réelle, renversée, de même taille","réelle, renversée, plus grande","virtuelle, droite, plus grande"];return XQ(T(`Un objet est à ${fx(f*t[0])} cm d'une lentille convergente de distance focale ${f} cm. L'image est :`,t[1],A.filter(x=>x!==t[1])),`On compare la distance de l'objet avec f = ${f} cm et 2f = ${2*f} cm.¶${t[0]>2?"L'objet est plus loin que 2f : image réelle, renversée, plus petite.":t[0]===2?"L'objet est exactement à 2f : image réelle, renversée, de même taille.":t[0]>1?"L'objet est entre f et 2f : image réelle, renversée, plus grande.":"L'objet est entre le foyer et la lentille : image virtuelle, droite, plus grande (loupe)."}`)}
 ])
 ];

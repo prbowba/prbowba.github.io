@@ -80,6 +80,7 @@ function frac(t, prod) { // prod : tout le produit passe au numérateur (corrig�
       if (!d && c === "." && !/\S/.test(t[b + 1] || "")) break;
       if (!d && c === " " && /\d$/.test(t.slice(0, b)) && /^ \d{3}(?!\d)/.test(t.slice(b))) { b++; continue; }
       if (!d && c === " " && !words && !/^(ln|sin|cos|tan)$/.test(t.slice(i + 3, b))) break;
+      if (!d && words && /^ (?:[=≈+−×<>] |est |et |donc )/.test(t.slice(b))) break;
       if (!d && ",;".includes(c) && !/\d/.test(t[b + 1] || "")) break;
       b++;
     }
@@ -96,14 +97,14 @@ function norm(t, prod) {
     .replace(/⁻(\d+)/g, (m, d) => "⁻" + d.replace(/\d/g, c => SUP[c]))
     .replace(/(\d) °(?!C)/g, "$1°")
     .replace(/(^|[\s(>=])-(\d)/g, "$1−$2")
-    .replace(/([A-Za-zτΠω])_([A-Z]\/[A-Z]|[A-Za-zé]+)/g, "$1<sub>$2</sub>");
+    .replace(/([A-Za-zτΠωρεμ])_([A-Z]\/[A-Z]|[A-Za-zéℓ]+)/g, "$1<sub>$2</sub>");
 }
 // Tirage d'un QCM de n questions
 function draw(ch, n = 10) {
   const out = [], seen = new Set(), used = new Map();
   const nc = Math.min(ch.c.length, ch.g.length ? Math.round(n * 0.4) : n);
   const cs = ch.c.slice().sort(() => Math.random() - 0.5).slice(0, nc);
-  for (const x of cs) { out.push({ q: x[0], a: x.slice(1) }); seen.add(x[0]); }
+  for (const x of cs) { out.push({ q: x[0], a: x.slice(1), e: x.e }); seen.add(x[0]); }
   // au plus 2 questions du même modèle de calcul, puis on complète avec les questions de cours
   let guard = 0;
   while (out.length < n && guard++ < 400) {
@@ -116,7 +117,7 @@ function draw(ch, n = 10) {
   }
   for (const x of ch.c.slice().sort(() => Math.random() - 0.5)) {
     if (out.length >= n) break;
-    if (!seen.has(x[0])) { seen.add(x[0]); out.push({ q: x[0], a: x.slice(1) }); }
+    if (!seen.has(x[0])) { seen.add(x[0]); out.push({ q: x[0], a: x.slice(1), e: x.e }); }
   }
-  return out.map(it => ({ q: norm(it.q), a: it.a.map(norm), e: it.e || (typeof EXPL !== 'undefined' && EXPL[it.q]) || '' })).sort(() => Math.random() - 0.5);
+  return out.map(it => ({ q: norm(it.q), a: it.a.map(norm), e: it.e || '' })).sort(() => Math.random() - 0.5);
 }
