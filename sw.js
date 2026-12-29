@@ -1,13 +1,13 @@
 // Service worker : l'application fonctionne aussi sans connexion après la première visite.
-const V="qcm-bowba-v61";
-const CORE=["./","./index.html","./manifest.webmanifest","./chap.js","./exos.js?v=61","./engine.js","./aide.js?v=61","./devoir.js?v=61","./bac.js?v=61","./qb_2as.js","./qb_3as.js","./qb_4as.js","./qb_5e.js","./qb_6e.js","./qb_7d.js","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
+const V="qcm-bowba-v62";
+const CORE=["./","./index.html","./manifest.webmanifest","./chap.js","./exos.js?v=62","./engine.js","./aide.js?v=62","./devoir.js?v=62","./bac.js?v=62","./qb_2as.js","./qb_3as.js","./qb_4as.js","./qb_5e.js","./qb_6e.js","./qb_7d.js","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="rep-data"&&k!=="qcm-vid").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET"||u.origin!==location.origin)return;
   // vidéos : lues en ligne ou depuis « qcm-vid », jamais copiées automatiquement
-  if(u.pathname.endsWith(".mp4"))return;
+  if(u.pathname.endsWith(".mp4")||u.pathname.endsWith(".pdf"))return;
   // réseau d'abord pour la page (mises à jour), cache d'abord pour le reste
   if(e.request.mode==="navigate"){const page=u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");e.respondWith((page?fetch(e.request.url,{cache:"no-cache"}):fetch(e.request)).then(r=>{if(page&&r.ok){const c=r.clone();caches.open(V).then(x=>x.put("./index.html",c))}return r}).catch(()=>caches.match("./index.html")));return}
   e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r})));
