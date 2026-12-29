@@ -2,6 +2,9 @@ const DR = Math.PI / 180;
 Q["6e"] = [
 // 1 Ressources organiques naturelles
 chap([
+["Le craquage permet de :","casser de longues chaînes en chaînes plus courtes","allonger les chaînes","purifier l'eau","produire des métaux"],
+["Le reformage catalytique sert à :","améliorer l'indice d'octane des essences","produire du charbon","produire de l'eau","distiller l'air"],
+["La pétrochimie transforme les produits pétroliers en :","matières plastiques, solvants, engrais…","eau potable","métaux","sel"],
 ["Le pétrole brut est :","un mélange d'hydrocarbures","un corps pur","un alcool","un métal"],
 ["On sépare les constituants du pétrole par :","distillation fractionnée","filtration","décantation seule","électrolyse"],
 ["Le principal constituant du gaz naturel est :","le méthane","le butane","l'éthanol","le benzène"],
@@ -262,6 +265,7 @@ chap([
 ]),
 // 9 Travail et puissance
 chap([
+["1 cheval-vapeur (ch) vaut environ :","736 W","100 W","1 000 W","10 W"],
 ["Le travail d'une force constante s'écrit :","W = F × AB × cos α","W = F × AB × sin α","W = F / AB","W = F × t"],
 ["L'unité du travail est :","le joule (J)","le watt (W)","le newton (N)","le pascal"],
 ["Le travail est moteur quand :","0 ≤ α < 90°","α = 90°","90° < α ≤ 180°","α = 180° toujours"],
@@ -443,6 +447,7 @@ chap([
 ]),
 // 16 Courant alternatif
 chap([
+["Un alternateur transforme l'énergie :","mécanique en énergie électrique","électrique en mécanique","chimique en électrique","lumineuse en électrique"],
 ["Le rapport de transformation d'un transformateur parfait est :", "m = N₂ / N₁ = U₂ / U₁", "m = N₁ / N₂ = U₂ / U₁", "m = N₁ × N₂", "m = I₂ / I₁"],
 ["Un transformateur est abaisseur de tension si :", "N₂ < N₁", "N₂ > N₁", "N₂ = N₁", "N₁ = 0"],
 ["La valeur efficace d'une tension sinusoïdale est :","U = U_max / √<span class=\"rt\">2</span>","U = U_max × √<span class=\"rt\">2</span>","U = U_max / 2","U = 2 U_max"],

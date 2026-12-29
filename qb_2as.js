@@ -1,6 +1,8 @@
 Q["2as"] = [
 // 1 Mélanges et corps purs
 chap([
+["L'électrolyse de l'eau donne :","du dihydrogène et du dioxygène","du diazote et du dioxygène","du sel et de l'eau","du dioxyde de carbone"],
+["L'alcool pur bout à environ :","78 °C","100 °C","0 °C","150 °C"],
 ["Un mélange homogène est un mélange dont :","on ne distingue pas les constituants à l'œil nu","on distingue au moins deux constituants","il n'y a qu'un seul constituant","les constituants sont solides"],
 ["L'eau boueuse est :","un mélange hétérogène","un mélange homogène","un corps pur","un gaz"],
 ["L'eau sucrée (sucre totalement dissous) est :","un mélange homogène","un mélange hétérogène","un corps pur","un mélange de deux liquides non miscibles"],
@@ -33,6 +35,8 @@ chap([
 ["Le lait est :","un mélange","un corps pur","un gaz","de l'eau distillée"],
 ["L'eau salée bout :","au-dessus de 100 °C","à 100 °C exactement","à 0 °C","à 78 °C"]
 ],[
+()=>{const p=ri(2,50);return N(`Dans un diagramme circulaire, un constituant représente ${p} % du total. Quel est l'angle de son secteur ?`,3.6*p,"°",[p,360/p,1.8*p])},
+()=>{const a=ri(10,300,5);return N(`Dans un diagramme circulaire, le secteur d'un constituant a un angle de ${a}°. Quel pourcentage représente-t-il ?`,a/3.6,"%",[a/36,a,360/a])},
 ()=>{const V=ri(20,400,5);return N(`Quel volume de dioxygène contient un volume de ${fx(V)} L d'air (21 % de dioxygène) ?`,0.21*V,"L",[0.78*V,V/21,0.021*V])},
 ()=>{const V=ri(20,400,5);return N(`Quel volume de diazote contient un volume de ${fx(V)} L d'air (78 % de diazote) ?`,0.78*V,"L",[0.21*V,V/78,0.078*V])},
 ()=>{const ms=ri(5,60),me=ri(100,400,10);return N(`On dissout ${ms} g de sel dans ${me} g d'eau. Quel est le pourcentage en masse du sel dans le mélange ?`,100*ms/(ms+me),"%",[100*ms/me,100*me/(ms+me),ms/(ms+me)])},
@@ -46,6 +50,8 @@ chap([
 ]),
 // 2 Séparation
 chap([
+["La première étape du traitement de l'eau est :","le dégrillage","la désinfection","la distillation","l'évaporation"],
+["L'étape qui tue les microbes dans le traitement de l'eau est :","la désinfection (chlore)","la décantation","le dégrillage","la filtration"],
 ["Pour séparer l'eau et le sable, on peut utiliser :","la filtration","l'évaporation seule","la distillation du sable","l'aimantation"],
 ["Le liquide obtenu après filtration s'appelle :","le filtrat","le résidu","le distillat","le décantat"],
 ["Ce qui reste sur le papier filtre s'appelle :","le résidu","le filtrat","le distillat","la vapeur"],
@@ -79,6 +85,9 @@ chap([
 ]),
 // 3 Circuit électrique simple
 chap([
+["Une diode montée dans le sens passant :","laisse passer le courant","bloque le courant","inverse le courant","produit le courant"],
+["Une diode montée dans le sens bloqué :","empêche le passage du courant","laisse passer le courant","grille","fait briller la lampe plus fort"],
+["Un montage « ET » de deux interrupteurs en série fait briller la lampe si :","les deux interrupteurs sont fermés","un seul interrupteur est fermé","les deux sont ouverts","jamais"],
 ["Pour qu'un courant circule, le circuit doit être :","fermé","ouvert","sans générateur","coupé"],
 ["À l'extérieur du générateur, le courant va :","de la borne + vers la borne −","de la borne − vers la borne +","dans les deux sens","nulle part"],
 ["Un élément qui a deux bornes s'appelle :","un dipôle","un isolant","un nœud","un calibre"],
@@ -96,6 +105,7 @@ chap([
 ["Un interrupteur ouvert :","empêche le passage du courant","laisse passer le courant","produit le courant","inverse le courant"],
 ["Deux interrupteurs sont en série avec une lampe. La lampe brille si :","les deux interrupteurs sont fermés","un seul interrupteur est fermé","les deux sont ouverts","la pile est retirée"]
 ],[
+()=>{const p=pick(["passant","bloqué"]),k=pick(["fermé","ouvert"]);const ok=p==="passant"&&k==="fermé";return T(`Une pile, un interrupteur ${k} et une diode dans le sens ${p} sont en série avec une lampe. La lampe :`,ok?"brille":"ne brille pas",ok?["ne brille pas","grille","s'allume puis s'éteint"]:["brille","brille faiblement","grille"])},
 ()=>{const h=ri(2,10),j=ri(5,60,5);return N(`Une pile permet d'allumer une lampe pendant ${h} heures. On l'utilise ${j} minutes par jour. Pendant combien de jours fonctionnera-t-elle ?`,60*h/j,"jours",[h*j/60,h*60*j,h/j])},
 ()=>{const h=ri(2,12),hd=ri(8,20),md=pick([0,15,30,45]),t=(hd*60+md+h*60)%(24*60);const s=x=>`${Math.floor(x/60)} h ${String(x%60).padStart(2,"0")}`;return T(`Une pile allume une lampe pendant ${h} h. On oublie la lampe allumée à ${s(hd*60+md)}. À quelle heure s'éteint-elle ?`,s(t),[s((t+60)%1440),s((t+1380)%1440),s((hd*60+md+h*60+30)%1440)])},
 ()=>{const n=ri(2,6),k=ri(1,n-1);return N(`Dans un circuit série de ${n} lampes, on court-circuite ${k} lampe(s). Combien de lampes restent allumées ?`,n-k,"",[k,n,0])},
@@ -108,6 +118,7 @@ chap([
 ]),
 // 4 Conducteurs et isolants
 chap([
+["L'interrupteur d'une installation domestique doit être placé sur :","la phase","le neutre","la terre","n'importe quel fil"],
 ["Les métaux sont :","conducteurs","isolants","ni conducteurs ni isolants","dangereux uniquement"],
 ["Le plastique est :","isolant","conducteur","un métal","un générateur"],
 ["La mine de crayon (graphite) est :","conductrice","isolante","un métal","un gaz"],
@@ -206,6 +217,7 @@ chap([
 ["Une lampe seule, posée sur la table, a une tension de :","0 V","4,5 V","220 V","1,5 V"],
 ["La borne COM du voltmètre est reliée du côté :","de la borne − du générateur","de la borne + du générateur","de la lampe seulement","n'importe où"]
 ],[
+()=>{const U=pick([6,9,12]),Ud=pick([1.8,2,2.2]);return N(`Une DEL passante (${fx(Ud)} V) est en série avec un résistor sur une pile de ${U} V. Tension aux bornes du résistor :`,U-Ud,"V",[U+Ud,Ud,U])},
 ()=>{const U=pick([4.5,6,9,12]),U1=+(U*ri(0.2,0.8,0.05)).toFixed(1);return N(`Une pile de ${fx(U)} V alimente deux récepteurs en série. Tension aux bornes du premier : ${fx(U1)} V. Tension aux bornes du second :`,U-U1,"V",[U+U1,U1,U])},
 ()=>{const U=pick([4.5,6,9,12]);return N(`Deux lampes en dérivation sont branchées sur une pile de ${fx(U)} V. Tension aux bornes de chaque lampe :`,U,"V",[U/2,2*U,0])},
 ()=>{const U=pick([12,9,24]),a=ri(1,4,0.5),b=ri(1,4,0.5);return N(`Trois lampes en série sur ${U} V : U₁ = ${fx(a)} V et U₂ = ${fx(b)} V. Calculer U₃.`,U-a-b,"V",[U-a,a+b,U/3])},
@@ -222,6 +234,12 @@ chap([
 ]),
 // 8 Notion de force
 chap([
+["Le vent sur une voile est une action :","de contact répartie","à distance","de contact localisée","nulle"],
+["Le poids s'applique au :","centre de gravité G","point de contact avec le sol","sommet de l'objet","centre de la Terre"],
+["La relation entre poids et masse est :","P = m × g","P = m + g","P = m / g","P = g / m"],
+["Sur Terre, g vaut environ :","10 N/kg","1 N/kg","100 N/kg","1,6 N/kg"],
+["Pour un objet posé sur une table horizontale, le poids et l'action de la table ont :","la même droite d'action et des sens opposés","le même sens","des droites perpendiculaires","aucune relation"],
+["La masse d'un objet sur la Lune :","est la même que sur Terre","est 6 fois plus petite","est nulle","est plus grande"],
 ["L'unité de la force est :","le newton (N)","le kilogramme (kg)","le volt (V)","le mètre (m)"],
 ["On mesure l'intensité d'une force avec :","un dynamomètre","une balance","un ampèremètre","une règle"],
 ["L'attraction d'un clou par un aimant est une action :","à distance","de contact","électrique","sans effet"],
@@ -237,6 +255,11 @@ chap([
 ["Un ressort de dynamomètre s'allonge :","proportionnellement à la force (dans sa limite)","toujours de 1 cm","sans rapport avec la force","seulement pour les masses lourdes"],
 ["Laquelle est une force à distance ?","la force de l'aimant sur un clou","la force du pied sur le ballon","la force de la corde sur le seau","la force du vent sur la voile"]
 ],[
+()=>{const m=ri(0.1,80,0.1);return N(`Quel est le poids d'un objet de masse ${fx(m)} kg (g = 10 N/kg) ?`,10*m,"N",[m/10,m,m+10])},
+()=>{const P=ri(1,800,1);return N(`Un objet pèse ${fx(P)} N (g = 10 N/kg). Quelle est sa masse ?`,P/10,"kg",[10*P,P,P/100])},
+()=>{const m=ri(50,2000,50);return N(`Quel est le poids d'un objet de ${m} g (g = 10 N/kg) ?`,m/100,"N",[m*10,m/10,m/1000])},
+()=>{const a=ri(10,80,5);return N(`Deux câbles font chacun un angle de ${a}° avec l'axe d'un bateau, de part et d'autre. Angle entre les deux câbles :`,2*a,"°",[a,180-2*a,90-a])},
+()=>{const Pt=ri(6,120,6);return N(`Un objet pèse ${Pt} N sur Terre ; sur la Lune son poids est 6 fois plus petit. Poids sur la Lune :`,Pt/6,"N",[Pt*6,Pt,Pt-6])},
 ()=>{const x=pick([["Le pied frappe le ballon","le pied","le ballon"],["L'aimant attire le clou","l'aimant","le clou"],["La Terre attire la pomme","la Terre","la pomme"],["Le vent pousse la voile","le vent","la voile"],["La main tire la corde","la main","la corde"]]),q=pick([1,2]);return T(`« ${x[0]}. » ${q===1?"L'auteur":"Le receveur"} de la force est :`,x[q],[x[3-q],"le sol","l'air"])},
 ()=>{const F=ri(3,60,3),L=3;return N(`Une flèche de 3 cm représente une force de ${F} N. Que représente 1 cm ?`,F/3,"N",[F*3,F,F-3])},
 ()=>{const F=pick([2,5,10,20]),n=ri(2,6);return N(`Un dynamomètre indique ${F} N avec un objet. Qu'indique-t-il avec ${n} objets identiques ?`,F*n,"N",[F,F+n,F/n])},
@@ -273,6 +296,8 @@ chap([
 ["Si l'objet s'éloigne de la chambre noire, son image devient :","plus petite","plus grande","droite","colorée"],
 ["Un mirage apparaît parce que l'air chaud :","n'est pas homogène et dévie la lumière","est opaque","produit de la lumière","est un miroir"]
 ],[
+()=>{const AB=ri(1,10,0.5),d=ri(2,20),dp=ri(10,30);return N(`Un objet de ${fx(AB)} m est à ${d} m d'une chambre noire de profondeur ${dp} cm. Hauteur de l'image :`,AB*100*dp/(d*100),"cm",[AB*100*d*100/dp/100,AB*dp,AB*100*dp/d])},
+()=>{const AB=ri(2,20),i=ri(2,6),dp=ri(10,30);return N(`Un arbre de ${AB} m donne une image de ${i} cm dans un sténopé de profondeur ${dp} cm. Distance arbre – appareil :`,AB*dp/i,"m",[AB*i/dp,i*dp/AB,AB*dp])},
 ()=>{const d=ri(1,40)*10000;return N(`La lumière parcourt 300 000 km/s. Durée pour parcourir ${fx(d)} km :`,d/300000,"s",[300000/d,d*300000,d/3000])},
 ()=>{const t=ri(1,20);return N(`La lumière (300 000 km/s) voyage pendant ${t} s. Distance parcourue :`,300000*t,"km",[300000/t,3000*t,30000*t])},
 ()=>{const n=ri(2,9);return N(`La distance de la Terre au Soleil (1 UA) est de 150 millions de km. ${n} UA, c'est :`,150*n,"millions de km",[150/n,150+n,15*n])},
@@ -282,6 +307,16 @@ chap([
 ]),
 // 10 Ombre et pénombre
 chap([
+["Avec deux lampes, la zone éclairée par une seule lampe s'appelle :","la pénombre","l'ombre","l'ombre propre","le cône d'ombre"],
+["Les rayons du Soleil arrivant sur Terre sont considérés comme :","parallèles","divergents","convergents","courbes"],
+["Une éclipse de Soleil se produit quand :","la Lune passe entre le Soleil et la Terre","la Terre passe entre le Soleil et la Lune","le Soleil passe entre la Terre et la Lune","la Lune est pleine"],
+["Une éclipse de Lune se produit à :","la pleine Lune","la nouvelle Lune","le premier quartier","n'importe quelle phase"],
+["Une éclipse de Soleil se produit à :","la nouvelle Lune","la pleine Lune","le dernier quartier","le premier croissant"],
+["Une lunaison dure environ :","29,5 jours","7 jours","365 jours","24 heures"],
+["La Lune est visible parce qu'elle :","renvoie la lumière du Soleil","produit sa propre lumière","est chaude","est une étoile"],
+["Lors d'une éclipse de Lune, la Lune se trouve :","dans le cône d'ombre de la Terre","entre le Soleil et la Terre","derrière le Soleil","devant la Terre côté Soleil"],
+["L'ombre est la plus courte :","à midi (Soleil le plus haut)","le matin tôt","le soir","la nuit"],
+["Quand on rapproche l'écran d'un objet éclairé par une lampe ponctuelle, l'ombre portée :","devient plus petite","devient plus grande","ne change pas","disparaît"],
 ["La partie non éclairée d'un objet s'appelle :","l'ombre propre","l'ombre portée","la pénombre","le faisceau"],
 ["La zone sombre sur l'écran, derrière un objet, s'appelle :","l'ombre portée","l'ombre propre","le faisceau","la source"],
 ["La zone grise qui entoure l'ombre s'appelle :","la pénombre","l'ombre propre","le mirage","la diffusion"],
@@ -302,6 +337,12 @@ chap([
 ["Il fait nuit dans la moitié de la Terre qui est :","dans son ombre propre","éclairée par le Soleil","la plus chaude","dans la pénombre d'une lampe"],
 ["L'ombre d'un arbre au Soleil est la plus courte :","vers midi","tôt le matin","le soir","la nuit"]
 ],[
+()=>{const h=ri(0.5,2,0.1),l=ri(0.4,3,0.1),L=ri(3,30,0.5);return N(`Un bâton de ${fx(h)} m a une ombre de ${fx(l)} m. Au même moment l'ombre d'un arbre mesure ${fx(L)} m. Hauteur de l'arbre :`,h*L/l,"m",[l*L/h,h*l/L,h+L-l])},
+()=>{const h=ri(1,3,0.5),l=ri(0.5,3,0.5),H=ri(5,40);return N(`Un poteau de ${fx(h)} m a une ombre de ${fx(l)} m. Ombre d'un immeuble de ${H} m au même moment :`,H*l/h,"m",[H*h/l,H+l-h,H/l])},
+()=>{const H=ri(2.5,6,0.5),h=ri(1,2,0.1),x=ri(1,4,0.5);const s=h*x/(H-h);return N(`Une lampe est à ${fx(H)} m au-dessus du sol ; un enfant de ${fx(h)} m est à ${fx(x)} m du pied du lampadaire. Longueur de son ombre :`,s,"m",[h*x/H,H*x/h,x*h])},
+()=>{const j=ri(1,28);return N(`Le ${j} du mois, c'est la pleine Lune. Combien de jours environ jusqu'à la nouvelle Lune suivante ?`,14.75,"jours",[29.5,7,21])},
+()=>{const R=384000;return N(`L'orbite de la Lune est presque un cercle de rayon 384 000 km. Sa longueur (2 × 3,14 × R) vaut :`,2*3.14*R,"km",[3.14*R,R*R*3.14,2*R])},
+()=>{const h=ri(10,60,5);return N(`À un instant, une tige verticale de ${h} cm a une ombre de ${h} cm. Angle entre les rayons du Soleil et le sol :`,45,"°",[30,60,90])},
 ()=>{const d=ri(4,20,2),D1=ri(20,60,10),k=pick([2,3,4]);return N(`Un disque opaque de ${d} cm est à ${D1} cm d'une petite lampe ; l'écran est à ${k*D1} cm de la lampe. Diamètre de l'ombre :`,d*k,"cm",[d,d/k,d*k*k])},
 ()=>{const D1=ri(20,60,10),k=pick([2,3,4,5]);return N(`L'objet est à ${D1} cm de la lampe et l'écran à ${k*D1} cm. L'ombre est combien de fois plus grande que l'objet ?`,k,"",[k+1,2*k,1])},
 ()=>{const d=ri(5,20),k=pick([2,3,4]);return N(`Un objet de ${d} cm donne une ombre de ${d*k} cm. Il est à 30 cm de la lampe. Distance entre la lampe et l'écran :`,30*k,"cm",[30,30+k,30/k])},

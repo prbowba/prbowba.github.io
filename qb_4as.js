@@ -36,6 +36,10 @@ chap([
 ["On fabrique les avions en aluminium car il est :","léger et résistant à la corrosion","lourd et cassant","attiré par l'aimant","isolant"],
 ["Pour séparer l'acier de l'aluminium, on utilise :","un aimant","de l'eau","un filtre","une flamme"]
 ],[
+()=>{const M=pick(MET),V=ri(2,200,2);return T(`Un objet métallique a une masse de ${fx(M[1]*V)} g et un volume de ${V} cm³. Ce métal est probablement :`,(/^[aeiou]/.test(M[0])?"l'":"le ")+M[0],MET.filter(x=>x!==M).sort(()=>Math.random()-.5).slice(0,3).map(x=>(/^[aeiou]/.test(x[0])?"l'":"le ")+x[0]))},
+()=>{const M=pick(MET),V=ri(1,500);return N(`Masse d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de volume ${V} cm³ :`,M[1]*V,"g",[V/M[1],M[1]+V,M[1]*V/10])},
+()=>{const M=pick(MET),m=ri(10,2000,10);return N(`Volume d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de masse ${m} g :`,m/M[1],"cm³",[m*M[1],M[1]/m,m-M[1]])},
+()=>{const a=ri(2,20),b=ri(2,10),c=ri(1,5),M=pick(MET);return N(`Un lingot en ${M[0]} (ρ = ${fx(M[1])} g/cm³) mesure ${a} cm × ${b} cm × ${c} cm. Sa masse :`,M[1]*a*b*c,"g",[a*b*c,M[1]*(a+b+c),M[1]*a*b])},
 ()=>{const m=ri(100,5000,50),p=ri(1,6,0.5);return N(`Une pièce de fonte de ${m} g contient ${fx(p)} % de carbone. Masse de carbone :`,m*p/100,"g",[m/p,m*p,m-m*p/100])},
 ()=>{const m=ri(100,2000,50),p=ri(55,90,5);return N(`Un laiton de ${m} g contient ${p} % de cuivre. Masse de zinc :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)])},
 ()=>{const mc=ri(50,800,10),me=ri(10,200,5);return N(`On fond ${mc} g de cuivre avec ${me} g d'étain pour faire du bronze. Pourcentage de cuivre dans l'alliage :`,100*mc/(mc+me),"%",[100*me/(mc+me),100*mc/me,mc/(mc+me)])},
@@ -102,6 +106,8 @@ chap([
 ]),
 // 4 Solutions acides, basiques et neutres
 chap([
+["Les ions responsables de la basicité sont :","les ions HO⁻","les ions H⁺","les ions Cl⁻","les ions Cu²⁺"],
+["Dans une solution neutre :","[H₃O⁺] = [HO⁻]","[H₃O⁺] > [HO⁻]","[HO⁻] > [H₃O⁺]","il n'y a pas d'ions"],
 ["Une solution de pH = 7 (25 °C) est :","neutre","acide","basique","saturée"],
 ["Une solution acide a un pH :","inférieur à 7","supérieur à 7","égal à 7","égal à 14"],
 ["Une solution basique a un pH :","supérieur à 7","inférieur à 7","égal à 7","égal à 0"],
@@ -120,6 +126,10 @@ chap([
 ["On ajoute du sucre dans un jus de citron. Son pH :","ne change pas","devient égal à 7","dépasse 7","diminue beaucoup"],
 ["Un yaourt de pH 4 est :","acide","basique","neutre","de l'eau pure"]
 ],[
+()=>{const p=ri(1,13);return N(`Une solution a [HO⁻] = 10⁻${p} mol/L (25 °C, [H₃O⁺] × [HO⁻] = 10⁻¹⁴). Son pH :`,14-p,"",[p,7,14+p])},
+()=>{const a=ri(1,12),k=ri(1,Math.min(5,13-a));return N(`Le pH d'une solution passe de ${a+k} à ${a}. Par combien la concentration [H₃O⁺] est-elle multipliée ?`,10**k,"",[k,10*k,10**-k])},
+()=>{const p=ri(1,6);return N(`Une solution a [H₃O⁺] = 10⁻${p} mol/L. Son pH :`,p,"",[14-p,p+1,7])},
+()=>{const p=ri(1,13);return N(`Une solution a un pH de ${p}. Concentration [H₃O⁺] :`,10**-p,"mol/L",[10**(p-14),10**p,p/10])},
 ()=>{const p=ri(0.5,14,0.5);return T(`Une solution a un pH de ${fx(p)}. Elle est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","saturée"]:p>7?["acide","neutre","saturée"]:["acide","basique","concentrée"])},
 ()=>{const a=ri(0.5,13.5,0.5);let b=ri(0.5,13.5,0.5);if(a===b)b=a<7?a+1:a-1;return T(`Deux solutions A (pH = ${fx(a)}) et B (pH = ${fx(b)}). La plus acide est :`,a<b?"A":"B",[a<b?"B":"A","elles sont aussi acides","aucune n'est acide"])},
 ()=>{const p=ri(1,5,0.5);return T(`On dilue une solution acide de pH ${fx(p)}. Le nouveau pH :`,`est compris entre ${fx(p)} et 7`,[`est inférieur à ${fx(p)}`,"est supérieur à 7","reste égal"])},
@@ -161,6 +171,8 @@ chap([
 ]),
 // 6 Équilibre d'un solide soumis à deux forces
 chap([
+["Un solide coule dans l'eau si sa masse volumique est :","plus grande que celle de l'eau","plus petite que celle de l'eau","égale à zéro","égale à celle de l'air"],
+["Un solide reste immobile entre deux eaux si sa masse volumique est :","égale à celle de l'eau","plus grande que celle de l'eau","plus petite que celle de l'eau","nulle"],
 ["Un solide soumis à deux forces est en équilibre si ces forces :","ont même droite d'action, sens contraires et même intensité","ont le même sens","sont perpendiculaires","ont des intensités différentes"],
 ["La condition d'équilibre s'écrit :","F₁ + F₂ = 0 (vecteurs)","F₁ = F₂ (vecteurs)","F₁ × F₂ = 0","F₁ − F₂ = P"],
 ["Pour un solide posé sur un plan horizontal, la réaction R du plan :","est verticale, vers le haut, de même intensité que le poids","est horizontale","est nulle","est plus grande que le poids"],
@@ -218,6 +230,7 @@ chap([
 ]),
 // 8 Puissance et énergie électrique
 chap([
+["Pour un conducteur ohmique, la puissance peut s'écrire :","P = R × I²","P = R / I","P = R × I","P = I / R²"],
 ["L'unité de la puissance est :","le watt (W)","le joule (J)","le volt (V)","l'ohm (Ω)"],
 ["La puissance reçue par un appareil en continu est :","P = U × I","P = U / I","P = R / I","P = U + I"],
 ["L'énergie électrique consommée s'écrit :","E = P × t","E = P / t","E = U / I","E = P + t"],
@@ -234,6 +247,7 @@ chap([
 ["Un court-circuit se produit quand :","la phase touche le neutre","la lampe est éteinte","le fil est trop long","le compteur s'arrête"],
 ["La puissance souscrite dans un contrat est :","la puissance maximale que l'on peut utiliser","l'énergie consommée par mois","la puissance d'une lampe","le prix du kWh"]
 ],[
+()=>{const R=ri(5,200,5),I=ri(0.1,5,0.1);return N(`Puissance dissipée par une résistance de ${R} Ω traversée par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
 ()=>{const U=pick([6,12,110,220,230]),I=ri(0.1,15,0.1);return N(`Un appareil fonctionne sous ${U} V et est traversé par ${fx(I)} A. Puissance reçue :`,U*I,"W",[U/I,I/U,U+I])},
 ()=>{const P=ri(20,6500,10);return N(`Un appareil de ${P} W fonctionne sous 220 V. Intensité du courant :`,P/220,"A",[P*220,220/P,P/110])},
 ()=>{const P=ri(5,6500,5),t=ri(0.5,12,0.5);return N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P/t,P*t/100])},
@@ -301,6 +315,8 @@ chap([
 ["Une image virtuelle :","ne se voit pas sur un écran","se voit sur un écran","est toujours renversée","n'existe pas"],
 ["Le punctum proximum est :","le point le plus proche que l'œil voit net","le point le plus éloigné","le centre de la rétine","un défaut de l'œil"]
 ],[
+()=>{const f=ri(5,30),d=f+ri(2,60);const x=d*f/(d-f);return N(`Objet réel à ${d} cm devant une lentille convergente de ${f} cm de focale. Distance lentille – image (OA' = d f' / (d − f')) :`,x,"cm",[d*f/(d+f),d-f,d+f])},
+()=>{const c1=ri(1,20),c2=ri(1,20);return N(`Deux lentilles convergentes accolées de vergences ${c1} δ et ${c2} δ. Vergence de l'ensemble :`,c1+c2,"δ",[c1*c2,Math.abs(c1-c2),(c1+c2)/2])},
 ()=>{const f=ri(1,100);return N(`Vergence d'une lentille convergente de distance focale ${f} cm :`,100/f,"δ",[f/100,f,1/f])},
 ()=>{const C=ri(1,70);return N(`Distance focale d'une lentille de vergence ${C} δ :`,100/C,"cm",[C,C/100,1/C])},
 ()=>{const f=ri(1,100,1);return N(`Vergence d'une lentille divergente de distance focale ${f} cm (f' = −${f} cm) :`,-100/f,"δ",[100/f,-f/100,-f])},

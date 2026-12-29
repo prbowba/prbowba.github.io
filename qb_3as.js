@@ -1,6 +1,8 @@
 Q["3as"] = [
 // 1 Réactions chimiques
 chap([
+["La combustion du soufre produit :","du dioxyde de soufre SO₂","du dioxyde de carbone","de l'eau","du sulfate de cuivre"],
+["Équilibrer : CH₄ + … O₂ → CO₂ + 2 H₂O. Le coefficient de O₂ est :","2","1","3","4"],
 ["Au cours d'une transformation chimique :","des espèces disparaissent et de nouvelles apparaissent","rien ne change","seul l'état physique change","la masse disparaît"],
 ["Les espèces qui disparaissent au cours d'une réaction sont :","les réactifs","les produits","les catalyseurs","les solvants"],
 ["Les espèces qui apparaissent au cours d'une réaction sont :","les produits","les réactifs","les ions spectateurs","les atomes neutres"],
@@ -35,6 +37,8 @@ chap([
 ["La flamme d'une combustion complète du butane est :","bleue","jaune et fumante","noire","verte"],
 ["Laquelle est une transformation chimique ?","le bois qui brûle","la glace qui fond","le sucre qui se dissout","un verre qui se casse"]
 ],[
+()=>{const n=ri(0.5,20,0.5);return N(`CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle ${fx(n)} mol de méthane. Quantité de dioxygène nécessaire :`,2*n,"mol",[n,n/2,3*n])},
+()=>{const m=ri(1,64);return N(`S + O₂ → SO₂. On brûle ${m} g de soufre (M(S) = 32 g/mol). Quantité de soufre :`,m/32,"mol",[m*32,m/16,32/m])},
 ()=>{const a=ri(0.3,60,0.3),b=+(a*8/3).toFixed(2);return N(`${fx(a)} g de carbone réagissent entièrement avec ${fx(b)} g de dioxygène. Masse de dioxyde de carbone formée :`,a+b,"g",[b-a,a*b/10,b])},
 ()=>{const p=ri(5,200),a=ri(1,p-1);return N(`Une réaction donne ${p} g de produits à partir de deux réactifs ; la masse du premier réactif est ${a} g. Masse du second réactif :`,p-a,"g",[p+a,a,p])},
 ()=>{const m=ri(1,96);return N(`Quelle quantité de matière contient ${m} g de carbone (M(C) = 12 g/mol) ?`,m/12,"mol",[m*12,12/m,m/24])},
@@ -81,6 +85,8 @@ chap([
 ]),
 // 3 Acides basiques neutres
 chap([
+["L'ion responsable de la basicité est :","HO⁻","H⁺","Cl⁻","Cu²⁺"],
+["Dans une solution neutre :","[H⁺] = [HO⁻]","il n'y a aucun ion","[H⁺] > [HO⁻]","[HO⁻] > [H⁺]"],
 ["Une solution de pH = 7 (à 25 °C) est :","neutre","acide","basique","concentrée"],
 ["Une solution de pH inférieur à 7 est :","acide","basique","neutre","pure"],
 ["Une solution de pH supérieur à 7 est :","basique","acide","neutre","salée"],
@@ -113,6 +119,11 @@ chap([
 ]),
 // 4 États physiques
 chap([
+["Quand on comprime un gaz, sa pression :","augmente","diminue","ne change pas","devient nulle"],
+["Un litre d'air a une masse d'environ :","1,3 g","1 kg","0 g","100 g"],
+["L'air a une masse :","oui, l'air est pesant","non, l'air ne pèse rien","seulement l'air chaud","seulement l'air humide"],
+["On mesure la pression d'un gaz avec :","un manomètre","un thermomètre","un ampèremètre","un dynamomètre"],
+["Quand on chauffe un gaz enfermé, ses particules :","s'agitent davantage","s'immobilisent","disparaissent","se transforment"],
 ["Un solide a :","une forme propre et un volume propre","une forme propre et pas de volume propre","ni forme ni volume propres","un volume variable"],
 ["Un liquide a :","un volume propre mais pas de forme propre","une forme propre","ni volume ni forme propres","une surface toujours inclinée"],
 ["Un gaz :","n'a ni forme propre ni volume propre","a un volume propre","a une forme propre","est incompressible"],
@@ -132,6 +143,11 @@ chap([
 ["Un gaz se laisse comprimer, car ses particules :","sont très éloignées","sont serrées","sont rangées","grossissent"],
 ["On verse 1 L d'eau d'une bouteille dans une bassine. Ce qui change est :","la forme","le volume","la masse","la nature de l'eau"]
 ],[
+()=>{const V=ri(0.5,20,0.5);return N(`Un litre d'air a une masse de 1,3 g. Masse de ${fx(V)} L d'air :`,1.3*V,"g",[V/1.3,1.3+V,13*V])},
+()=>{const m1=ri(200,400),dm=ri(1,8,0.5);return N(`Un ballon gonflé pèse ${m1} g ; dégonflé, il pèse ${m1-dm} g. Masse de l'air sorti :`,dm,"g",[m1,m1-dm,2*dm])},
+()=>{const dm=ri(1.3,13,1.3);return N(`On fait entrer de l'air dans un flacon ; sa masse augmente de ${fx(dm)} g. Volume d'air ajouté (1 L d'air ≈ 1,3 g) :`,dm/1.3,"L",[dm*1.3,dm,dm/13])},
+()=>{const L=ri(3,10),l=ri(3,8),h=ri(2.5,4,0.5),V=L*l*h;return N(`Une chambre mesure ${L} m × ${l} m × ${fx(h)} m. Masse de l'air qu'elle contient (1 m³ d'air ≈ 1,3 kg) :`,1.3*V,"kg",[V,V/1.3,1.3*L*l])},
+()=>{const p=ri(1,3,0.1),k=pick([2,3,4]);return T(`Un gaz enfermé dans une seringue est à ${fx(p)} bar. On réduit son volume (température constante). Sa pression :`,"augmente",["diminue","reste égale","devient nulle"])},
 ()=>{const V=ri(50,950,10),a=pick(["une bouteille","un bol","une casserole","un vase"]);return N(`On verse ${V} mL d'eau d'une éprouvette dans ${a}. Volume de l'eau dans le nouveau récipient :`,V,"mL",[V/2,2*V,V+10])},
 ()=>{const v=ri(10,60,5),k=pick([2,3,4,5]);return N(`Une seringue bouchée contient ${v*k} mL d'air. On pousse : il reste ${v} mL. Le volume est divisé par :`,k,"",[k+1,2*k,v])},
 ()=>{const v=ri(10,40,5),d=ri(5,40,5);return N(`Une seringue bouchée contient ${v} mL d'air. On tire le piston : le volume augmente de ${d} mL. Nouveau volume :`,v+d,"mL",[Math.abs(v-d)||1,d,v])},
@@ -141,6 +157,9 @@ chap([
 ]),
 // 5 Changements d'état
 chap([
+["En altitude, l'eau bout :","à moins de 100 °C","à plus de 100 °C","à 100 °C exactement","à 0 °C"],
+["Dans une cocotte-minute, l'eau bout :","au-dessus de 100 °C","à 50 °C","à 0 °C","à 78 °C"],
+["Le palier de température d'un mélange (eau salée) lors de la solidification :","n'existe pas : la température varie","est à 0 °C exactement","est à 100 °C","est à 4 °C"],
 ["Le passage de l'état solide à l'état liquide s'appelle :","la fusion","la solidification","la vaporisation","la liquéfaction"],
 ["Le passage de l'état liquide à l'état solide s'appelle :","la solidification","la fusion","la condensation","la vaporisation"],
 ["Le passage de l'état liquide à l'état gazeux s'appelle :","la vaporisation","la liquéfaction","la fusion","la solidification"],
@@ -168,6 +187,7 @@ chap([
 ["À −5 °C, l'eau pure est :","solide","liquide","gazeuse","dissoute"],
 ["Pour faire fondre un solide, il faut :","lui donner de la chaleur","lui enlever de la chaleur","le peser","le couper"]
 ],[
+()=>{const h=ri(500,6000,500);const T0=100-h/300;return N(`La température d'ébullition de l'eau baisse d'environ 1 °C tous les 300 m d'altitude. À ${h} m, l'eau bout vers :`,T0,"°C",[100+h/300,100,100-h/100])},
 ()=>{const m=ri(10,2000,10);return N(`On fait fondre ${m} g de glace. Masse d'eau liquide obtenue :`,m,"g",[m*1.1,m/1.1,m*0.9])},
 ()=>{const V=ri(100,2000,50);return N(`${V} mL d'eau gèlent ; le volume augmente d'environ 9 %. Volume de la glace :`,V*1.09,"mL",[V,V*0.91,V*1.9])},
 ()=>{const ti=ri(-30,-5),tf=ri(5,40);return N(`On chauffe de la glace de ${ti} °C jusqu'à de l'eau à ${tf} °C. Variation totale de température :`,tf-ti,"°C",[tf+ti,tf,Math.abs(ti)])},
@@ -295,6 +315,7 @@ chap([
 ["Un appareil laissé en veille :","consomme encore de l'énergie","ne consomme rien","produit de l'énergie","rembourse la facture"],
 ["L'abonnement au compteur fixe :","la puissance maximale utilisable en même temps","le nombre de lampes à acheter","la tension de la prise","la couleur des fils"]
 ],[
+()=>{const R=ri(10,200,5),I=ri(0.1,3,0.1);return N(`Un résistor de ${R} Ω est traversé par ${fx(I)} A. Puissance dissipée par effet Joule (P = R × I²) :`,R*I*I,"W",[R*I,R/I,R*I*I*2])},
 ()=>{const U=pick([6,12,110,220,230]),I=ri(0.1,10,0.1);return N(`Un appareil fonctionne sous ${U} V et est traversé par ${fx(I)} A. Puissance :`,U*I,"W",[U/I,I/U,U+I])},
 ()=>{const P=ri(20,3000,20),U=220;return N(`Un appareil de ${P} W fonctionne sous 220 V. Intensité du courant :`,P/U,"A",[P*U,U/P,P/U*1000])},
 ()=>{const P=ri(5,3000,5),t=ri(1,10,0.5);return N(`Un appareil de ${P} W fonctionne ${fx(t)} h. Énergie consommée :`,P*t/1000,"kWh",[P*t,P/t,P*t/100])},

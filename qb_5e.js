@@ -185,6 +185,16 @@ chap([
 ]),
 // 7 La poussée d'Archimède
 chap([
+["La pression se calcule par :","p = F / S","p = F × S","p = S / F","p = F + S"],
+["L'unité SI de pression est :","le pascal (Pa)","le newton","le bar seulement","le joule"],
+["1 bar est égal à :","10⁵ Pa","10³ Pa","1 Pa","10 Pa"],
+["La pression atmosphérique normale vaut environ :","1,013 × 10⁵ Pa","1 Pa","10³ Pa","10¹⁰ Pa"],
+["Dans un liquide, la pression augmente avec :","la profondeur","l'altitude","la surface du récipient","la forme du récipient"],
+["La poussée d'Archimède a pour intensité :","le poids du fluide déplacé","le poids du corps immergé","la masse du corps","le volume du corps"],
+["Un corps flotte si :","la poussée équilibre son poids avant immersion totale","son poids est supérieur à la poussée","il est en fer","il est plus lourd que l'eau"],
+["La différence de pression entre deux points d'un liquide s'écrit :","Δp = ρ g h","Δp = ρ / g h","Δp = g / ρ h","Δp = ρ + g + h"],
+["On mesure la pression atmosphérique avec :","un baromètre","un manomètre à eau seulement","un thermomètre","un dynamomètre"],
+["Les skis empêchent de s'enfoncer dans la neige car :","ils augmentent la surface pressée","ils diminuent le poids","ils augmentent la pression","ils réchauffent la neige"],
 ["La poussée d'Archimède est dirigée :","verticalement vers le haut","verticalement vers le bas","horizontalement","dans le sens du courant"],
 ["La poussée d'Archimède a pour valeur :","le poids du fluide déplacé","le poids du corps immergé","la masse du corps","le volume du corps"],
 ["L'expression de la poussée d'Archimède est :","ρ(liquide) × V(immergé) × g","ρ(corps) × V(immergé) × g","ρ(liquide) × V(immergé)","ρ(liquide) × g"],
@@ -202,6 +212,10 @@ chap([
 ["Un bloc de glace flotte sur l'eau, car sa masse volumique est :","plus petite que celle de l'eau","plus grande que celle de l'eau","égale à celle de l'eau","nulle"],
 ["Pour mesurer la poussée d'Archimède, on utilise :","un dynamomètre","un thermomètre","un voltmètre","un chronomètre"]
 ],[
+()=>{const F=ri(10,2000,10),S=ri(0.01,2,0.01);return N(`Une force de ${F} N s'exerce sur ${fx(S)} m². Pression :`,F/S,"Pa",[F*S,S/F,F/S/1000])},
+()=>{const h=ri(0.5,50,0.5),r=pick([1000,1030,800,13600]);return N(`Différence de pression entre la surface et ${fx(h)} m de profondeur dans un liquide de masse volumique ${r} kg/m³ (g = 10 N/kg) :`,r*10*h,"Pa",[r*h,r*10/h,r*10*h/1000])},
+()=>{const p=ri(0.5,5,0.1);return N(`Convertir ${fx(p)} bar en Pa :`,p*1e5,"Pa",[p*1e3,p*1e4,p*1e6])},
+()=>{const m=ri(20,100),S=ri(100,600,10);return N(`Une personne de ${m} kg se tient sur une surface de ${S} cm² (g = 10 N/kg). Pression exercée sur le sol :`,m*10/(S*1e-4),"Pa",[m*10/S,m/(S*1e-4),m*10*S])},
 ()=>{const V=ri(10,2000,10),r=pick([1000,800,1030]);return N(`Un corps de ${V} cm³ est totalement immergé dans un liquide de ${r} kg/m³ (g = 10 N/kg). Poussée d'Archimède :`,r*V*1e-6*10,"N",[r*V*10,V/100,r*V*1e-6])},
 ()=>{const P=ri(5,50,0.5),F=+(P*ri(0.1,0.9,0.05)).toFixed(2);return N(`Un corps de poids ${fx(P)} N subit une poussée de ${fx(F)} N dans l'eau. Poids apparent :`,P-F,"N",[P+F,F,P])},
 ()=>{const P=ri(5,50,0.5),Pa=+(P*ri(0.3,0.95,0.05)).toFixed(2);return N(`Un corps pèse ${fx(P)} N dans l'air et ${fx(Pa)} N dans l'eau (ρ = 1000 kg/m³, g = 10 N/kg). Son volume :`,(P-Pa)/(1000*10)*1e6,"cm³",[(P-Pa)*1000,P/10000*1e6,Pa/10000*1e6])},
@@ -277,6 +291,7 @@ chap([
 ]),
 // 10 Intensité et tension
 chap([
+["L'oscilloscope permet de visualiser :","une tension","une intensité directement","une masse","une résistance"],
 ["L'intensité du courant est un débit de :","charges électriques","tension","énergie","résistance"],
 ["La relation entre charge, intensité et durée est :","Q = I × t","Q = I / t","Q = t / I","Q = I + t"],
 ["Dans un métal, le courant est dû au déplacement :","des électrons libres","des ions","des protons","des neutrons"],
@@ -294,6 +309,7 @@ chap([
 ["En convention récepteur, les flèches de U et de I sont :","de sens contraires","de même sens","perpendiculaires","absentes"],
 ["Un courant continu a une intensité :","constante au cours du temps","qui change de sens","nulle","sinusoïdale"]
 ],[
+()=>{const k=ri(1,4,0.5),s=pick([0.5,1,2,5]);return N(`Sur un oscilloscope, une tension continue donne un décalage de ${fx(k)} divisions ; sensibilité ${fx(s)} V/div. Tension :`,k*s,"V",[k/s,s/k,k+s])},
 ()=>{const I=ri(0.01,5,0.01),t=ri(1,600);return N(`Charge transportée par un courant de ${fx(I)} A pendant ${t} s :`,I*t,"C",[I/t,t/I,I*t/60])},
 ()=>{const Q=ri(1,500),t=ri(1,100);return N(`Une charge de ${Q} C traverse un conducteur en ${t} s. Intensité :`,Q/t,"A",[Q*t,t/Q,Q/t/1000])},
 ()=>{const I=ri(0.1,5,0.1),t=ri(1,60);return N(`Nombre d'électrons traversant une section en ${t} s pour I = ${fx(I)} A (e = 1,6 × 10⁻¹⁹ C) :`,I*t/1.6e-19,"",[I*t*1.6e-19,I/1.6e-19,I*t/1.6e-18])},
@@ -304,6 +320,11 @@ chap([
 ]),
 // 11 Dipôles passifs
 chap([
+["La tension de seuil d'une diode au silicium est environ :","0,6 V","6 V","0 V","60 V"],
+["La résistance d'un fil est :","R = ρ ℓ / S","R = ρ S / ℓ","R = ℓ / (ρ S)","R = ρ ℓ S"],
+["Si la longueur d'un fil double, sa résistance :","double","diminue de moitié","ne change pas","quadruple"],
+["Si la section d'un fil double, sa résistance :","est divisée par 2","double","ne change pas","quadruple"],
+["La puissance dissipée par effet Joule dans R est :","P = R I²","P = R / I","P = R I","P = I / R²"],
 ["La conductance G d'un conducteur ohmique est :", "G = 1 / R", "G = R", "G = R I", "G = U R"],
 ["L'unité de la conductance est :", "le siemens (S)", "l'ohm (Ω)", "le watt (W)", "le farad (F)"],
 ["Des conducteurs ohmiques en parallèle ont une conductance équivalente :", "G_eq = G₁ + G₂", "1 / G_eq = 1 / G₁ + 1 / G₂", "G_eq = G₁ × G₂", "G_eq = G₁ − G₂"],
@@ -321,6 +342,9 @@ chap([
 ["Un rhéostat permet de :","faire varier la résistance","mesurer l'intensité","produire du courant","stocker des charges"],
 ["Un conducteur ohmique porte « 47 Ω – 0,5 W ». La valeur 0,5 W est :","la puissance maximale qu'il supporte","la puissance qu'il fournit","sa résistance maximale","son intensité maximale"]
 ],[
+()=>{const r=pick([1.7e-8,2.8e-8,1.0e-6]),l=ri(1,100),s=ri(0.5,4,0.5);return N(`Fil de résistivité ${fx(r)} Ω·m, de longueur ${l} m et de section ${fx(s)} mm². Résistance :`,r*l/(s*1e-6),"Ω",[r*l*s,r*s*1e-6/l,r*l/s])},
+()=>{const R=ri(5,200,5),I=ri(0.1,3,0.1);return N(`Puissance dissipée dans ${R} Ω traversé par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
+()=>{const R1=ri(10,200,10),R2=ri(10,200,10),U=pick([6,12,24]);return N(`Diviseur de tension : ${R1} Ω et ${R2} Ω en série sur ${U} V. Tension aux bornes de ${R2} Ω :`,U*R2/(R1+R2),"V",[U*R1/(R1+R2),U,U*R2/R1])},
 ()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return N(`U aux bornes d'un conducteur ohmique de ${R} Ω traversé par ${fx(I)} A :`,R*I,"V",[R/I,I/R,R*I*I])},
 ()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en dérivation :`,a*b/(a+b),"Ω",[a+b,(a+b)/2,a*b])},
 ()=>{const a=ri(10,500,10),b=ri(10,500,10),c=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω, ${b} Ω et ${c} Ω en série :`,a+b+c,"Ω",[a*b*c/(a*b+b*c+a*c),(a+b+c)/3,a+b])},
@@ -332,6 +356,11 @@ chap([
 ]),
 // 12 Générateurs et récepteurs actifs
 chap([
+["La puissance électrique fournie par un générateur au circuit est :","P = U I","P = E / I","P = r I","P = U / I"],
+["Un moteur électrique est :","un récepteur actif","un générateur","un dipôle passif uniquement","une diode"],
+["Le rendement d'un générateur est :","U / E","E / U","r / E","I / E"],
+["Associer deux piles identiques en série :","double la f.é.m.","divise la f.é.m.","ne change rien","annule le courant"],
+["La puissance perdue par effet Joule dans le générateur est :","r I²","E I","U I","E / r"],
 ["Le point de fonctionnement d'un circuit est :", "l'intersection des caractéristiques du générateur et du récepteur", "le milieu du circuit", "le point où I = 0", "la borne + du générateur"],
 ["La tension aux bornes d'un générateur s'écrit :","U = E − r I","U = E + r I","U = r I","U = E / I"],
 ["La tension aux bornes d'un récepteur actif s'écrit :","U = E' + r' I","U = E' − r' I","U = r' / I","U = E' / I"],
@@ -346,6 +375,9 @@ chap([
 ["Un électrolyseur (E' = 2 V) est branché sur une pile de 1,5 V. L'intensité est :","nulle","égale à 0,5 A","égale à 3,5 A","très grande"],
 ["La caractéristique U = f(I) d'un générateur est :","une droite décroissante","une droite croissante passant par 0","horizontale toujours","une parabole"]
 ],[
+()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,1.5,0.1);return N(`Rendement d'un générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A :`,100*(E-r*I)/E,"%",[100*r*I/E,100*E/(E-r*I),100-r*I])},
+()=>{const n=ri(2,6),E=pick([1.5,4.5,9]),r=ri(0.5,2,0.5);return N(`${n} piles identiques (E = ${fx(E)} V, r = ${fx(r)} Ω) en série. Force électromotrice totale :`,n*E,"V",[E,n*E/2,E+n])},
+()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,2,0.1);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance perdue par effet Joule à l'intérieur :`,r*I*I,"W",[E*I,r*I,(E-r*I)*I])},
 ()=>{const E=pick([4.5,6,9,12]),r=ri(0.5,5,0.5),I=ri(0.1,Math.min(1,Math.floor(10*0.7*E/r)/10),0.1);return N(`Générateur (E = ${fx(E)} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Tension à ses bornes :`,E-r*I,"V",[E+r*I,E,r*I])},
 ()=>{const E=pick([4.5,6,9,12]),r=ri(0.5,5,0.5);return N(`Intensité de court-circuit d'un générateur (E = ${fx(E)} V, r = ${fx(r)} Ω) :`,E/r,"A",[E*r,r/E,E])},
 ()=>{const E=pick([6,9,12,24]),r=ri(0.5,3,0.5),R=ri(2,50);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) branché sur un résistor de ${R} Ω. Intensité :`,E/(r+R),"A",[E/R,E/r,E*(r+R)])},
@@ -376,6 +408,7 @@ chap([
 ["L'œil se comporte comme :","une lentille convergente formant une image sur la rétine","une lentille divergente","un miroir","une source"],
 ["Une image réelle peut être :","recueillie sur un écran","seulement vue dans la lentille","jamais observée","toujours droite"]
 ],[
+()=>{const f=ri(2,10);return N(`Grossissement commercial d'une loupe de focale ${f} cm (G = 25 cm / f) :`,25/f,"",[f/25,25*f,25-f])},
 ()=>{const f=ri(2,100,1);return N(`Vergence d'une lentille de distance focale ${f} cm :`,100/f,"δ",[f/100,f,1/f])},
 ()=>{const C=ri(1,50);return N(`Distance focale d'une lentille de vergence ${C} δ :`,100/C,"cm",[C,C/100,1/C])},
 ()=>{const f=ri(5,30),d=f+ri(2,60);const x=d*f/(d-f);return N(`Objet réel à ${d} cm devant une lentille convergente de ${f} cm de focale. Distance lentille – image :`,x,"cm",[d*f/(d+f),d-f,d+f])},
