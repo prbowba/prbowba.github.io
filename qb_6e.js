@@ -6,13 +6,16 @@ chap([
 ["On sépare les constituants du pétrole par :","distillation fractionnée","filtration","décantation seule","électrolyse"],
 ["Le principal constituant du gaz naturel est :","le méthane","le butane","l'éthanol","le benzène"],
 ["Un hydrocarbure contient uniquement :","du carbone et de l'hydrogène","du carbone et de l'oxygène","de l'hydrogène et de l'azote","du carbone seulement"],
-["Le craquage permet de :","casser de longues chaînes en chaînes plus courtes","allonger les chaînes","purifier l'eau","produire des métaux"],
+["La buée formée pendant une combustion montre que le composé contient :","de l'hydrogène","du carbone","de l'azote","du soufre"],
 ["La combustion complète d'un hydrocarbure donne :","CO₂ et H₂O","CO et H₂","C et H₂O","CH₄ et O₂"],
 ["Lors de la distillation fractionnée, les fractions légères sortent :","en haut de la colonne","en bas de la colonne","au milieu seulement","jamais"],
 ["Le charbon est principalement formé de :","carbone","hydrogène","oxygène","azote"],
-["Le reformage catalytique sert à :","améliorer l'indice d'octane des essences","produire du charbon","produire de l'eau","distiller l'air"],
+["Le charbon, le pétrole et le gaz naturel sont des ressources :","fossiles","minérales","renouvelables","biologiques"],
 ["Le gaz de pétrole liquéfié (GPL) contient surtout :","propane et butane","méthane seul","éthanol","benzène"],
-["La pétrochimie transforme les produits pétroliers en :","matières plastiques, solvants, engrais…","eau potable","métaux","sel"],
+["Presque tous les composés organiques contiennent des liaisons :","C–H","Na–Cl","O–O","Fe–O"],
+["Lequel est un composé organique naturel ?","le sucre","le nylon","le sel de cuisine","le PVC"],
+["Pour un composé de formule CₓHᵧO_z et de masse molaire M, on écrit :","12x / %C = y / %H = 16z / %O = M / 100","12x × %C = y × %H = 16z × %O","x / %C = y / %H = z / %O = M","12x + y + 16z = 100"],
+["Le bitume, partie la plus lourde du pétrole, sert surtout à :","faire le goudron des routes","cuisiner","faire voler les avions","laver les vêtements"],
 ["L'analyse élémentaire sert à déterminer :","la composition centésimale d'un composé","sa couleur","sa température","son volume"]
 ],[
 ()=>{const n=ri(1,10);const M=14*n+2;return N(`Pourcentage massique de carbone dans l'alcane C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub> (C = 12 ; H = 1) :`,1200*n/M,"%",[100*(2*n+2)/M,100*n/(3*n+2),1200*n/(14*n)])},
@@ -35,6 +38,8 @@ chap([
 ["Le groupe –CH₃ s'appelle :","méthyle","éthyle","propyle","méthane"],
 ["La combustion complète du méthane s'écrit :","CH₄ + 2 O₂ → CO₂ + 2 H₂O","CH₄ + O₂ → CO₂ + H₂","CH₄ → C + 2 H₂","CH₄ + O₂ → CH₃OH"],
 ["Le nom de CH₃–CH(CH₃)–CH₂–CH₃ est :","2-méthylbutane","3-méthylbutane","pentane","2-éthylpropane"],
+["Quand une chaîne d'alcane est plus ramifiée, sa température d'ébullition est :","plus basse","plus haute","la même","toujours nulle"],
+["Les alcanes dans l'eau :","ne se dissolvent pas","se dissolvent très bien","donnent des ions","réagissent vivement"],
 ["Le nom de CH₃–C(CH₃)₂–CH₃ est :","2,2-diméthylpropane","pentane","2-méthylbutane","diméthylpropane"],
 ["Le nom de CH₃–CH(CH₃)–CH(CH₃)–CH₃ est :","2,3-diméthylbutane","2,2-diméthylbutane","hexane","1,2-diméthylbutane"],
 ["Le nom de CH₃–CH₂–CH(C₂H₅)–CH₂–CH₃ est :","3-éthylpentane","2-éthylbutane","3-propylbutane","heptane"],
@@ -81,6 +86,11 @@ chap([
 ["La polymérisation de l'éthylène donne :","le polyéthylène","le PVC","le nylon","le benzène"],
 ["L'hydratation d'un alcène donne :","un alcool","un alcane","un aldéhyde","un acide"],
 ["L'isomérie Z/E concerne :","certains alcènes","tous les alcanes","les alcynes seulement","le benzène"],
+["Au laboratoire, on prépare l'éthylène par :","déshydratation de l'éthanol","combustion de l'éthanol","électrolyse de l'eau","distillation du sel"],
+["L'eau versée sur du carbure de calcium CaC₂ donne :","de l'acétylène","de l'éthylène","du méthane","du dioxygène"],
+["Trois molécules d'acétylène peuvent former :","le benzène","le propane","l'éthanol","le cyclohexane"],
+["L'addition d'eau sur le propyne donne surtout :","une cétone","un acide carboxylique","un ester","un alcane"],
+["Selon la règle de Markovnikov, l'atome H se fixe sur le carbone :","le plus hydrogéné","le moins hydrogéné","sans hydrogène","qui porte un halogène"],
 ["L'hydrogénation complète d'un alcyne donne :","un alcane","un alcène seulement","un alcool","un acide"],
 ["Un hydrocarbure qui décolore l'eau de brome est :","insaturé","saturé","aromatique toujours","inerte"]
 ],[
@@ -107,6 +117,10 @@ chap([
 ["Le benzène est :","toxique (cancérogène)","sans danger","un aliment","un métal"],
 ["Le chlorobenzène s'obtient par :","substitution du benzène par Cl₂ (catalyseur FeCl₃)","addition d'eau","combustion","polymérisation"],
 ["Les composés aromatiques contiennent :","au moins un cycle benzénique","une triple liaison","uniquement des liaisons simples","de l'oxygène obligatoirement"],
+["L'action de l'acide sulfurique concentré sur le benzène s'appelle :","la sulfonation","la nitration","la chloration","la polymérisation"],
+["Le phénol a pour formule :","C₆H₅–OH","C₆H₅–CH₃","C₆H₅–NH₂","C₆H₅–COOH"],
+["L'aniline a pour formule :","C₆H₅–NH₂","C₆H₅–OH","C₆H₅–NO₂","C₆H₅–CH₃"],
+["Le TNT est :","un explosif","un médicament","un sucre","un parfum"],
 ["L'addition de Cl₂ sur le benzène à la lumière donne :","l'hexachlorocyclohexane C₆H₆Cl₆","le chlorobenzène","le toluène","le phénol"],
 
 ],[
@@ -134,6 +148,10 @@ chap([
 ["Le propan-2-ol est un alcool :","secondaire","primaire","tertiaire","quaternaire"],
 ["L'éthanal est :","un aldéhyde","une cétone","un acide","un alcool"],
 ["La propanone est :","une cétone","un aldéhyde","un ester","un alcool"],
+["L'éthanoate de méthyle est :","un ester","un acide","un alcool","une amine"],
+["Le (Z)-but-2-ène et le (E)-but-2-ène sont :","des diastéréoisomères","des énantiomères","la même molécule","des isomères de fonction"],
+["Les différentes conformations de l'éthane viennent de :","la rotation autour de la liaison simple C–C","la rupture d'une liaison C–H","la présence d'une double liaison","la présence d'un carbone asymétrique"],
+["Un acide carboxylique et un ester de même formule brute sont des isomères :","de fonction","de position","de chaîne","optiques"],
 ["CH₃–O–CH₃ (méthoxyméthane) est un isomère de :","l'éthanol","l'éthanal","l'acide éthanoïque","le méthanol"],
 ["La formule générale des alcools saturés est :","CₙH₂ₙ₊₁OH","CₙH₂ₙO₂","CₙH₂ₙO","CₙH₂ₙ₊₂"]
 ],[
@@ -165,6 +183,11 @@ chap([
 ["Le nombre d'oxydation de l'oxygène dans la plupart des composés est :","−II","+II","0","−I"],
 ["Le nombre d'oxydation d'un corps simple (Cu, O₂, Fe) est :","0","+I","−I","+II"],
 ["Le nombre d'oxydation de l'hydrogène dans la plupart des composés est :","+I","−I","0","+II"],
+["Du cuivre dans une solution de sulfate de fer Fe²⁺ :","ne réagit pas","se dissout","donne un dépôt de fer","dégage du dihydrogène"],
+["Selon la règle du gamma, l'oxydant du couple du haut réagit avec :","le réducteur du couple du bas","l'oxydant du couple du bas","le réducteur du même couple","l'eau seulement"],
+["Un métal perd facilement des électrons. On dit qu'il est :","électropositif","électronégatif","neutre","isolant"],
+["L'électronégativité est la tendance d'un atome à :","attirer les électrons d'une liaison","donner des protons","perdre des neutrons","se dissoudre dans l'eau"],
+["L'acide chlorhydrique attaque :","le zinc et le fer, mais pas le cuivre","le cuivre, mais pas le zinc","l'argent et le cuivre","aucun métal"],
 ["Quand le nombre d'oxydation d'un élément augmente, il subit :","une oxydation","une réduction","une neutralisation","aucune transformation"],
 ["Dans la classification électrochimique, le métal le plus réducteur est placé :","en bas (potentiel le plus faible)","en haut","au milieu","n'importe où"]
 ],[
@@ -192,6 +215,12 @@ chap([
 ["Plus E° d'un couple est grand, plus son oxydant est :","fort","faible","neutre","réducteur"],
 ["Une pile usée est une pile dont :","la réaction est terminée (un réactif épuisé)","le pont salin est neuf","la f.é.m. a augmenté","les électrodes sont plus lourdes"],
 ["La cathode d'une pile est l'électrode où se produit :","la réduction","l'oxydation","la dissolution du métal toujours","rien"],
+["L'énergie électrique fournie par une pile est :","W = E × Q","W = E / Q","W = Q / E","W = E + Q"],
+["Dans une pile saline (Leclanché), le pôle négatif est :","le zinc","le carbone","le cuivre","l'argent"],
+["Dans une électrolyse, le générateur :","oblige une réaction non spontanée à se faire","arrête la réaction spontanée","transforme l'énergie chimique en énergie électrique","refroidit la solution"],
+["Pour rouiller, le fer a besoin :","d'eau et de dioxygène","de dioxygène seulement","d'eau et de diazote","de lumière seulement"],
+["Les blocs de zinc fixés sur la coque d'un bateau :","s'usent à la place du fer","rendent le bateau plus lourd","empêchent l'eau d'être salée","s'oxydent moins vite que le fer"],
+["Couvrir le fer de zinc s'appelle :","la galvanisation","la polymérisation","la distillation","la neutralisation"],
 ["Une pile transforme l'énergie :","chimique en énergie électrique","électrique en énergie chimique","lumineuse en chaleur","mécanique en chimique"]
 ],[
 ()=>{const c=[["Zn²⁺/Zn",-0.76],["Fe²⁺/Fe",-0.44],["Pb²⁺/Pb",-0.13],["Cu²⁺/Cu",0.34],["Ag⁺/Ag",0.8],["Al³⁺/Al",-1.66],["Ni²⁺/Ni",-0.25],["Mg²⁺/Mg",-2.37]];let a=pick(c),b=pick(c);while(a===b)b=pick(c);const E=Math.abs(a[1]-b[1]);return N(`Pile formée des couples ${a[0]} (E° = ${fx(a[1])} V) et ${b[0]} (E° = ${fx(b[1])} V). Sa f.é.m. :`,E,"V",[Math.abs(a[1]+b[1]),E/2,Math.abs(a[1])+Math.abs(b[1])+0.1],3)},
@@ -212,6 +241,11 @@ chap([
 ["Un mouvement est uniformément retardé si :","a et v sont de sens contraires","a et v sont de même sens","a = 0","v = 0 toujours"],
 ["La trajectoire est :","l'ensemble des positions successives du mobile","la vitesse du mobile","le temps du parcours","l'accélération"],
 ["Le mouvement d'un point dépend :","du référentiel choisi","de sa masse","de sa couleur","de sa température"],
+["Pour étudier un satellite de la Terre, on choisit le référentiel :","géocentrique","terrestre","de Copernic","lié au satellite"],
+["Le vecteur vitesse est la dérivée par rapport au temps :","du vecteur position","du vecteur accélération","de la masse","de la force"],
+["L'accélération normale s'écrit :","a_N = v² / ρ","a_N = dv / dt","a_N = v × ρ","a_N = v / ρ"],
+["L'accélération tangentielle s'écrit :","a_T = dv / dt","a_T = v² / ρ","a_T = v / t²","a_T = ρ / v²"],
+["Pour trouver l'équation de la trajectoire à partir de x(t) et y(t), il faut :","éliminer t entre les deux équations","dériver x deux fois","additionner x et y","prendre t = 0"],
 ["Dans un mouvement circulaire uniforme, la vitesse angulaire est :","constante","nulle","croissante","variable"],
 ["La relation entre vitesse linéaire et vitesse angulaire est :","v = R ω","v = ω / R","v = R / ω","v = R + ω"]
 ],[
@@ -238,7 +272,7 @@ chap([
 ["La puissance moyenne s'écrit :","P = W / t","P = W × t","P = t / W","P = W + t"],
 ["L'unité de la puissance est :","le watt (W)","le joule","le newton","le kilogramme"],
 ["La puissance instantanée d'une force s'écrit :","P = F × v × cos α","P = F / v","P = F × t","P = m × v"],
-["1 cheval-vapeur (ch) vaut environ :","736 W","100 W","1 000 W","10 W"],
+["1 mégawatt (MW) est égal à :","10⁶ W","10³ W","10⁹ W","100 W"],
 ["Le travail de la réaction normale d'un support pendant un glissement est :","nul","positif","négatif","égal au poids"]
 ],[
 ()=>{const F=ri(5,500,5),d=ri(1,50),a=pick([0,30,45,60,90,120,180]);return N(`Une force de ${F} N déplace son point d'application de ${d} m ; angle entre force et déplacement : ${a}°. Travail :`,F*d*cosd(a),"J",[F*d,F*d*sind(a)||F*d/2,-F*d*cosd(a)||F*d*2])},
@@ -263,6 +297,10 @@ chap([
 ["Si la vitesse double, l'énergie cinétique est :","multipliée par 4","multipliée par 2","divisée par 2","inchangée"],
 ["Un corps qui tombe sans frottement : son énergie potentielle se transforme en :","énergie cinétique","énergie chimique","énergie électrique","rien"],
 ["L'énergie cinétique est toujours :","positive ou nulle","négative","constante","égale à l'énergie potentielle"],
+["La distance d'arrêt d'une voiture est égale à :","distance de réaction + distance de freinage","distance de freinage seulement","vitesse × masse","distance de réaction − distance de freinage"],
+["Si la vitesse double, la distance de freinage est :","multipliée par 4","multipliée par 2","la même","divisée par 2"],
+["Le poids est une force conservative car son travail :","ne dépend pas du chemin suivi","est toujours nul","dépend du chemin suivi","est toujours négatif"],
+["La force de frottement est une force :","non conservative","conservative","toujours motrice","sans effet sur l'énergie"],
 ["L'énergie perdue par frottements se retrouve sous forme :","de chaleur","de masse","de lumière uniquement","d'énergie potentielle"],
 ["Au point le plus haut d'un saut vertical, la vitesse est :","nulle","maximale","égale à g","constante"]
 ],[
@@ -274,7 +312,8 @@ chap([
 ()=>{const m=ri(1,20),v1=ri(1,10),v2=ri(11,30);return N(`La vitesse d'un corps de ${m} kg passe de ${v1} m/s à ${v2} m/s. Somme des travaux des forces :`,0.5*m*(v2*v2-v1*v1),"J",[0.5*m*(v2-v1)**2,m*(v2*v2-v1*v1),0.5*m*(v2*v2+v1*v1)])},
 ()=>{const m=ri(0.5,10,0.5),h=ri(1,20),v=ri(1,Math.floor(Math.sqrt(20*h))-1);const W=0.5*m*v*v-m*10*h;return N(`Un corps de ${fx(m)} kg glisse d'une hauteur de ${h} m sans vitesse initiale et arrive en bas à ${v} m/s (g = 10 N/kg). Travail des frottements :`,W,"J",[-W,m*10*h,0.5*m*v*v])},
 ()=>{const k=ri(50,500,10),x=ri(2,20),m=ri(0.05,1,0.05);return N(`Un ressort (k = ${k} N/m) comprimé de ${x} cm lance horizontalement une bille de ${fx(m)} kg sans frottements. Vitesse de la bille :`,Math.sqrt(k*(x/100)**2/m),"m/s",[k*(x/100)**2/m,Math.sqrt(k*x*x/m),Math.sqrt(k*(x/100)/m)])},
-()=>{const m=ri(1,10),L=ri(1,10),a=ri(10,60,5);return N(`Un corps de ${m} kg part du repos et glisse sans frottements sur ${L} m le long d'un plan incliné de ${a}° (g = 10 N/kg). Vitesse finale :`,Math.sqrt(2*10*L*Math.sin(a*DR)),"m/s",[Math.sqrt(2*10*L),Math.sqrt(2*10*L*Math.cos(a*DR)),2*10*L*Math.sin(a*DR)])}
+()=>{const m=ri(1,10),L=ri(1,10),a=ri(10,60,5);return N(`Un corps de ${m} kg part du repos et glisse sans frottements sur ${L} m le long d'un plan incliné de ${a}° (g = 10 N/kg). Vitesse finale :`,Math.sqrt(2*10*L*Math.sin(a*DR)),"m/s",[Math.sqrt(2*10*L),Math.sqrt(2*10*L*Math.cos(a*DR)),2*10*L*Math.sin(a*DR)])},
+()=>{const v=pick([10,15,20,25,30]),f=pick([4000,5000,6000,8000]),m=pick([800,1000,1200]);return N(`Une voiture de ${m} kg roule à ${v} m/s. Force de freinage : ${f} N. Distance de freinage :`,m*v*v/(2*f),"m",[m*v*v/f,m*v/f,v*v/20+0.5])}
 ]),
 // 11 Transferts thermiques
 chap([
@@ -313,6 +352,10 @@ chap([
 ["Une aiguille aimantée s'oriente :","selon les lignes de champ","perpendiculairement aux lignes","au hasard","toujours vers l'est"],
 ["Si l'on inverse le sens du courant dans un solénoïde, le champ :","change de sens","s'annule","double","ne change pas"],
 ["Le champ magnétique terrestre a une composante horizontale d'environ :","2 × 10⁻⁵ T","2 T","200 T","2 × 10⁵ T"],
+["L'expérience d'Œrsted montre que :","un courant électrique crée un champ magnétique","un aimant attire le cuivre","la Terre est une charge électrique","un aimant perd ses pôles dans l'eau"],
+["On peut voir les lignes de champ d'un aimant avec :","de la limaille de fer","de l'eau salée","un voltmètre","de la poudre de cuivre"],
+["Entre les branches d'un aimant en U, le champ est :","uniforme","nul","circulaire","de sens variable"],
+["Le bonhomme d'Ampère montre le sens du champ avec :","son bras gauche","son bras droit","sa tête","ses pieds"],
 ["Le pôle Nord d'une aiguille aimantée pointe vers :","le Nord géographique","le Sud géographique","l'Est","le haut"]
 ],[
 ()=>{const N0=ri(100,2000,50),L=ri(0.1,1,0.05),I=ri(0.1,5,0.1);return N(`Solénoïde de ${N0} spires, longueur ${fx(L)} m, parcouru par ${fx(I)} A. Champ au centre (μ₀ = 4π × 10⁻⁷) :`,4*Math.PI*1e-7*N0/L*I,"T",[4*Math.PI*1e-7*N0*I,4*Math.PI*1e-7*N0*L*I,1e-7*N0/L*I])},
@@ -359,6 +402,8 @@ chap([
 ["Le rendement d'un moteur est :","E' / U","U / E'","r' / E'","I / U"],
 ["Un générateur fournit au circuit la puissance :","U I = E I − r I²","E I + r I²","r I²","E / I"],
 ["1 kWh vaut :","3,6 × 10⁶ J","3 600 J","1 000 J","3,6 J"],
+["Le point de fonctionnement d'un circuit est :","l'intersection des caractéristiques du générateur et du récepteur","le milieu du générateur","le point où I = 0","la borne + de la pile"],
+["Quand un moteur est bloqué, sa f.c.é.m. E' :","devient nulle, et l'intensité augmente","augmente, et l'intensité diminue","ne change pas","devient infinie"],
 ["L'effet Joule est utilisé dans :","les radiateurs et fers à repasser","les piles","les aimants","les lentilles"],
 ["Le fusible protège un circuit grâce à :","l'effet Joule (il fond)","l'effet photoélectrique","la réflexion","l'induction"],
 ["Pour un conducteur ohmique, P peut aussi s'écrire :","P = U² / R","P = U R","P = R / U²","P = U / R²"]
@@ -385,6 +430,7 @@ chap([
 ["1 μF est égal à :","10⁻⁶ F","10⁻³ F","10⁻⁹ F","10⁶ F"],
 ["Si la tension double, l'énergie stockée est :","multipliée par 4","multipliée par 2","divisée par 2","inchangée"],
 ["La tension de claquage est :","la tension maximale supportée par le diélectrique","la tension nominale minimale","la tension de la pile","la tension nulle"],
+["Un condensateur électrolytique :","a un pôle + et un pôle − à respecter","se branche dans n'importe quel sens","n'a pas d'isolant","fonctionne seulement en alternatif"],
 ["Pour un condensateur plan, si l'on rapproche les armatures, la capacité :","augmente","diminue","ne change pas","s'annule"]
 ],[
 ()=>{const C=ri(1,1000),U=ri(1,200);return N(`Charge d'un condensateur de ${C} μF sous ${U} V :`,C*1e-6*U,"C",[C*U,C*1e-6/U,U/(C*1e-6)])},
@@ -408,7 +454,11 @@ chap([
 ["La tension sinusoïdale s'écrit :","u = U_max cos(ω t + φ)","u = U_max t","u = U_max / t","u = ω t"],
 ["La valeur moyenne d'une tension sinusoïdale sur une période est :","nulle","égale à U_max","égale à U_eff","infinie"],
 ["Un oscilloscope permet de mesurer :","la période et la tension maximale","seulement la valeur efficace","l'intensité directement","la résistance"],
-["Un alternateur transforme l'énergie :","mécanique en énergie électrique","électrique en mécanique","chimique en électrique","lumineuse en électrique"],
+["À t = 0, la courbe u = U_m cos(ωt + φ) est à son maximum. Alors φ vaut :","0","π / 2","π","−π / 2"],
+["À t = 0, la courbe u = U_m cos(ωt + φ) passe par zéro en montant. Alors φ vaut :","−π / 2","π / 2","0","π"],
+["La puissance apparente d'un transformateur s'écrit :","S = U₂ × I₂","S = U₂ / I₂","S = N₂ / N₁","S = R × I₂"],
+["Le rendement d'un transformateur est :","P₂ / P₁","P₁ / P₂","U₂ / U₁","N₁ / N₂"],
+["Sur un oscilloscope, une tension continue donne :","une ligne horizontale","une sinusoïde","un cercle","un seul point au centre"],
 ["Dans un conducteur ohmique en alternatif, la puissance moyenne est :","P = U_eff I_eff","P = U_max I_max","P = 0","P = U_max / I_eff"],
 ["Un transformateur fonctionne :","en courant alternatif","en courant continu","sans courant","avec une pile"]
 ],[
