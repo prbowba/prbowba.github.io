@@ -146,7 +146,7 @@ async function login(){const m=$("plmsg");m.textContent="Connexion…";
  catch(e){m.textContent="Connexion refusée : vérifiez l'e-mail et le mot de passe."}}
 let PQ=[],pf="att";
 const plink=()=>{if(!window.PZIP)$("plink").hidden=!ls.get("prt","")};
-async function prof(){const t=await token();$("plog").hidden=!!t;$("pbox").hidden=!t;$("pres").hidden=!t;plink();window.DEVO&&DEVO.prof();if(!t)return;$("plist").innerHTML='<p class="note">Chargement…</p>';
+async function prof(){const t=await token();$("plog").hidden=!!t;$("pbox").hidden=!t;$("pres").hidden=!t;plink();window.DEVO&&DEVO.prof();window.VIS&&VIS.voir();if(!t)return;$("plist").innerHTML='<p class="note">Chargement…</p>';
  try{const [a,b]=await Promise.all(["pq","fq"].map(c=>api(`/${c}?pageSize=300&orderBy=ts%20desc`,{},1)));
   PQ=[...(a.documents||[]).map(d=>Object.assign(obj(d),{col:"pq"})),...(b.documents||[]).map(d=>Object.assign(obj(d),{col:"fq"}))].sort((x,y)=>y.ts-x.ts);pdraw()}
  catch(e){$("plist").innerHTML=`<p class="note">Lecture impossible (${esc(e.message)}). Vérifiez les règles Firestore.</p>`}}
