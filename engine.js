@@ -45,15 +45,17 @@ function N(q, v, u, ds, sig = 3) {
 }
 // Question à choix texte
 function T(q, c, ws) { const out = [c]; for (const w of ws) if (out.length < 4 && !out.includes(w)) out.push(w); return { q, a: out }; }
+// Corrigé d'une question de calcul : § est remplacé par la réponse juste
+function XQ(it, e) { it.e = e.replace(/§/g, () => it.a[0] + '.'); return it; }
 // Une banque de chapitre : concepts c = [[q, juste, faux1, faux2, faux3], ...], générateurs g = [fn, ...]
 function chap(c, g) { return { c, g }; }
 // Mise en forme finale : virgule décimale, exposants, signe moins, degrés
 const SUP={"0":"⁰","1":"¹","2":"²","3":"³","4":"⁴","5":"⁵","6":"⁶","7":"⁷","8":"⁸","9":"⁹"};
-function frac(t) {
+function frac(t, prod) { // prod : tout le produit passe au numérateur (corrigés)
   const F = (a, b) => `<span class="fr"><span>${a}</span><span>${b}</span></span>`;
   // enlève les parenthèses qui entourent toute l'expression
   const bare = x => { x = x.trim(); if (x[0] !== "(" || x.slice(-1) !== ")") return x; let d = 0; for (let i = 0; i < x.length; i++) { if (x[i] === "(") d++; if (x[i] === ")") d--; if (!d && i < x.length - 1) return x; } return x.slice(1, -1); };
-  t = String(t).replace(/<span class="rt">([^<]*)<\/span>/g, "\uE000$1\uE001")
+  t = String(t).replace(/<span class="rt">((?:[^<]|<\/?su[bp]>)*)<\/span>/g, "\uE000$1\uE001")
     .replace(/(d(?:\[[^\]]*\]|[A-Za-zΦ²]{1,2}))\/(dt|dx)/g, (m, a, b) => F(a, b))
     .replace(/1\/\(([^()]*)\)/g, (m, a) => F("1", a))
     .replace(/\((t)\/(τ)\)/g, (m, a, b) => "(" + F(a, b) + ")")
@@ -67,7 +69,7 @@ function frac(t) {
       const c = t[a - 1];
       if (c === ")" || c === "\uE001") d++;
       if (c === "(" || c === "\uE000") { if (!d) break; d--; }
-      if (!d && ("=,;:≥≤<>→≈⇄".includes(c) && !(c === ">" && /<\/?[a-z][^<>]*$/.test(t.slice(0, a - 1))) && !(c === "," && /\d/.test(t[a] || "") && /\d/.test(t[a - 2] || "")) && !(c === "=" && /class$/.test(t.slice(0, a - 1))) || c === " " && !words && /(^|[\s(])(?!sin|cos|tan|ln|log)[A-Za-zéèàêç']*[a-zéèàê]{2}$|(^|\s)[a-zà]$|[.:]$/.test(t.slice(0, a - 1)) && !/\s[a-zA-Z]$|^[a-zA-Z]$/.test(t.slice(0, a - 1)) || c === " " && "+−×±".includes(t[a - 2] || "#") && t[a - 3] === " ")) break;
+      if (!d && ("=,;:≥≤<>→≈⇄".includes(c) && !(c === "<" && /^<\/?[a-z]/.test(t.slice(a - 1))) && !(c === ">" && /<\/?[a-z][^<>]*$/.test(t.slice(0, a - 1))) && !(c === "," && /\d/.test(t[a] || "") && /\d/.test(t[a - 2] || "")) && !(c === "=" && /class$/.test(t.slice(0, a - 1))) || c === " " && !words && /(^|[\s(])(?!sin|cos|tan|ln|log)[A-Za-zéèàêç']*[a-zéèàê]{2}$|(^|\s)[a-zà]$|[.:]$/.test(t.slice(0, a - 1)) && !/\s[a-zA-Z]$|^[a-zA-Z]$/.test(t.slice(0, a - 1)) || c === " " && (prod ? "+−±" : "+−×±").includes(t[a - 2] || "#") && t[a - 3] === " ")) break;
       a--;
     }
     let b = i + 3; d = 0;
@@ -75,6 +77,8 @@ function frac(t) {
       const c = t[b];
       if (c === "(" || c === "\uE000") d++;
       if (c === ")" || c === "\uE001") { if (!d) break; d--; }
+      if (!d && c === "." && !/\S/.test(t[b + 1] || "")) break;
+      if (!d && c === " " && /\d$/.test(t.slice(0, b)) && /^ \d{3}(?!\d)/.test(t.slice(b))) { b++; continue; }
       if (!d && c === " " && !words && !/^(ln|sin|cos|tan)$/.test(t.slice(i + 3, b))) break;
       if (!d && ",;".includes(c) && !/\d/.test(t[b + 1] || "")) break;
       b++;
@@ -85,13 +89,14 @@ function frac(t) {
   const SQ = '<span class="sq"><svg viewBox="0 0 100 200" preserveAspectRatio="none" aria-hidden="true"><path d="M3 125 26 110 60 192 100 8"/></svg><span class="rt">';
   return t.replace(/√?\uE000/g, SQ).replace(/\uE001/g, "</span></span>");
 }
-function norm(t) {
+function norm(t, prod) {
   t = String(t).replace(/([+−] )1 (t²?)(?= )/g, "$1$2").replace(/= 1 cos/g, "= cos");
-  return frac(t)
+  return frac(t, prod)
     .replace(/(\d)\.(\d)/g, "$1,$2")
     .replace(/⁻(\d+)/g, (m, d) => "⁻" + d.replace(/\d/g, c => SUP[c]))
     .replace(/(\d) °(?!C)/g, "$1°")
-    .replace(/(^|[\s(>=])-(\d)/g, "$1−$2");
+    .replace(/(^|[\s(>=])-(\d)/g, "$1−$2")
+    .replace(/([A-Za-zτΠω])_([A-Z]\/[A-Z]|[A-Za-zé]+)/g, "$1<sub>$2</sub>");
 }
 // Tirage d'un QCM de n questions
 function draw(ch, n = 10) {
@@ -113,5 +118,5 @@ function draw(ch, n = 10) {
     if (out.length >= n) break;
     if (!seen.has(x[0])) { seen.add(x[0]); out.push({ q: x[0], a: x.slice(1) }); }
   }
-  return out.map(it => ({ q: norm(it.q), a: it.a.map(norm) })).sort(() => Math.random() - 0.5);
+  return out.map(it => ({ q: norm(it.q), a: it.a.map(norm), e: it.e || (typeof EXPL !== 'undefined' && EXPL[it.q]) || '' })).sort(() => Math.random() - 0.5);
 }
