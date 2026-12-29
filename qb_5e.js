@@ -49,6 +49,7 @@ chap([
 ["Les gaz nobles sont stables car :","leur couche externe est saturée","ils n'ont pas d'électrons","ils sont lourds","ils sont gazeux"],
 ["Un élément chimique est caractérisé par :","son numéro atomique Z","son nombre de neutrons","sa masse","son état physique"],
 ["La masse de l'atome est concentrée dans :","le noyau","le nuage électronique","la couche externe","les électrons"],
+["Le tableau de classification périodique compte :","7 lignes et 18 colonnes","18 lignes et 7 colonnes","8 lignes et 8 colonnes","10 lignes et 10 colonnes"],
 ["Le chlore (Z = 17) a pour structure électronique :","K² L⁸ M⁷","K² L⁷","K² L⁸ M⁸","K⁸ L⁸ M¹"]
 ],[
 ()=>{const Z=ri(1,20),A=Z+ri(Z>1?Z-2:0,Z+4);return N(`Un atome a Z = ${Z} et A = ${A}. Nombre de neutrons :`,A-Z,"",[A,Z,A+Z])},
@@ -77,6 +78,11 @@ chap([
 ["L'électronégativité d'un atome traduit :","sa tendance à attirer les électrons d'une liaison","sa masse","son nombre de neutrons","sa taille seulement"],
 ["Une liaison entre deux atomes d'électronégativités très différentes est :","polarisée","non polarisée","impossible","métallique"],
 ["L'ion sulfate a pour formule :","SO₄²⁻","SO₄⁻","SO₃²⁻","S²⁻"],
+["Deux isomères ont :","la même formule brute et des formules développées différentes","la même formule développée et des formules brutes différentes","le même nombre de protons et des nombres de neutrons différents","des masses molaires différentes"],
+["Le gaz qui rallume une bûchette presque éteinte est :","le dioxygène","le dioxyde de carbone","le dihydrogène","le diazote"],
+["Le gaz qui donne une petite détonation avec une flamme est :","le dihydrogène","le dioxygène","le dioxyde de carbone","la vapeur d'eau"],
+["Le gaz qui décolore la solution de permanganate de potassium est :","le dioxyde de soufre","le dioxyde de carbone","le dioxygène","le dihydrogène"],
+["La liaison entre les deux carbones de l'éthylène CH₂=CH₂ est :","double","simple","triple","ionique"],
 ["L'ion hydroxyde a pour formule :","HO⁻","H⁺","H₃O⁺","O²⁻"]
 ],[
 ()=>{const c=ri(1,8),h=2*c+2;return N(`Nombre total de liaisons covalentes dans l'alcane C${c>1?"<sub>"+c+"</sub>":""}H<sub>${h}</sub> :`,(4*c+h)/2,"",[c+h,4*c,(4*c+h)])},
@@ -104,6 +110,10 @@ chap([
 ["Une solution ionique est électriquement :","neutre","positive","négative","variable"],
 ["La dissolution de NaCl dans l'eau donne :","Na⁺ et Cl⁻","Na et Cl₂","NaCl solide","Na⁻ et Cl⁺"],
 ["Lors de l'électrolyse, les cations se dirigent vers :","la cathode (−)","l'anode (+)","les deux électrodes","aucune électrode"],
+["Un électrolyte fort :","s'ionise complètement dans l'eau","s'ionise en partie dans l'eau","ne s'ionise pas dans l'eau","ne se dissout pas dans l'eau"],
+["Une solution est saturée quand :","elle ne peut plus dissoudre de soluté","elle ne contient plus de solvant","elle ne conduit plus le courant","elle change de couleur"],
+["Pendant l'électrolyse de NaCl, la phénolphtaléine devient rose :","près de la cathode","près de l'anode","dans toute la solution dès le début","près de l'électrode +"],
+["Le test des ions Ca²⁺ se fait avec :","l'oxalate de sodium (précipité blanc)","le nitrate d'argent (précipité noir)","la phénolphtaléine","le permanganate de potassium"],
 ["Le produit ionique de l'eau à 25 °C vaut :","10⁻¹⁴","10⁻⁷","7","14"],
 ["Dans une solution, la concentration molaire d'un ion s'exprime en :","mol/L","g","mol","L/mol"]
 ],[
@@ -124,6 +134,8 @@ chap([
 ["Le BBT est bleu en milieu :","basique","acide","neutre","incolore"],
 ["La phénolphtaléine est rose en milieu :","basique","acide","neutre","incolore"],
 ["La réaction entre un acide et une base s'appelle :","neutralisation","oxydation","combustion","électrolyse"],
+["Un acide est un corps qui :","donne des protons H⁺","capte des protons H⁺","donne des électrons","capte des neutrons"],
+["On mélange 20 mL d'acide fort et 30 mL de base forte de même concentration. Le mélange est :","basique","acide","neutre","saturé"],
 ["L'équation de la neutralisation acide fort – base forte est :","H₃O⁺ + HO⁻ → 2 H₂O","H⁺ + Cl⁻ → HCl","Na⁺ + HO⁻ → NaOH","H₂O → H⁺ + HO⁻"],
 ["À l'équivalence d'un dosage acide fort – base forte, le pH vaut :","7","0","14","1"],
 ["Une solution d'acide chlorhydrique contient :","H₃O⁺ et Cl⁻","Na⁺ et HO⁻","seulement HCl","Na⁺ et Cl⁻"],
@@ -136,6 +148,8 @@ chap([
 ()=>{const p=ri(1,5),k=pick([10,100,1000]);return N(`On dilue ${k} fois une solution d'acide fort de pH ${p}. Nouveau pH :`,p+Math.log10(k),"",[p,p-Math.log10(k),p*Math.log10(k)])},
 ()=>{const C=ri(0.01,0.5,0.01),Va=ri(10,50,5),Cb=ri(0.01,0.5,0.01);return N(`On dose ${Va} mL d'acide chlorhydrique à ${fx(C)} mol/L par de la soude à ${fx(Cb)} mol/L. Volume de soude à l'équivalence :`,C*Va/Cb,"mL",[Cb*Va/C,C*Cb*Va,Va])},
 ()=>{const Cb=ri(0.01,0.5,0.01),Vb=ri(5,30,0.5),Va=ri(10,30,5);return N(`${Va} mL d'acide fort sont neutralisés par ${fx(Vb)} mL de base forte à ${fx(Cb)} mol/L. Concentration de l'acide :`,Cb*Vb/Va,"mol/L",[Cb*Va/Vb,Cb,Va/(Cb*Vb)])},
+()=>{const C=pick([0.05,0.1,0.2,0.25,0.5]),V=pick([100,200,250,500]);return N(`Masse de soude (NaOH, M = 40 g/mol) à peser pour préparer ${V} mL de solution à ${fx(C)} mol/L :`,C*V/1000*40,"g",[C*V*40,C*V/1000/40,C*40])},
+()=>{const C=pick([0.05,0.1,0.2,0.5]),V=pick([100,200,250,500]);return N(`Volume de gaz HCl (V_m = 24 L/mol) à dissoudre pour préparer ${V} mL d'acide chlorhydrique à ${fx(C)} mol/L :`,C*V/1000*24,"L",[C*V/1000*22.4*2,C*V/1000/24,C*24])},
 ()=>{const p=ri(0,14,0.5);return T(`À 25 °C, une solution de pH = ${fx(p)} est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","saturée"]:p>7?["acide","neutre","saturée"]:["acide","basique","concentrée"])}
 ]),
 // 6 Forces, poids, tension ressort
@@ -151,6 +165,12 @@ chap([
 ["Le poids d'un corps est vertical et dirigé :","vers le bas","vers le haut","horizontalement","vers le nord"],
 ["Une force est représentée par :","un vecteur","un scalaire seulement","un point","un cercle"],
 ["Le dynamomètre mesure :","l'intensité d'une force","la masse","le volume","la pression"],
+["Quand une force déforme un corps, son effet est :","statique","dynamique","magnétique","nul"],
+["Une force F fait un angle α avec l'axe Ox. Sa composante sur Ox est :","F cos α","F sin α","F tan α","F + α"],
+["Deux forces F₁ et F₂ de même direction et de même sens ont une résultante de valeur :","F₁ + F₂","|F₁ − F₂|","F₁ × F₂","√(F₁² + F₂²)"],
+["Deux forces F₁ et F₂ perpendiculaires ont une résultante de valeur :","√(F₁² + F₂²)","F₁ + F₂","|F₁ − F₂|","F₁ × F₂"],
+["Étalonner un ressort, c'est :","mesurer son allongement pour des forces connues","le peser avec une balance","le couper en deux parties égales","le chauffer jusqu'à le déformer"],
+["La courbe de la tension T en fonction de l'allongement Δℓ est :","une droite qui passe par l'origine","une droite horizontale","une courbe qui ne passe pas par l'origine","un cercle"],
 ["La valeur de g dépend :","du lieu (altitude, latitude)","de la masse de l'objet","de la forme de l'objet","de la couleur"]
 ],[
 ()=>{const k=ri(5,200,5),x=ri(0.5,20,0.5);return N(`Un ressort de raideur ${k} N/m est allongé de ${fx(x)} cm. Tension :`,k*x/100,"N",[k*x,k/x,k*x/10])},
@@ -159,31 +179,37 @@ chap([
 ()=>{const l0=ri(10,30),l=l0+ri(1,15),k=ri(10,100,10);return N(`Un ressort de longueur à vide ${l0} cm mesure ${l} cm. Raideur ${k} N/m. Tension :`,k*(l-l0)/100,"N",[k*l/100,k*(l-l0),k*l0/100])},
 ()=>{const m=ri(0.1,20,0.1),g=pick([9.8,9.81,10]);return N(`Poids d'un corps de ${fx(m)} kg (g = ${fx(g)} N/kg) :`,m*g,"N",[m/g,m+g,m*g*10])},
 ()=>{const F=ri(1,50),e=pick([1,2,5,10]);return N(`Une force de ${F} N est représentée à l'échelle 1 cm ↔ ${e} N. Longueur du vecteur :`,F/e,"cm",[F*e,e/F,F/e+1])},
+()=>{const F=ri(10,100,5),a=pick([20,30,40,45,50,60,70]);return N(`Une force de ${F} N fait un angle de ${a}° avec l'axe Ox. Sa composante sur Ox :`,F*Math.cos(a*Math.PI/180),"N",[F*Math.sin(a*Math.PI/180)*1.01,F,F/Math.cos(a*Math.PI/180)])},
+()=>{const a=ri(2,20),b=ri(2,20),t=pick([60,90,120]);return N(`Deux forces de ${a} N et ${b} N font entre elles un angle de ${t}°. Valeur de leur résultante :`,Math.sqrt(a*a+b*b+2*a*b*Math.cos(t*Math.PI/180)),"N",[a+b,Math.abs(a-b)+0.5,a*b])},
 ()=>{const m=ri(50,500,50),l0=ri(10,20),k=ri(20,100,10);const l=l0+m/1000*10/k*100;return N(`Ressort (ℓ₀ = ${l0} cm, k = ${k} N/m) ; on suspend ${m} g (g = 10 N/kg). Longueur à l'équilibre :`,l,"cm",[l0,l-l0,l0+m/k])}
 ]),
-// 7 Pression et Archimède
+// 7 La poussée d'Archimède
 chap([
-["La pression se calcule par :","p = F / S","p = F × S","p = S / F","p = F + S"],
-["L'unité SI de pression est :","le pascal (Pa)","le newton","le bar seulement","le joule"],
-["1 bar est égal à :","10⁵ Pa","10³ Pa","1 Pa","10 Pa"],
-["La pression atmosphérique normale vaut environ :","1,013 × 10⁵ Pa","1 Pa","10³ Pa","10¹⁰ Pa"],
-["Dans un liquide, la pression augmente avec :","la profondeur","l'altitude","la surface du récipient","la forme du récipient"],
 ["La poussée d'Archimède est dirigée :","verticalement vers le haut","verticalement vers le bas","horizontalement","dans le sens du courant"],
-["La poussée d'Archimède a pour intensité :","le poids du fluide déplacé","le poids du corps immergé","la masse du corps","le volume du corps"],
-["Un corps flotte si :","la poussée équilibre son poids avant immersion totale","son poids est supérieur à la poussée","il est en fer","il est plus lourd que l'eau"],
-["La différence de pression entre deux points d'un liquide s'écrit :","Δp = ρ g h","Δp = ρ / g h","Δp = g / ρ h","Δp = ρ + g + h"],
-["On mesure la pression atmosphérique avec :","un baromètre","un manomètre à eau seulement","un thermomètre","un dynamomètre"],
+["La poussée d'Archimède a pour valeur :","le poids du fluide déplacé","le poids du corps immergé","la masse du corps","le volume du corps"],
+["L'expression de la poussée d'Archimède est :","ρ(liquide) × V(immergé) × g","ρ(corps) × V(immergé) × g","ρ(liquide) × V(immergé)","ρ(liquide) × g"],
 ["Le poids apparent d'un corps immergé est :","P − F_A","P + F_A","F_A − P","P × F_A"],
-["Les skis empêchent de s'enfoncer dans la neige car :","ils augmentent la surface pressée","ils diminuent le poids","ils augmentent la pression","ils réchauffent la neige"]
+["On enfonce plus profondément un corps déjà entièrement dans l'eau. La poussée :","ne change pas","augmente","diminue","s'annule"],
+["La poussée d'Archimède ne dépend pas :","de la profondeur","du volume immergé","de la masse volumique du liquide","de g"],
+["Deux boules de même volume, une en fer et une en plomb, sont dans l'eau. La poussée est :","la même sur les deux boules","plus grande sur le plomb","plus grande sur le fer","nulle sur les deux boules"],
+["La poussée sur un même corps immergé est plus grande :","dans l'eau salée que dans l'eau douce","dans l'alcool que dans l'eau douce","dans l'air que dans l'eau douce","dans l'huile que dans l'eau salée"],
+["Un corps coule dans un liquide si :","sa masse volumique est plus grande que celle du liquide","sa masse volumique est plus petite que celle du liquide","sa masse est plus grande que 1 kg","son volume est plus petit que celui du liquide"],
+["Un corps flotte, immobile, à la surface de l'eau. Alors :","F_A = P","F_A > P","F_A < P","F_A = 0"],
+["Une bille de fer (7800 kg/m³) posée sur du mercure (13 600 kg/m³) :","flotte","coule","reste au milieu du liquide","se dissout"],
+["Pour descendre, un sous-marin :","remplit ses ballasts d'eau","remplit ses ballasts d'air","diminue sa masse","augmente son volume"],
+["Un bateau en fer flotte parce que :","il est creux : sa masse volumique moyenne est plus petite que celle de l'eau","le fer est plus léger que l'eau","son poids est nul","l'eau ne touche pas le fer"],
+["Le poisson monte ou descend grâce à :","sa vessie natatoire, qu'il gonfle ou dégonfle","ses yeux","la couleur de ses écailles","la température de son corps"],
+["Un bloc de glace flotte sur l'eau, car sa masse volumique est :","plus petite que celle de l'eau","plus grande que celle de l'eau","égale à celle de l'eau","nulle"],
+["Pour mesurer la poussée d'Archimède, on utilise :","un dynamomètre","un thermomètre","un voltmètre","un chronomètre"]
 ],[
-()=>{const F=ri(10,2000,10),S=ri(0.01,2,0.01);return N(`Une force de ${F} N s'exerce sur ${fx(S)} m². Pression :`,F/S,"Pa",[F*S,S/F,F/S/1000])},
-()=>{const h=ri(0.5,50,0.5),r=pick([1000,1030,800,13600]);return N(`Différence de pression entre la surface et ${fx(h)} m de profondeur dans un liquide de masse volumique ${r} kg/m³ (g = 10 N/kg) :`,r*10*h,"Pa",[r*h,r*10/h,r*10*h/1000])},
 ()=>{const V=ri(10,2000,10),r=pick([1000,800,1030]);return N(`Un corps de ${V} cm³ est totalement immergé dans un liquide de ${r} kg/m³ (g = 10 N/kg). Poussée d'Archimède :`,r*V*1e-6*10,"N",[r*V*10,V/100,r*V*1e-6])},
 ()=>{const P=ri(5,50,0.5),F=+(P*ri(0.1,0.9,0.05)).toFixed(2);return N(`Un corps de poids ${fx(P)} N subit une poussée de ${fx(F)} N dans l'eau. Poids apparent :`,P-F,"N",[P+F,F,P])},
 ()=>{const P=ri(5,50,0.5),Pa=+(P*ri(0.3,0.95,0.05)).toFixed(2);return N(`Un corps pèse ${fx(P)} N dans l'air et ${fx(Pa)} N dans l'eau (ρ = 1000 kg/m³, g = 10 N/kg). Son volume :`,(P-Pa)/(1000*10)*1e6,"cm³",[(P-Pa)*1000,P/10000*1e6,Pa/10000*1e6])},
 ()=>{const rc=ri(200,900,50),rf=1000;return N(`Un bois de masse volumique ${rc} kg/m³ flotte sur l'eau. Fraction immergée de son volume :`,100*rc/rf,"%",[100-100*rc/rf,rc/10,100*rf/rc])},
-()=>{const p=ri(0.5,5,0.1);return N(`Convertir ${fx(p)} bar en Pa :`,p*1e5,"Pa",[p*1e3,p*1e4,p*1e6])},
-()=>{const m=ri(20,100),S=ri(100,600,10);return N(`Une personne de ${m} kg se tient sur une surface de ${S} cm² (g = 10 N/kg). Pression exercée sur le sol :`,m*10/(S*1e-4),"Pa",[m*10/S,m/(S*1e-4),m*10*S])}
+()=>{const P=ri(4,40),d=pick([2,2.5,4,5,8,10]);return N(`Un solide pèse ${P} N dans l'air et ${fx(P-P/d)} N dans l'eau (ρ = 1000 kg/m³). Sa masse volumique :`,1000*d,"kg/m³",[1000*(P-P/d)/P,1000/d,1000*P])},
+()=>{const a=ri(5,30,5),r=ri(300,900,50);return N(`Un cube de côté ${a} cm et de masse volumique ${r} kg/m³ flotte sur l'eau. Hauteur immergée :`,a*r/1000,"cm",[a-a*r/1000+0.3,a,a*1000/r])},
+()=>{const V=ri(1,10),r=ri(400,900,50);return N(`Un radeau de volume ${V} m³ et de masse volumique ${r} kg/m³ flotte sur l'eau. Charge maximale qu'il peut porter :`,V*(1000-r),"kg",[V*r+7,V*1000,1000-r+V*3])},
+()=>{const V=ri(100,900,50),r=pick([2700,7800,8900]);return N(`Un solide de volume ${V} cm³ (ρ = ${r} kg/m³) est entièrement dans l'eau (g = 10 N/kg). Son poids apparent :`,(r-1000)*V*1e-6*10,"N",[r*V*1e-6*10,1000*V*1e-6*10,(r+1000)*V*1e-6*10])}
 ]),
 // 8 Équilibre d'un solide
 chap([
@@ -206,6 +232,8 @@ chap([
 ["On augmente l'angle d'un plan incliné sans frottement. La tension du fil :","augmente","diminue","ne change pas","devient nulle"],
 ["Pour une force F qui fait un angle α avec un axe, la projection sur cet axe est :","F cos α","F sin α","F tan α","F"],
 ["Trois forces en équilibre, dessinées bout à bout, forment :","un triangle fermé","un carré","une droite ouverte","un cercle"],
+["Une échelle s'appuie sur un mur lisse. La réaction du mur est :","horizontale, perpendiculaire au mur","verticale, vers le haut","parallèle à l'échelle","nulle"],
+["Une échelle s'appuie sur un mur lisse. Pour qu'elle reste en équilibre, le sol doit être :","rugueux","lisse","incliné","mouillé"],
 ["Le poids apparent d'un solide dans l'eau est :","P − F_A","P + F_A","F_A","nul toujours"],
 ["Dans l'eau, la tension du fil qui porte un solide est, par rapport à l'air :","plus petite","plus grande","la même","toujours nulle"]
 ],[
@@ -231,6 +259,11 @@ chap([
 ["Entre deux plaques parallèles chargées, le champ est :","uniforme","nul","radial","variable au hasard"],
 ["Les lignes de champ d'une charge ponctuelle positive sont :","radiales et sortantes","radiales et entrantes","circulaires","parallèles"],
 ["Un corps frotté qui a perdu des électrons devient :","chargé positivement","chargé négativement","neutre","magnétique"],
+["Le verre frotté avec de la soie devient :","positif","négatif","neutre","magnétique"],
+["L'ébonite frottée avec de la fourrure devient :","négative","positive","neutre","magnétique"],
+["L'électroscope sert à :","savoir si un corps est chargé","mesurer une intensité","produire un courant","mesurer une masse"],
+["Dans un isolant, les charges électriques :","restent à l'endroit où elles sont","se déplacent librement","disparaissent","sont toutes positives"],
+["On peut électriser un corps :","par frottement, par contact ou par influence","seulement par frottement","seulement en le chauffant","en le pesant"],
 ["Si la distance entre deux charges double, la force est :","divisée par 4","divisée par 2","multipliée par 2","inchangée"],
 ["Le champ entre deux plaques distantes de d et soumises à U vaut :","E = U / d","E = U × d","E = d / U","E = U + d"]
 ],[
@@ -252,9 +285,13 @@ chap([
 ["U_BA est égale à :","−U_AB","U_AB","2 U_AB","0"],
 ["Loi des mailles : dans une maille, la somme algébrique des tensions est :","nulle","maximale","égale à l'intensité","positive"],
 ["Loi des nœuds : la somme des intensités arrivant à un nœud est :","égale à la somme des intensités qui en partent","nulle","toujours double","plus grande que celles qui partent"],
-["L'oscilloscope permet de visualiser :","une tension","une intensité directement","une masse","une résistance"],
+["L'ampèremètre se branche :","en série","en dérivation","aux bornes du générateur seul","n'importe comment"],
 ["La masse d'un circuit est le point de potentiel :","de référence (pris égal à 0)","maximal","infini","négatif toujours"],
 ["1 C est égal à :","1 A × 1 s","1 V × 1 A","1 J × 1 s","1 N × 1 m"],
+["Dans une solution, le courant est dû au déplacement :","des ions","des électrons libres","des molécules d'eau","des neutrons"],
+["Le voltmètre se branche :","en dérivation","en série","entre deux générateurs","à la place d'une lampe"],
+["Dans une branche sans nœud, l'intensité est :","la même partout","plus grande près de la borne +","nulle près de la borne −","différente dans chaque dipôle"],
+["En convention récepteur, les flèches de U et de I sont :","de sens contraires","de même sens","perpendiculaires","absentes"],
 ["Un courant continu a une intensité :","constante au cours du temps","qui change de sens","nulle","sinusoïdale"]
 ],[
 ()=>{const I=ri(0.01,5,0.01),t=ri(1,600);return N(`Charge transportée par un courant de ${fx(I)} A pendant ${t} s :`,I*t,"C",[I/t,t/I,I*t/60])},
@@ -263,7 +300,7 @@ chap([
 ()=>{const VA=ri(-12,12),VB=ri(-12,12);if(VA===VB)return N("V_A = 5 V et V_B = 2 V. U_AB :",3,"V",[-3,7,2.5]);return N(`V_A = ${VA} V et V_B = ${VB} V. Tension U_AB :`,VA-VB,"V",[VB-VA,VA+VB,Math.abs(VA)+Math.abs(VB)+1])},
 ()=>{const U=pick([6,9,12,24]),a=ri(1,U-2,0.5);return N(`Dans une maille, U_PN = ${U} V et U₁ = ${fx(a)} V (deux récepteurs en série). U₂ :`,U-a,"V",[U+a,a,U/2])},
 ()=>{const I=ri(0.5,3,0.1),a=+(I*ri(0.2,0.8,0.1)).toFixed(2),b=+(I*ri(0.05,0.15,0.05)).toFixed(2);if(a+b>=I)return N("I = 2 A arrive à un nœud ; I₁ = 0,5 A et I₂ = 0,7 A en repartent. I₃ :",0.8,"A",[3.2,1.2,0.2]);return N(`I = ${fx(I)} A arrive à un nœud ; I₁ = ${fx(a)} A et I₂ = ${fx(b)} A en repartent. I₃ :`,I-a-b,"A",[I+a+b,I-a,a+b])},
-()=>{const k=ri(1,4,0.5),s=pick([0.5,1,2,5]);return N(`Sur un oscilloscope, une tension continue donne un décalage de ${fx(k)} divisions ; sensibilité ${fx(s)} V/div. Tension :`,k*s,"V",[k/s,s/k,k+s])}
+()=>{const c=pick([100,200,500,1000]),n=ri(10,95);return N(`Un ampèremètre a 100 divisions. Sur le calibre ${c} mA, l'aiguille s'arrête sur ${n}. Intensité :`,c*n/100,"mA",[c*100/n,c+n,c-n+1])}
 ]),
 // 11 Dipôles passifs
 chap([
@@ -274,24 +311,24 @@ chap([
 ["Un dipôle passif :","ne produit pas d'énergie électrique","produit de l'énergie électrique","a une f.é.m.","est un générateur"],
 ["La loi d'Ohm pour un conducteur ohmique :","U = R I","U = R / I","U = E − r I","U = I / R"],
 ["Une diode idéale en sens direct se comporte comme :","un interrupteur fermé","un interrupteur ouvert","un générateur","un résistor infini"],
-["La tension de seuil d'une diode au silicium est environ :","0,6 V","6 V","0 V","60 V"],
+["Dans le sens direct, une diode laisse passer le courant quand :","la tension dépasse la tension de seuil","la tension est négative","la tension est nulle","la température est nulle"],
 ["Une diode Zener utilisée en sens inverse :","maintient une tension constante U_Z","conduit dès 0 V","ne conduit jamais","multiplie la tension"],
-["La résistance d'un fil est :","R = ρ ℓ / S","R = ρ S / ℓ","R = ℓ / (ρ S)","R = ρ ℓ S"],
-["Si la longueur d'un fil double, sa résistance :","double","diminue de moitié","ne change pas","quadruple"],
-["Si la section d'un fil double, sa résistance :","est divisée par 2","double","ne change pas","quadruple"],
+["La caractéristique d'un dipôle passif :","passe toujours par l'origine","ne passe jamais par l'origine","est toujours une droite","est toujours horizontale"],
+["Une diode Zener bloquée est traversée par une intensité :","nulle","très grande","égale à U_Z","constante et négative"],
+["Un dipôle est symétrique si :","il marche de la même façon quand on le retourne","sa caractéristique est une droite horizontale","il a deux bornes","sa résistance est nulle"],
 ["Associer des résistors en série :","augmente la résistance équivalente","diminue la résistance équivalente","ne change rien","annule la résistance"],
 ["La caractéristique d'un conducteur ohmique est :","une droite passant par l'origine","une courbe à seuil","une droite horizontale","une hyperbole"],
 ["Un rhéostat permet de :","faire varier la résistance","mesurer l'intensité","produire du courant","stocker des charges"],
-["La puissance dissipée par effet Joule dans R est :","P = R I²","P = R / I","P = R I","P = I / R²"]
+["Un conducteur ohmique porte « 47 Ω – 0,5 W ». La valeur 0,5 W est :","la puissance maximale qu'il supporte","la puissance qu'il fournit","sa résistance maximale","son intensité maximale"]
 ],[
 ()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return N(`U aux bornes d'un conducteur ohmique de ${R} Ω traversé par ${fx(I)} A :`,R*I,"V",[R/I,I/R,R*I*I])},
 ()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en dérivation :`,a*b/(a+b),"Ω",[a+b,(a+b)/2,a*b])},
 ()=>{const a=ri(10,500,10),b=ri(10,500,10),c=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω, ${b} Ω et ${c} Ω en série :`,a+b+c,"Ω",[a*b*c/(a*b+b*c+a*c),(a+b+c)/3,a+b])},
-()=>{const r=pick([1.7e-8,2.8e-8,1.0e-6]),l=ri(1,100),s=ri(0.5,4,0.5);return N(`Fil de résistivité ${fx(r)} Ω·m, de longueur ${l} m et de section ${fx(s)} mm². Résistance :`,r*l/(s*1e-6),"Ω",[r*l*s,r*s*1e-6/l,r*l/s])},
+()=>{const R=pick([4,5,8,10,20,25,40,50,100,200]);return N(`Conductance d'un conducteur ohmique de résistance ${R} Ω :`,1/R,"S",[R,10/R,R/100])},
 ()=>{const U=pick([6,9,12]),Us=pick([0.6,0.7]),R=ri(50,500,10);return N(`Une diode (seuil ${fx(Us)} V) en sens direct est en série avec ${R} Ω sur ${U} V. Intensité :`,(U-Us)/R,"A",[U/R,(U+Us)/R,Us/R])},
 ()=>{const U=pick([9,12,15]),Uz=pick([5.1,5.6,6.2,4.7]),R=ri(100,1000,50);return N(`Une Zener (U_Z = ${fx(Uz)} V) en inverse est en série avec ${R} Ω sur ${U} V. Intensité :`,(U-Uz)/R,"A",[U/R,Uz/R,(U+Uz)/R])},
-()=>{const R=ri(5,200,5),I=ri(0.1,3,0.1);return N(`Puissance dissipée dans ${R} Ω traversé par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
-()=>{const R1=ri(10,200,10),R2=ri(10,200,10),U=pick([6,12,24]);return N(`Diviseur de tension : ${R1} Ω et ${R2} Ω en série sur ${U} V. Tension aux bornes de ${R2} Ω :`,U*R2/(R1+R2),"V",[U*R1/(R1+R2),U,U*R2/R1])}
+()=>{const R=pick([20,40,50,80,100,200]),I=pick([0.05,0.1,0.2,0.25]);return N(`Pour un conducteur ohmique, la tension ${fx(R*I)} V donne une intensité de ${fx(I)} A. Sa résistance :`,R,"Ω",[R*I*I,1/R,R*10])},
+()=>{const R1=ri(10,200,10),R2=ri(10,200,10),I=pick([0.05,0.1,0.2]);return N(`${R1} Ω et ${R2} Ω sont en série, traversées par ${fx(I)} A. Tension aux bornes de l'ensemble :`,(R1+R2)*I,"V",[R1*I,R2*I+0.1,(R1+R2)/I])}
 ]),
 // 12 Générateurs et récepteurs actifs
 chap([
@@ -301,22 +338,22 @@ chap([
 ["E est appelée :","force électromotrice (f.é.m.)","force contre-électromotrice","résistance interne","puissance"],
 ["Un générateur en circuit ouvert (I = 0) a une tension :","égale à E","nulle","égale à r","infinie"],
 ["L'intensité de court-circuit d'un générateur est :","I_cc = E / r","I_cc = E × r","I_cc = r / E","I_cc = 0"],
-["La puissance électrique fournie par un générateur au circuit est :","P = U I","P = E / I","P = r I","P = U / I"],
-["Un moteur électrique est :","un récepteur actif","un générateur","un dipôle passif uniquement","une diode"],
-["Le rendement d'un générateur est :","U / E","E / U","r / E","I / E"],
+["Pour un générateur, l'intensité augmente. La tension à ses bornes :","diminue","augmente","ne change pas","s'annule aussitôt"],
+["Un électrolyseur est :","un récepteur actif","un générateur","un conducteur ohmique","une diode"],
+["Dans la relation U = E − r I, le terme r I est :","la chute de tension dans le générateur","la tension à vide","la puissance du générateur","la résistance du circuit"],
 ["La loi de Pouillet donne :","I = (E − E') / (r + r' + R)","I = E × R","I = (E + E') × R","I = R / E"],
-["Associer deux piles identiques en série :","double la f.é.m.","divise la f.é.m.","ne change rien","annule le courant"],
-["La puissance perdue par effet Joule dans le générateur est :","r I²","E I","U I","E / r"],
+["Le point de fonctionnement donne :","la tension et l'intensité du circuit","la masse et le volume de la pile","la résistance du fil","la durée de vie de la pile"],
+["Un électrolyseur (E' = 2 V) est branché sur une pile de 1,5 V. L'intensité est :","nulle","égale à 0,5 A","égale à 3,5 A","très grande"],
 ["La caractéristique U = f(I) d'un générateur est :","une droite décroissante","une droite croissante passant par 0","horizontale toujours","une parabole"]
 ],[
 ()=>{const E=pick([4.5,6,9,12]),r=ri(0.5,5,0.5),I=ri(0.1,Math.min(1,Math.floor(10*0.7*E/r)/10),0.1);return N(`Générateur (E = ${fx(E)} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Tension à ses bornes :`,E-r*I,"V",[E+r*I,E,r*I])},
 ()=>{const E=pick([4.5,6,9,12]),r=ri(0.5,5,0.5);return N(`Intensité de court-circuit d'un générateur (E = ${fx(E)} V, r = ${fx(r)} Ω) :`,E/r,"A",[E*r,r/E,E])},
 ()=>{const E=pick([6,9,12,24]),r=ri(0.5,3,0.5),R=ri(2,50);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) branché sur un résistor de ${R} Ω. Intensité :`,E/(r+R),"A",[E/R,E/r,E*(r+R)])},
-()=>{const E=pick([12,24]),r=ri(0.5,2,0.5),Ep=ri(2,E-4),rp=ri(0.5,3,0.5),R=ri(2,20);return N(`Pile (${E} V ; ${fx(r)} Ω) + moteur (E' = ${Ep} V ; r' = ${fx(rp)} Ω) + résistor ${R} Ω en série. Intensité (loi de Pouillet) :`,(E-Ep)/(r+rp+R),"A",[(E+Ep)/(r+rp+R),E/(r+rp+R),(E-Ep)/R])},
-()=>{const Ep=ri(2,20),rp=ri(0.5,5,0.5),I=ri(0.1,2,0.1);return N(`Moteur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Tension à ses bornes :`,Ep+rp*I,"V",[Ep-rp*I,Ep,rp*I])},
-()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,1.5,0.1);return N(`Rendement d'un générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A :`,100*(E-r*I)/E,"%",[100*r*I/E,100*E/(E-r*I),100-r*I])},
-()=>{const n=ri(2,6),E=pick([1.5,4.5,9]),r=ri(0.5,2,0.5);return N(`${n} piles identiques (E = ${fx(E)} V, r = ${fx(r)} Ω) en série. Force électromotrice totale :`,n*E,"V",[E,n*E/2,E+n])},
-()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,2,0.1);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance perdue par effet Joule à l'intérieur :`,r*I*I,"W",[E*I,r*I,(E-r*I)*I])}
+()=>{const E=pick([12,24]),r=ri(0.5,2,0.5),Ep=ri(2,E-4),rp=ri(0.5,3,0.5),R=ri(2,20);return N(`Pile (${E} V ; ${fx(r)} Ω) + électrolyseur (E' = ${Ep} V ; r' = ${fx(rp)} Ω) + résistor ${R} Ω en série. Intensité (loi de Pouillet) :`,(E-Ep)/(r+rp+R),"A",[(E+Ep)/(r+rp+R),E/(r+rp+R),(E-Ep)/R])},
+()=>{const Ep=ri(2,20),rp=ri(0.5,5,0.5),I=ri(0.1,2,0.1);return N(`Électrolyseur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Tension à ses bornes :`,Ep+rp*I,"V",[Ep-rp*I,Ep,rp*I])},
+()=>{const E=pick([6,9,12]),r=pick([0.5,1,1.5,2]),I=pick([0.2,0.4,0.5,1]);return N(`Une pile a une tension de ${E} V à vide, et de ${fx(E-r*I)} V quand elle débite ${fx(I)} A. Sa résistance interne :`,r,"Ω",[E/I,(E-r*I)/I,r*I*I+0.1])},
+()=>{const r=pick([1,2,3]),R=pick([2,3,4,5,6,8]),I=pick([0.5,1,1.5,2]),E=(R+r)*I;return N(`Générateur : U = ${fx(E)} − ${r} I ; conducteur ohmique : U = ${R} I. Intensité au point de fonctionnement :`,I,"A",[E/R,E/r,E/(R*r)])},
+()=>{const r=pick([1,2,3]),R=pick([2,3,4,5,6,8]),I=pick([0.5,1,1.5,2]),E=(R+r)*I;return N(`Un générateur (E = ${fx(E)} V, r = ${r} Ω) alimente ${R} Ω. Tension au point de fonctionnement :`,R*I,"V",[E,r*I+0.05,R*E/r])}
 ]),
 // 13 Lentilles minces
 chap([
@@ -334,6 +371,8 @@ chap([
 ["La relation de conjugaison s'écrit :","1 / OA' − 1 / OA = 1 / f'","1 / OA' + 1 / OA = 1 / f'","OA' − OA = f'","OA × OA' = f'"],
 ["Le grandissement γ s'écrit :","γ = A'B' / AB = OA' / OA","γ = AB / A'B'","γ = OA / OA'","γ = f' / OA"],
 ["Un objet très éloigné donne une image située :","dans le plan focal image","au centre optique","à l'infini","sur l'objet"],
+["Pour respecter les conditions de Gauss, les rayons doivent :","passer près du centre O et être peu inclinés sur l'axe","passer par les bords de la lentille","être perpendiculaires à l'axe","venir seulement de l'infini"],
+["Un objet est virtuel pour une lentille quand :","les rayons se dirigent vers un point situé après la lentille","il est placé avant la lentille","il est très éloigné","il est plus petit que son image"],
 ["L'œil se comporte comme :","une lentille convergente formant une image sur la rétine","une lentille divergente","un miroir","une source"],
 ["Une image réelle peut être :","recueillie sur un écran","seulement vue dans la lentille","jamais observée","toujours droite"]
 ],[
@@ -343,7 +382,7 @@ chap([
 ()=>{const f=ri(5,30),d=f+ri(2,60);const x=d*f/(d-f);return N(`Objet réel à ${d} cm devant une lentille de ${f} cm de focale. Grandissement (valeur absolue) :`,x/d,"",[d/x,f/d,x/f])},
 ()=>{const f=ri(5,30),d=f+ri(2,60),h=ri(1,10);const x=d*f/(d-f);return N(`Objet de ${h} cm à ${d} cm d'une lentille de ${f} cm de focale. Taille de l'image :`,h*x/d,"cm",[h*d/x,h,h*f/d])},
 ()=>{const c1=ri(1,20),c2=ri(1,20);return N(`Deux lentilles accolées de vergences ${c1} δ et ${c2} δ. Vergence de l'ensemble :`,c1+c2,"δ",[c1*c2/(c1+c2),Math.abs(c1-c2),c1*c2])},
-()=>{const f=ri(2,10);return N(`Grossissement commercial d'une loupe de focale ${f} cm (G = 25 cm / f) :`,25/f,"",[f/25,25*f,25-f])}
+()=>{const f1=ri(5,50,5),f2=pick([5,10,20,25]);return N(`Deux lentilles minces convergentes accolées ont pour focales ${f1} cm et ${f2} cm. Focale de l'ensemble :`,f1*f2/(f1+f2),"cm",[f1+f2,(f1+f2)/2,Math.abs(f1-f2)+0.5])}
 ]),
 // 14 (affiché 9) Moment d'une force
 chap([
