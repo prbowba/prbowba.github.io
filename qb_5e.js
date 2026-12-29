@@ -198,26 +198,23 @@ chap([
 ["Un solide est suspendu à un fil et plongé dans l'eau. La tension du fil est :","T = P − F_A","T = P + F_A","T = F_A","T = P"],
 ["Un ballon plein d'air est retenu au fond de l'eau par un fil. La tension du fil est :","T = F_A − P","T = P − F_A","T = P + F_A","T = 0"],
 ["Un solide est dans l'eau, sur un plan incliné sans frottement, retenu par un fil. La tension est :","T = (P − F_A) sin α","T = P sin α","T = (P − F_A) cos α","T = F_A sin α"],
-["Le moment d'une force par rapport à un axe vaut :","M = F × d","M = F / d","M = d / F","M = F + d"],
-["Dans M = F × d, d est :","la distance de l'axe à la droite d'action de la force","la longueur du solide","le déplacement","le diamètre"],
-["L'unité du moment d'une force est :","N·m","N","J/s","kg·m"],
-["Une force dont la droite d'action passe par l'axe a un moment :","nul","maximal","négatif toujours","infini"],
-["Le théorème des moments : à l'équilibre, la somme des moments :","est nulle","est égale au poids","est maximale","est positive"],
-["Un couple de forces est formé de :","deux forces opposées non colinéaires","deux forces de même sens","une seule force","trois forces concourantes"],
-["Le moment d'un couple vaut :","F × d (d : distance entre les droites d'action)","2F","F / d","nul"],
-["Pour desserrer un écrou plus facilement, on utilise une clé :","plus longue","plus courte","plus légère","en plastique"],
 ["La condition d'équilibre de translation est :","la somme vectorielle des forces est nulle","la somme des moments est maximale","le poids est nul","les forces sont parallèles"],
-["Le centre de gravité d'une tige homogène est :","en son milieu","à une extrémité","hors de la tige","au tiers de la tige"]
+["Un solide est posé au fond de l'eau. Le fond exerce une force F vers le haut. À l'équilibre :","F = P − F_A","F = P + F_A","F = F_A − P","F = P"],
+["Un solide flotte, immobile. À l'équilibre :","F_A = P","F_A = 0","F_A > P","F_A < P"],
+["Un solide est suspendu à un ressort vertical. À l'équilibre :","k Δℓ = P","k Δℓ = 0","k = P","Δℓ = P"],
+["Un solide est posé sur un plan horizontal. La réaction du plan est :","verticale, vers le haut","verticale, vers le bas","horizontale","nulle"],
+["On augmente l'angle d'un plan incliné sans frottement. La tension du fil :","augmente","diminue","ne change pas","devient nulle"],
+["Pour une force F qui fait un angle α avec un axe, la projection sur cet axe est :","F cos α","F sin α","F tan α","F"],
+["Trois forces en équilibre, dessinées bout à bout, forment :","un triangle fermé","un carré","une droite ouverte","un cercle"],
+["Le poids apparent d'un solide dans l'eau est :","P − F_A","P + F_A","F_A","nul toujours"],
+["Dans l'eau, la tension du fil qui porte un solide est, par rapport à l'air :","plus petite","plus grande","la même","toujours nulle"]
 ],[
-()=>{const F=ri(1,100),d=ri(0.05,2,0.05);return N(`Moment d'une force de ${F} N dont la droite d'action est à ${fx(d)} m de l'axe :`,F*d,"N·m",[F/d,d/F,F+d])},
-()=>{const F1=ri(5,100,5),d1=ri(0.1,1,0.05),d2=ri(0.1,1,0.05);return N(`Levier en équilibre : F₁ = ${F1} N à ${fx(d1)} m de l'axe. Force F₂ nécessaire à ${fx(d2)} m de l'autre côté :`,F1*d1/d2,"N",[F1*d2/d1,F1,F1*d1*d2])},
-()=>{const F=ri(10,200,10),d=ri(0.1,1,0.05),a=ri(10,80,5);const M=F*d*Math.sin(a*Math.PI/180);return N(`Une force de ${F} N est appliquée à ${fx(d)} m de l'axe, en faisant un angle de ${a}° avec la tige. Moment (M = F × d × sin α) :`,M,"N·m",[F*d,F*d*Math.cos(a*Math.PI/180),F*d/Math.sin(a*Math.PI/180)])},
-()=>{const F=ri(1,50),d=ri(0.05,1,0.05);return N(`Moment d'un couple de deux forces de ${F} N dont les droites d'action sont distantes de ${fx(d)} m :`,F*d,"N·m",[2*F*d,F/d,F*d/2])},
 ()=>{const P=ri(10,100,5),a=ri(10,60,5);const T=P/Math.cos(a*Math.PI/180);return N(`Un objet de poids ${P} N est maintenu sur un plan incliné de ${a}° sans frottement par un fil parallèle au plan. Tension du fil (T = P sin α) :`,P*Math.sin(a*Math.PI/180),"N",[P*Math.cos(a*Math.PI/180),P,T])},
 ()=>{const P=ri(10,100,5),a=ri(10,60,5);return N(`Même situation : objet de poids ${P} N sur un plan incliné de ${a}° sans frottement. Réaction du plan (R = P cos α) :`,P*Math.cos(a*Math.PI/180),"N",[P*Math.sin(a*Math.PI/180),P,P/Math.cos(a*Math.PI/180)])},
-()=>{const m=ri(1,20),L=ri(0.5,4,0.5);return N(`Une tige homogène de ${m} kg et de ${fx(L)} m pivote autour d'une extrémité, horizontale (g = 10 N/kg). Moment de son poids :`,m*10*L/2,"N·m",[m*10*L,m*L/2,m*10/L])},
 ()=>{const P=ri(10,100,5),a=ri(10,35,5);return N(`Un solide de poids ${P} N est immobile, sans fil, sur un plan incliné de ${a}° avec frottement. Force de frottement :`,P*Math.sin(a*Math.PI/180),"N",[P*Math.cos(a*Math.PI/180),P,P*Math.tan(a*Math.PI/180)])},
-()=>{const V=ri(100,900,100),P=V/100+ri(1,30);return N(`Un solide de poids ${P} N et de volume ${V} cm³ est suspendu à un fil et plongé entièrement dans l'eau (g = 10 N/kg). Tension du fil :`,P-V/100,"N",[P,P+V/100,V/100])}
+()=>{const V=ri(100,900,100),P=V/100+ri(1,30);return N(`Un solide de poids ${P} N et de volume ${V} cm³ est suspendu à un fil et plongé entièrement dans l'eau (g = 10 N/kg). Tension du fil :`,P-V/100,"N",[P,P+V/100,V/100])},
+()=>{const V=ri(100,900,100),P=V/100+ri(1,30);return N(`Un solide de poids ${P} N et de volume ${V} cm³ est posé au fond de l'eau (g = 10 N/kg). Force exercée par le fond :`,P-V/100,"N",[P+V/100,P,V/100])},
+()=>{const m=ri(1,9),k=ri(100,500,50);return N(`Un solide de ${m} kg est suspendu à un ressort de raideur ${k} N/m (g = 10 N/kg). Allongement :`,1000*m/k,"cm",[100*m/k,m*k/10,k/m])}
 ]),
 // 9 Interaction électrique
 chap([
@@ -347,5 +344,46 @@ chap([
 ()=>{const f=ri(5,30),d=f+ri(2,60),h=ri(1,10);const x=d*f/(d-f);return N(`Objet de ${h} cm à ${d} cm d'une lentille de ${f} cm de focale. Taille de l'image :`,h*x/d,"cm",[h*d/x,h,h*f/d])},
 ()=>{const c1=ri(1,20),c2=ri(1,20);return N(`Deux lentilles accolées de vergences ${c1} δ et ${c2} δ. Vergence de l'ensemble :`,c1+c2,"δ",[c1*c2/(c1+c2),Math.abs(c1-c2),c1*c2])},
 ()=>{const f=ri(2,10);return N(`Grossissement commercial d'une loupe de focale ${f} cm (G = 25 cm / f) :`,25/f,"",[f/25,25*f,25-f])}
+]),
+// 14 (affiché 9) Moment d'une force
+chap([
+["Le moment d'une force par rapport à un axe vaut :","M = F × d","M = F / d","M = d / F","M = F + d"],
+["Dans M = F × d, d est :","la distance de l'axe à la droite d'action de la force","la longueur du solide","le déplacement","le diamètre"],
+["L'unité du moment d'une force est :","N·m","N","J/s","kg·m"],
+["Une force dont la droite d'action passe par l'axe a un moment :","nul","maximal","négatif toujours","infini"],
+["Le théorème des moments : à l'équilibre, la somme des moments :","est nulle","est égale au poids","est maximale","est positive"],
+["Un couple de forces est formé de :","deux forces opposées non colinéaires","deux forces de même sens","une seule force","trois forces concourantes"],
+["Le moment d'un couple vaut :","F × d (d : distance entre les droites d'action)","2F","F / d","nul"],
+["Pour desserrer un écrou plus facilement, on utilise une clé :","plus longue","plus courte","plus légère","en plastique"],
+["Le centre de gravité d'une tige homogène est :","en son milieu","à une extrémité","hors de la tige","au tiers de la tige"],
+["Le bras de levier se mesure :","perpendiculairement à la droite d'action","le long de la force","du haut vers le bas","toujours le long du solide"],
+["Une force est parallèle à l'axe de rotation. Son moment est :","nul","maximal","égal à F","égal au poids"],
+["Une porte s'ouvre plus facilement si on pousse :","loin des charnières","près des charnières","sur les charnières","vers les charnières"],
+["Une force F agit en A et fait un angle α avec OA. Son bras de levier est :","OA sin α","OA cos α","OA tan α","OA"],
+["Une barre OA fait un angle θ avec l'horizontale. Une force verticale agit en A. Son bras de levier est :","OA cos θ","OA sin θ","OA","OA tan θ"],
+["Le moment de la réaction de l'axe, par rapport à cet axe, est :","nul","égal au poids","maximal","négatif"],
+["Le poids d'une barre homogène est appliqué :","en son milieu","à l'axe","à son extrémité","partout sauf au milieu"],
+["Un levier est en équilibre sous deux forces perpendiculaires. La plus petite force a :","le plus grand bras de levier","le plus petit bras de levier","un bras de levier nul","le même bras de levier"],
+["Un fil est enroulé sur une poulie. Le bras de levier de sa tension est :","le rayon de la poulie","le diamètre de la poulie","la longueur du fil","nul"],
+["Une poulie simple permet de :","changer la direction de la force","diviser la force par deux","annuler le poids","augmenter la masse"],
+["La somme vectorielle des forces d'un couple est :","nulle","égale à 2F","égale à F","égale au poids"],
+["Un couple de forces appliqué à un solide le fait :","tourner","avancer sans tourner","rester toujours immobile","monter"],
+["Un solide mobile autour d'un axe est en équilibre. On a :","la somme des forces nulle et la somme des moments nulle","seulement la somme des forces nulle","le poids nul","la réaction de l'axe nulle"],
+["Si on change le sens positif choisi, le moment d'une force :","change de signe","double","devient nul","ne change pas"],
+["La somme des moments est positive. Le solide, d'abord immobile :","tourne dans le sens positif","tourne dans le sens négatif","reste en équilibre","tombe"],
+["Un câble horizontal, ou presque, tient mal une barre horizontale parce que :","son bras de levier est très petit","son bras de levier est très grand","il est trop lourd","son moment est maximal"],
+["Dans un casse-noix, la noix est placée près de l'axe pour :","recevoir une grande force","recevoir une petite force","ne pas bouger","être plus légère"]
+],[
+()=>{const F=ri(1,100),d=ri(0.05,2,0.05);return N(`Moment d'une force de ${F} N dont la droite d'action est à ${fx(d)} m de l'axe :`,F*d,"N·m",[F/d,d/F,F+d])},
+()=>{const F1=ri(5,100,5),d1=ri(0.1,1,0.05),d2=ri(0.1,1,0.05);return N(`Levier en équilibre : F₁ = ${F1} N à ${fx(d1)} m de l'axe. Force F₂ nécessaire à ${fx(d2)} m de l'autre côté :`,F1*d1/d2,"N",[F1*d2/d1,F1,F1*d1*d2])},
+()=>{const F=ri(10,200,10),d=ri(0.1,1,0.05),a=ri(10,80,5);const M=F*d*Math.sin(a*Math.PI/180);return N(`Une force de ${F} N est appliquée à ${fx(d)} m de l'axe, en faisant un angle de ${a}° avec la tige. Moment (M = F × d × sin α) :`,M,"N·m",[F*d,F*d*Math.cos(a*Math.PI/180),F*d/Math.sin(a*Math.PI/180)])},
+()=>{const F=ri(1,50),d=ri(0.05,1,0.05);return N(`Moment d'un couple de deux forces de ${F} N dont les droites d'action sont distantes de ${fx(d)} m :`,F*d,"N·m",[2*F*d,F/d,F*d/2])},
+()=>{const m=ri(1,20),L=ri(0.5,4,0.5);return N(`Une tige homogène de ${m} kg et de ${fx(L)} m pivote autour d'une extrémité, horizontale (g = 10 N/kg). Moment de son poids :`,m*10*L/2,"N·m",[m*10*L,m*L/2,m*10/L])},
+()=>{const m=ri(100,900,50),a=ri(10,60,5),b=pick([10,20,25,40,50]);return N(`Une tige légère est mobile autour de O. On accroche ${m} g à ${a} cm de O. Quelle masse faut-il mettre à ${b} cm, de l'autre côté ?`,m*a/b,"g",[m*b/a,m*a,m])},
+()=>{const r=pick([5,10,20]),k=pick([2,3,4,5]),M=ri(1,12);return N(`Poulie à deux gorges de rayons ${r} cm et ${r*k} cm. Une masse de ${M*k} kg est sur la petite gorge. Masse à accrocher sur la grande pour l'équilibre :`,M,"kg",[M*k*k,M*k,M*2])},
+()=>{const P=ri(100,900,50),r=pick([8,10,12,15]),L=pick([40,50,60]);return N(`Treuil : cylindre de rayon ${r} cm, manivelle de ${L} cm, charge de ${P} N. Force perpendiculaire à la manivelle :`,P*r/L,"N",[P*L/r,P,P/r])},
+()=>{const P=ri(20,200,10),L=ri(1,4,0.5),t=pick([30,60]);return N(`Une barre homogène OA de ${fx(L)} m et de poids ${P} N est inclinée de ${t}° sur l'horizontale. Moment de son poids par rapport à O :`,P*L/2*Math.cos(t*Math.PI/180),"N·m",[P*L*Math.cos(t*Math.PI/180),P*L/2,P*L])},
+()=>{const F=ri(10,100,5),d=pick([0.2,0.25,0.4,0.5]);return N(`Pour avoir un moment de ${fx(F*d)} N·m avec une force perpendiculaire de ${F} N, il faut un bras de levier de :`,d,"m",[F*d,1/d,F*F*d])},
+()=>{const a=ri(5,30),b=ri(5,30),d1=ri(0.1,0.6,0.1),d2=ri(0.1,0.6,0.1);return N(`Deux forces font tourner un solide dans le même sens, positif : ${a} N (bras ${fx(d1)} m) et ${b} N (bras ${fx(d2)} m). Somme des moments :`,a*d1+b*d2,"N·m",[(a+b)*(d1+d2),a+b,a*d2+b*d1])}
 ])
 ];

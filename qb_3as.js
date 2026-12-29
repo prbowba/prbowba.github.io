@@ -20,7 +20,15 @@ chap([
 ["La combustion du soufre produit :","du dioxyde de soufre SO₂","du dioxyde de carbone","de l'eau","du sulfate de cuivre"],
 ["Une équation chimique est équilibrée quand :","chaque type d'atome est en même nombre des deux côtés","les molécules sont en même nombre","les masses sont différentes","il y a autant de réactifs que de produits"],
 ["Équilibrer : CH₄ + … O₂ → CO₂ + 2 H₂O. Le coefficient de O₂ est :","2","1","3","4"],
-["Le symbole de l'atome d'oxygène est :","O","Ox","Og","Oy"]
+["Le symbole de l'atome d'oxygène est :","O","Ox","Og","Oy"],
+["Une transformation physique est une transformation où :","aucun corps nouveau ne se forme","des corps nouveaux se forment","la masse disparaît","il y a toujours du feu"],
+["L'atome est :","le plus petit grain de matière","un groupe de molécules","un mélange","un liquide"],
+["Une molécule est :","un groupe d'atomes liés","un seul électron","un mélange de poudres","un récipient"],
+["Le symbole du sodium est :","Na","So","S","N"],
+["Dans une combustion, le corps qui brûle s'appelle :","le combustible","le comburant","le produit","le solvant"],
+["Une combustion est :","une réaction chimique avec le dioxygène, qui dégage de la chaleur","un changement d'état","une dissolution","un mélange de deux liquides"],
+["La flamme d'une combustion complète du butane est :","bleue","jaune et fumante","noire","verte"],
+["Laquelle est une transformation chimique ?","le bois qui brûle","la glace qui fond","le sucre qui se dissout","un verre qui se casse"]
 ],[
 ()=>{const a=ri(0.3,60,0.3),b=+(a*8/3).toFixed(2);return N(`${fx(a)} g de carbone réagissent entièrement avec ${fx(b)} g de dioxygène. Masse de dioxyde de carbone formée :`,a+b,"g",[b-a,a*b/10,b])},
 ()=>{const p=ri(5,200),a=ri(1,p-1);return N(`Une réaction donne ${p} g de produits à partir de deux réactifs ; la masse du premier réactif est ${a} g. Masse du second réactif :`,p-a,"g",[p+a,a,p])},
@@ -131,14 +139,22 @@ chap([
 ["Dans une cocotte-minute, l'eau bout :","au-dessus de 100 °C","à 50 °C","à 0 °C","à 78 °C"],
 ["La formation de la rosée est :","une liquéfaction","une fusion","une sublimation","une solidification"],
 ["Le palier de température d'un mélange (eau salée) lors de la solidification :","n'existe pas : la température varie","est à 0 °C exactement","est à 100 °C","est à 4 °C"],
-["Le linge sèche par :","évaporation","fusion","solidification","condensation"]
+["Le linge sèche par :","évaporation","fusion","solidification","condensation"],
+["Le givre qui se forme dans un congélateur est dû à :","la condensation (gaz → solide)","la fusion","la vaporisation","l'ébullition"],
+["Quand un liquide devient un gaz, son volume :","augmente beaucoup","diminue beaucoup","ne change pas","devient nul"],
+["Pendant la liquéfaction, le volume :","diminue beaucoup","augmente beaucoup","ne change pas","double"],
+["Quand la glace fond, son volume :","diminue","augmente","ne change pas","est multiplié par 1000"],
+["Quand de la cire liquide se solidifie, son volume :","diminue un peu","augmente beaucoup","devient nul","ne change jamais"],
+["Le changement d'état inverse de la sublimation est :","la condensation","la fusion","la vaporisation","la liquéfaction"],
+["Pourquoi le volume augmente-t-il beaucoup dans la vaporisation ?","les particules s'éloignent","les particules grossissent","il y a plus de particules","la masse augmente"]
 ],[
 ()=>{const m=ri(10,2000,10);return N(`On fait fondre ${m} g de glace. Masse d'eau liquide obtenue :`,m,"g",[m*1.1,m/1.1,m*0.9])},
 ()=>{const V=ri(100,2000,50);return N(`${V} mL d'eau gèlent ; le volume augmente d'environ 9 %. Volume de la glace :`,V*1.09,"mL",[V,V*0.91,V*1.9])},
 ()=>{const ti=ri(-30,-5),tf=ri(5,40);return N(`On chauffe de la glace de ${ti} °C jusqu'à de l'eau à ${tf} °C. Variation totale de température :`,tf-ti,"°C",[tf+ti,tf,Math.abs(ti)])},
 ()=>{const t1=ri(1,10),t2=ri(t1+2,t1+12);return N(`Lors du chauffage de glace, le palier de fusion commence à t = ${t1} min et finit à t = ${t2} min. Durée du palier :`,t2-t1,"min",[t1+t2,t2,t1])},
 ()=>{const h=ri(500,6000,500);const T0=100-h/300;return N(`La température d'ébullition de l'eau baisse d'environ 1 °C tous les 300 m d'altitude. À ${h} m, l'eau bout vers :`,T0,"°C",[100+h/300,100,100-h/100])},
-()=>{const m=ri(50,500,10),p=ri(10,60,5);return N(`On laisse ${m} g d'eau au soleil ; ${p} % s'évaporent. Masse d'eau restante :`,m*(100-p)/100,"g",[m*p/100,m,m-p])}
+()=>{const m=ri(50,500,10),p=ri(10,60,5);return N(`On laisse ${m} g d'eau au soleil ; ${p} % s'évaporent. Masse d'eau restante :`,m*(100-p)/100,"g",[m*p/100,m,m-p])},
+()=>{const V=ri(100,900,50);return N(`${V} cm³ d'eau donnent ${fx(V*1.1)} cm³ de glace. Augmentation du volume :`,V*0.1,"cm³",[V*1.1,V*2.1,V])}
 ]),
 // 6 Masse et volume, masse volumique
 chap([
