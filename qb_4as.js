@@ -107,7 +107,6 @@ chap([
 // 4 Solutions acides, basiques et neutres
 chap([
 ["Les ions responsables de la basicité sont :","les ions HO⁻","les ions H⁺","les ions Cl⁻","les ions Cu²⁺"],
-["Dans une solution neutre :","[H₃O⁺] = [HO⁻]","[H₃O⁺] > [HO⁻]","[HO⁻] > [H₃O⁺]","il n'y a pas d'ions"],
 ["Une solution de pH = 7 (25 °C) est :","neutre","acide","basique","saturée"],
 ["Une solution acide a un pH :","inférieur à 7","supérieur à 7","égal à 7","égal à 14"],
 ["Une solution basique a un pH :","supérieur à 7","inférieur à 7","égal à 7","égal à 0"],
@@ -126,10 +125,6 @@ chap([
 ["On ajoute du sucre dans un jus de citron. Son pH :","ne change pas","devient égal à 7","dépasse 7","diminue beaucoup"],
 ["Un yaourt de pH 4 est :","acide","basique","neutre","de l'eau pure"]
 ],[
-()=>{const p=ri(1,13);return N(`Une solution a [HO⁻] = 10⁻${p} mol/L (25 °C, [H₃O⁺] × [HO⁻] = 10⁻¹⁴). Son pH :`,14-p,"",[p,7,14+p])},
-()=>{const a=ri(1,12),k=ri(1,Math.min(5,13-a));return N(`Le pH d'une solution passe de ${a+k} à ${a}. Par combien la concentration [H₃O⁺] est-elle multipliée ?`,10**k,"",[k,10*k,10**-k])},
-()=>{const p=ri(1,6);return N(`Une solution a [H₃O⁺] = 10⁻${p} mol/L. Son pH :`,p,"",[14-p,p+1,7])},
-()=>{const p=ri(1,13);return N(`Une solution a un pH de ${p}. Concentration [H₃O⁺] :`,10**-p,"mol/L",[10**(p-14),10**p,p/10])},
 ()=>{const p=ri(0.5,14,0.5);return T(`Une solution a un pH de ${fx(p)}. Elle est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","saturée"]:p>7?["acide","neutre","saturée"]:["acide","basique","concentrée"])},
 ()=>{const a=ri(0.5,13.5,0.5);let b=ri(0.5,13.5,0.5);if(a===b)b=a<7?a+1:a-1;return T(`Deux solutions A (pH = ${fx(a)}) et B (pH = ${fx(b)}). La plus acide est :`,a<b?"A":"B",[a<b?"B":"A","elles sont aussi acides","aucune n'est acide"])},
 ()=>{const p=ri(1,5,0.5);return T(`On dilue une solution acide de pH ${fx(p)}. Le nouveau pH :`,`est compris entre ${fx(p)} et 7`,[`est inférieur à ${fx(p)}`,"est supérieur à 7","reste égal"])},
@@ -315,8 +310,6 @@ chap([
 ["Une image virtuelle :","ne se voit pas sur un écran","se voit sur un écran","est toujours renversée","n'existe pas"],
 ["Le punctum proximum est :","le point le plus proche que l'œil voit net","le point le plus éloigné","le centre de la rétine","un défaut de l'œil"]
 ],[
-()=>{const f=ri(5,30),d=f+ri(2,60);const x=d*f/(d-f);return N(`Objet réel à ${d} cm devant une lentille convergente de ${f} cm de focale. Distance lentille – image (OA' = d f' / (d − f')) :`,x,"cm",[d*f/(d+f),d-f,d+f])},
-()=>{const c1=ri(1,20),c2=ri(1,20);return N(`Deux lentilles convergentes accolées de vergences ${c1} δ et ${c2} δ. Vergence de l'ensemble :`,c1+c2,"δ",[c1*c2,Math.abs(c1-c2),(c1+c2)/2])},
 ()=>{const f=ri(1,100);return N(`Vergence d'une lentille convergente de distance focale ${f} cm :`,100/f,"δ",[f/100,f,1/f])},
 ()=>{const C=ri(1,70);return N(`Distance focale d'une lentille de vergence ${C} δ :`,100/C,"cm",[C,C/100,1/C])},
 ()=>{const f=ri(1,100,1);return N(`Vergence d'une lentille divergente de distance focale ${f} cm (f' = −${f} cm) :`,-100/f,"δ",[100/f,-f/100,-f])},

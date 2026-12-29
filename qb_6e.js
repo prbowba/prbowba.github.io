@@ -394,6 +394,9 @@ chap([
 ]),
 // 14 Puissance électrique
 chap([
+["La puissance perdue par effet Joule dans le générateur est :","r I²","E I","U I","E / r"],
+["La puissance électrique fournie par un générateur au circuit est :","P = U I","P = E / I","P = r I","P = U / I"],
+["La puissance dissipée par effet Joule dans R est :","P = R I²","P = R / I","P = R I","P = I / R²"],
 ["Un générateur (E, r) fournit la puissance maximale à un résistor R lorsque :", "R = r", "R = 0", "R = 2 r", "R est infinie"],
 ["La puissance maximale qu'un générateur (E, r) peut fournir est :", "P_max = E² / (4 r)", "P_max = E² / r", "P_max = E² / (2 r)", "P_max = E r"],
 ["n générateurs identiques (E, r) en parallèle équivalent à un générateur :", "(E ; r / n)", "(n E ; n r)", "(E ; n r)", "(n E ; r / n)"],
@@ -412,6 +415,9 @@ chap([
 ["Le fusible protège un circuit grâce à :","l'effet Joule (il fond)","l'effet photoélectrique","la réflexion","l'induction"],
 ["Pour un conducteur ohmique, P peut aussi s'écrire :","P = U² / R","P = U R","P = R / U²","P = U / R²"]
 ],[
+()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,2,0.1);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance perdue par effet Joule à l'intérieur :`,r*I*I,"W",[E*I,r*I,(E-r*I)*I])},
+()=>{const n=ri(2,6),E=pick([1.5,4.5,9]),r=ri(0.5,2,0.5);return N(`${n} piles identiques (E = ${fx(E)} V, r = ${fx(r)} Ω) en série. Force électromotrice totale :`,n*E,"V",[E,n*E/2,E+n])},
+()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,1.5,0.1);return N(`Rendement d'un générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A :`,100*(E-r*I)/E,"%",[100*r*I/E,100*E/(E-r*I),100-r*I])},
 ()=>{const U=ri(1,230),I=ri(0.1,10,0.1);return N(`Puissance reçue par un dipôle : U = ${U} V, I = ${fx(I)} A :`,U*I,"W",[U/I,I/U,U*I*I])},
 ()=>{const R=ri(1,500),I=ri(0.1,5,0.1);return N(`Puissance dissipée par effet Joule dans ${R} Ω traversé par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
 ()=>{const U=ri(6,230),R=ri(5,500,5);return N(`Puissance dissipée par un conducteur ohmique de ${R} Ω sous ${U} V :`,U*U/R,"W",[U*R,U/R,R/(U*U)])},
@@ -467,6 +473,7 @@ chap([
 ["Dans un conducteur ohmique en alternatif, la puissance moyenne est :","P = U_eff I_eff","P = U_max I_max","P = 0","P = U_max / I_eff"],
 ["Un transformateur fonctionne :","en courant alternatif","en courant continu","sans courant","avec une pile"]
 ],[
+()=>{const k=ri(1,4,0.5),s=pick([0.5,1,2,5]);return N(`Sur un oscilloscope, une tension continue donne un décalage de ${fx(k)} divisions ; sensibilité ${fx(s)} V/div. Tension :`,k*s,"V",[k/s,s/k,k+s])},
 ()=>{const U=pick([12,24,110,220,230,380]);return N(`Tension efficace ${U} V. Tension maximale (U_max = U × √<span class="rt">2</span>) :`,U*Math.SQRT2,"V",[U/Math.SQRT2,2*U,U])},
 ()=>{const Um=ri(5,400,5);return N(`Tension maximale ${Um} V. Tension efficace :`,Um/Math.SQRT2,"V",[Um*Math.SQRT2,Um/2,Um])},
 ()=>{const T=ri(1,100);return N(`Période ${T} ms. Fréquence :`,1000/T,"Hz",[T,T/1000,1/T])},

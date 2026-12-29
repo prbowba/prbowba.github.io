@@ -127,6 +127,7 @@ chap([
 ]),
 // 5 Acides, basiques, neutres
 chap([
+["Dans une solution neutre :","[H₃O⁺] = [HO⁻]","[H₃O⁺] > [HO⁻]","[HO⁻] > [H₃O⁺]","il n'y a pas d'ions"],
 ["Une solution est acide à 25 °C si :","[H₃O⁺] > [HO⁻]","[H₃O⁺] < [HO⁻]","[H₃O⁺] = [HO⁻]","elle ne contient pas d'ions"],
 ["Le pH est défini par :","pH = −log[H₃O⁺]","pH = log[H₃O⁺]","pH = [H₃O⁺]","pH = 14 + [HO⁻]"],
 ["À 25 °C, une solution neutre a :","pH = 7","pH = 0","pH = 14","pH = 1"],
@@ -142,6 +143,8 @@ chap([
 ["L'hydroxyde de sodium (soude) en solution contient :","Na⁺ et HO⁻","H₃O⁺ et Cl⁻","seulement NaOH moléculaire","Na⁻ et OH⁺"],
 ["Si le pH diminue d'une unité, [H₃O⁺] est :","multipliée par 10","divisée par 10","multipliée par 2","inchangée"]
 ],[
+()=>{const a=ri(1,12),k=ri(1,Math.min(5,13-a));return N(`Le pH d'une solution passe de ${a+k} à ${a}. Par combien la concentration [H₃O⁺] est-elle multipliée ?`,10**k,"",[k,10*k,10**-k])},
+()=>{const p=ri(1,13);return N(`Une solution a [HO⁻] = 10⁻${p} mol/L (25 °C, [H₃O⁺] × [HO⁻] = 10⁻¹⁴). Son pH :`,14-p,"",[p,7,14+p])},
 ()=>{const p=ri(1,6);return N(`Une solution a [H₃O⁺] = 10⁻${p} mol/L. Son pH :`,p,"",[14-p,-p,p+1])},
 ()=>{const p=ri(8,13);return N(`Une solution basique a [HO⁻] = 10⁻${14-p} mol/L à 25 °C. Son pH :`,p,"",[14-p,p-1,7])},
 ()=>{const p=ri(1,13);return N(`Une solution a un pH = ${p}. Concentration [H₃O⁺] :`,10**-p,"mol/L",[10**(p-14),10**p,p/10])},
@@ -291,7 +294,6 @@ chap([
 ]),
 // 10 Intensité et tension
 chap([
-["L'oscilloscope permet de visualiser :","une tension","une intensité directement","une masse","une résistance"],
 ["L'intensité du courant est un débit de :","charges électriques","tension","énergie","résistance"],
 ["La relation entre charge, intensité et durée est :","Q = I × t","Q = I / t","Q = t / I","Q = I + t"],
 ["Dans un métal, le courant est dû au déplacement :","des électrons libres","des ions","des protons","des neutrons"],
@@ -309,7 +311,6 @@ chap([
 ["En convention récepteur, les flèches de U et de I sont :","de sens contraires","de même sens","perpendiculaires","absentes"],
 ["Un courant continu a une intensité :","constante au cours du temps","qui change de sens","nulle","sinusoïdale"]
 ],[
-()=>{const k=ri(1,4,0.5),s=pick([0.5,1,2,5]);return N(`Sur un oscilloscope, une tension continue donne un décalage de ${fx(k)} divisions ; sensibilité ${fx(s)} V/div. Tension :`,k*s,"V",[k/s,s/k,k+s])},
 ()=>{const I=ri(0.01,5,0.01),t=ri(1,600);return N(`Charge transportée par un courant de ${fx(I)} A pendant ${t} s :`,I*t,"C",[I/t,t/I,I*t/60])},
 ()=>{const Q=ri(1,500),t=ri(1,100);return N(`Une charge de ${Q} C traverse un conducteur en ${t} s. Intensité :`,Q/t,"A",[Q*t,t/Q,Q/t/1000])},
 ()=>{const I=ri(0.1,5,0.1),t=ri(1,60);return N(`Nombre d'électrons traversant une section en ${t} s pour I = ${fx(I)} A (e = 1,6 × 10⁻¹⁹ C) :`,I*t/1.6e-19,"",[I*t*1.6e-19,I/1.6e-19,I*t/1.6e-18])},
@@ -324,7 +325,6 @@ chap([
 ["La résistance d'un fil est :","R = ρ ℓ / S","R = ρ S / ℓ","R = ℓ / (ρ S)","R = ρ ℓ S"],
 ["Si la longueur d'un fil double, sa résistance :","double","diminue de moitié","ne change pas","quadruple"],
 ["Si la section d'un fil double, sa résistance :","est divisée par 2","double","ne change pas","quadruple"],
-["La puissance dissipée par effet Joule dans R est :","P = R I²","P = R / I","P = R I","P = I / R²"],
 ["La conductance G d'un conducteur ohmique est :", "G = 1 / R", "G = R", "G = R I", "G = U R"],
 ["L'unité de la conductance est :", "le siemens (S)", "l'ohm (Ω)", "le watt (W)", "le farad (F)"],
 ["Des conducteurs ohmiques en parallèle ont une conductance équivalente :", "G_eq = G₁ + G₂", "1 / G_eq = 1 / G₁ + 1 / G₂", "G_eq = G₁ × G₂", "G_eq = G₁ − G₂"],
@@ -343,7 +343,6 @@ chap([
 ["Un conducteur ohmique porte « 47 Ω – 0,5 W ». La valeur 0,5 W est :","la puissance maximale qu'il supporte","la puissance qu'il fournit","sa résistance maximale","son intensité maximale"]
 ],[
 ()=>{const r=pick([1.7e-8,2.8e-8,1.0e-6]),l=ri(1,100),s=ri(0.5,4,0.5);return N(`Fil de résistivité ${fx(r)} Ω·m, de longueur ${l} m et de section ${fx(s)} mm². Résistance :`,r*l/(s*1e-6),"Ω",[r*l*s,r*s*1e-6/l,r*l/s])},
-()=>{const R=ri(5,200,5),I=ri(0.1,3,0.1);return N(`Puissance dissipée dans ${R} Ω traversé par ${fx(I)} A :`,R*I*I,"W",[R*I,R/I,R*I*I/2])},
 ()=>{const R1=ri(10,200,10),R2=ri(10,200,10),U=pick([6,12,24]);return N(`Diviseur de tension : ${R1} Ω et ${R2} Ω en série sur ${U} V. Tension aux bornes de ${R2} Ω :`,U*R2/(R1+R2),"V",[U*R1/(R1+R2),U,U*R2/R1])},
 ()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return N(`U aux bornes d'un conducteur ohmique de ${R} Ω traversé par ${fx(I)} A :`,R*I,"V",[R/I,I/R,R*I*I])},
 ()=>{const a=ri(10,500,10),b=ri(10,500,10);return N(`Résistance équivalente de ${a} Ω et ${b} Ω en dérivation :`,a*b/(a+b),"Ω",[a+b,(a+b)/2,a*b])},
@@ -356,11 +355,7 @@ chap([
 ]),
 // 12 Générateurs et récepteurs actifs
 chap([
-["La puissance électrique fournie par un générateur au circuit est :","P = U I","P = E / I","P = r I","P = U / I"],
 ["Un moteur électrique est :","un récepteur actif","un générateur","un dipôle passif uniquement","une diode"],
-["Le rendement d'un générateur est :","U / E","E / U","r / E","I / E"],
-["Associer deux piles identiques en série :","double la f.é.m.","divise la f.é.m.","ne change rien","annule le courant"],
-["La puissance perdue par effet Joule dans le générateur est :","r I²","E I","U I","E / r"],
 ["Le point de fonctionnement d'un circuit est :", "l'intersection des caractéristiques du générateur et du récepteur", "le milieu du circuit", "le point où I = 0", "la borne + du générateur"],
 ["La tension aux bornes d'un générateur s'écrit :","U = E − r I","U = E + r I","U = r I","U = E / I"],
 ["La tension aux bornes d'un récepteur actif s'écrit :","U = E' + r' I","U = E' − r' I","U = r' / I","U = E' / I"],
@@ -375,9 +370,7 @@ chap([
 ["Un électrolyseur (E' = 2 V) est branché sur une pile de 1,5 V. L'intensité est :","nulle","égale à 0,5 A","égale à 3,5 A","très grande"],
 ["La caractéristique U = f(I) d'un générateur est :","une droite décroissante","une droite croissante passant par 0","horizontale toujours","une parabole"]
 ],[
-()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,1.5,0.1);return N(`Rendement d'un générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A :`,100*(E-r*I)/E,"%",[100*r*I/E,100*E/(E-r*I),100-r*I])},
-()=>{const n=ri(2,6),E=pick([1.5,4.5,9]),r=ri(0.5,2,0.5);return N(`${n} piles identiques (E = ${fx(E)} V, r = ${fx(r)} Ω) en série. Force électromotrice totale :`,n*E,"V",[E,n*E/2,E+n])},
-()=>{const E=pick([6,9,12]),r=ri(0.5,3,0.5),I=ri(0.1,2,0.1);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Puissance perdue par effet Joule à l'intérieur :`,r*I*I,"W",[E*I,r*I,(E-r*I)*I])},
+()=>{const Ep=ri(2,20),rp=ri(0.5,5,0.5),I=ri(0.1,2,0.1);return N(`Moteur (E' = ${Ep} V, r' = ${fx(rp)} Ω) traversé par ${fx(I)} A. Tension à ses bornes :`,Ep+rp*I,"V",[Ep-rp*I,Ep,rp*I])},
 ()=>{const E=pick([4.5,6,9,12]),r=ri(0.5,5,0.5),I=ri(0.1,Math.min(1,Math.floor(10*0.7*E/r)/10),0.1);return N(`Générateur (E = ${fx(E)} V, r = ${fx(r)} Ω) débitant ${fx(I)} A. Tension à ses bornes :`,E-r*I,"V",[E+r*I,E,r*I])},
 ()=>{const E=pick([4.5,6,9,12]),r=ri(0.5,5,0.5);return N(`Intensité de court-circuit d'un générateur (E = ${fx(E)} V, r = ${fx(r)} Ω) :`,E/r,"A",[E*r,r/E,E])},
 ()=>{const E=pick([6,9,12,24]),r=ri(0.5,3,0.5),R=ri(2,50);return N(`Générateur (E = ${E} V, r = ${fx(r)} Ω) branché sur un résistor de ${R} Ω. Intensité :`,E/(r+R),"A",[E/R,E/r,E*(r+R)])},

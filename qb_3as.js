@@ -37,6 +37,7 @@ chap([
 ["La flamme d'une combustion complète du butane est :","bleue","jaune et fumante","noire","verte"],
 ["Laquelle est une transformation chimique ?","le bois qui brûle","la glace qui fond","le sucre qui se dissout","un verre qui se casse"]
 ],[
+()=>{const n=ri(0.5,20,0.5);return N(`CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle ${fx(n)} mol de méthane. Quantité d'eau formée :`,2*n,"mol",[n,n/2,4*n])},
 ()=>{const n=ri(0.5,20,0.5);return N(`CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle ${fx(n)} mol de méthane. Quantité de dioxygène nécessaire :`,2*n,"mol",[n,n/2,3*n])},
 ()=>{const m=ri(1,64);return N(`S + O₂ → SO₂. On brûle ${m} g de soufre (M(S) = 32 g/mol). Quantité de soufre :`,m/32,"mol",[m*32,m/16,32/m])},
 ()=>{const a=ri(0.3,60,0.3),b=+(a*8/3).toFixed(2);return N(`${fx(a)} g de carbone réagissent entièrement avec ${fx(b)} g de dioxygène. Masse de dioxyde de carbone formée :`,a+b,"g",[b-a,a*b/10,b])},
@@ -232,6 +233,8 @@ chap([
 ]),
 // 7 Poids et gravitation
 chap([
+["La masse d'un objet sur la Lune :","est la même que sur Terre","est 6 fois plus petite","est nulle","est plus grande"],
+["La relation entre poids et masse est :","P = m × g","P = m + g","P = m / g","P = g / m"],
 ["Le poids d'un corps est :","la force d'attraction de la Terre sur ce corps","la quantité de matière","le volume du corps","sa masse volumique"],
 ["L'unité du poids est :","le newton (N)","le kilogramme (kg)","le gramme (g)","le litre (L)"],
 ["Le poids se mesure avec :","un dynamomètre","une balance","une éprouvette","un thermomètre"],
@@ -250,6 +253,9 @@ chap([
 ["Quand l'altitude augmente, l'intensité de la pesanteur :","diminue","augmente","ne change pas","devient négative"],
 ["Entre la Terre et la Lune, le point où les deux attractions sont égales est :","près de la Lune","au milieu","près de la Terre","au centre de la Terre"]
 ],[
+()=>{const Pt=ri(6,120,6);return N(`Un objet pèse ${Pt} N sur Terre ; sur la Lune son poids est 6 fois plus petit. Poids sur la Lune :`,Pt/6,"N",[Pt*6,Pt,Pt-6])},
+()=>{const P=ri(1,800,1);return N(`Un objet pèse ${fx(P)} N (g = 10 N/kg). Quelle est sa masse ?`,P/10,"kg",[10*P,P,P/100])},
+()=>{const m=ri(0.1,80,0.1);return N(`Quel est le poids d'un objet de masse ${fx(m)} kg (g = 10 N/kg) ?`,10*m,"N",[m/10,m,m+10])},
 ()=>{const m=ri(0.2,90,0.1);return N(`Poids sur Terre d'un objet de ${fx(m)} kg (g = 9,8 N/kg) :`,9.8*m,"N",[m/9.8,m,10*m+9.8])},
 ()=>{const P=ri(5,900,5);return N(`Un objet pèse ${P} N sur Terre (g = 10 N/kg). Sa masse :`,P/10,"kg",[P*10,P,P/100])},
 ()=>{const m=ri(5,120);return N(`Poids sur la Lune d'un objet de ${m} kg (g_Lune = 1,6 N/kg) :`,1.6*m,"N",[9.8*m,m/1.6,m])},
