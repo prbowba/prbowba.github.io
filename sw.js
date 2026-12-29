@@ -1,8 +1,8 @@
 // Service worker : l'application fonctionne aussi sans connexion après la première visite.
-const V="qcm-bowba-v63";
-const CORE=["./","./index.html","./manifest.webmanifest","./chap.js","./exos.js?v=63","./engine.js","./aide.js?v=63","./devoir.js?v=63","./vis.js?v=63","./bac.js?v=63","./qb_2as.js","./qb_3as.js","./qb_4as.js","./qb_5e.js","./qb_6e.js","./qb_7d.js","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
+const V="qcm-bowba-v64";
+const CORE=["./","./index.html","./manifest.webmanifest","./chap.js","./exos.js?v=64","./engine.js","./aide.js?v=64","./devoir.js?v=64","./vis.js?v=64","./bac.js?v=64","./qb_2as.js","./qb_3as.js","./qb_4as.js","./qb_5e.js","./qb_6e.js","./qb_7d.js","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
-self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="rep-data"&&k!=="qcm-vid").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
+self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="rep-data"&&k!=="qcm-vid"&&k!=="qcm-cours").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
   const u=new URL(e.request.url);
   if(e.request.method!=="GET"||u.origin!==location.origin)return;
@@ -10,7 +10,9 @@ self.addEventListener("fetch",e=>{
   if(u.pathname.endsWith(".mp4")||u.pathname.endsWith(".pdf"))return;
   // réseau d'abord pour la page (mises à jour), cache d'abord pour le reste
   if(e.request.mode==="navigate"){const page=u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");e.respondWith((page?fetch(e.request.url,{cache:"no-cache"}):fetch(e.request)).then(r=>{if(page&&r.ok){const c=r.clone();caches.open(V).then(x=>x.put("./index.html",c))}return r}).catch(()=>caches.match("./index.html")));return}
-  e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(V).then(x=>x.put(e.request,c))}return r})));
+  // cours : gardés sur le téléphone d'une version à l'autre
+  const N=/\/rs\/\w+\/k\d\d\.webp$/.test(u.pathname)?"qcm-cours":V;
+  e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(N).then(x=>x.put(e.request,c))}return r})));
 });
 
 /* Réponses aux questions : vérification en arrière-plan (application installée, Android/Chrome) */
