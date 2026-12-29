@@ -189,6 +189,15 @@ chap([
 chap([
 ["Un solide soumis à deux forces est en équilibre si :","les forces sont opposées (même droite, même intensité, sens contraires)","les forces sont de même sens","les forces sont perpendiculaires","une force est nulle"],
 ["Un solide soumis à trois forces non parallèles est en équilibre si :","les forces sont concourantes et leur somme vectorielle est nulle","les forces sont parallèles","deux forces sont nulles","les forces ont la même intensité"],
+["Un solide est immobile sur un plan incliné avec frottement, sans fil. La réaction totale du plan est :","verticale, vers le haut, opposée au poids","perpendiculaire au plan","parallèle au plan","nulle"],
+["Sans frottement, la réaction d'un plan incliné est :","perpendiculaire au plan","verticale","horizontale","parallèle au plan"],
+["Un solide posé seul sur un plan incliné sans frottement :","glisse : il n'est pas en équilibre","reste en équilibre","monte le long du plan","n'a plus de poids"],
+["Un solide immobile sur un plan incliné avec frottement tend à descendre. La force de frottement est :","parallèle au plan, vers le haut","parallèle au plan, vers le bas","verticale","perpendiculaire au plan"],
+["Un solide immobile sur un plan incliné avec frottement, sans fil, vérifie :","f = P sin α","f = P cos α","f = P","f = 0"],
+["Un fil fait monter un solide sur un plan incliné rugueux. Au moment où il commence à monter :","T = P sin α + f","T = P sin α − f","T = P cos α","T = f"],
+["Un solide est suspendu à un fil et plongé dans l'eau. La tension du fil est :","T = P − F_A","T = P + F_A","T = F_A","T = P"],
+["Un ballon plein d'air est retenu au fond de l'eau par un fil. La tension du fil est :","T = F_A − P","T = P − F_A","T = P + F_A","T = 0"],
+["Un solide est dans l'eau, sur un plan incliné sans frottement, retenu par un fil. La tension est :","T = (P − F_A) sin α","T = P sin α","T = (P − F_A) cos α","T = F_A sin α"],
 ["Le moment d'une force par rapport à un axe vaut :","M = F × d","M = F / d","M = d / F","M = F + d"],
 ["Dans M = F × d, d est :","la distance de l'axe à la droite d'action de la force","la longueur du solide","le déplacement","le diamètre"],
 ["L'unité du moment d'une force est :","N·m","N","J/s","kg·m"],
@@ -206,7 +215,9 @@ chap([
 ()=>{const F=ri(1,50),d=ri(0.05,1,0.05);return N(`Moment d'un couple de deux forces de ${F} N dont les droites d'action sont distantes de ${fx(d)} m :`,F*d,"N·m",[2*F*d,F/d,F*d/2])},
 ()=>{const P=ri(10,100,5),a=ri(10,60,5);const T=P/Math.cos(a*Math.PI/180);return N(`Un objet de poids ${P} N est maintenu sur un plan incliné de ${a}° sans frottement par un fil parallèle au plan. Tension du fil (T = P sin α) :`,P*Math.sin(a*Math.PI/180),"N",[P*Math.cos(a*Math.PI/180),P,T])},
 ()=>{const P=ri(10,100,5),a=ri(10,60,5);return N(`Même situation : objet de poids ${P} N sur un plan incliné de ${a}° sans frottement. Réaction du plan (R = P cos α) :`,P*Math.cos(a*Math.PI/180),"N",[P*Math.sin(a*Math.PI/180),P,P/Math.cos(a*Math.PI/180)])},
-()=>{const m=ri(1,20),L=ri(0.5,4,0.5);return N(`Une tige homogène de ${m} kg et de ${fx(L)} m pivote autour d'une extrémité, horizontale (g = 10 N/kg). Moment de son poids :`,m*10*L/2,"N·m",[m*10*L,m*L/2,m*10/L])}
+()=>{const m=ri(1,20),L=ri(0.5,4,0.5);return N(`Une tige homogène de ${m} kg et de ${fx(L)} m pivote autour d'une extrémité, horizontale (g = 10 N/kg). Moment de son poids :`,m*10*L/2,"N·m",[m*10*L,m*L/2,m*10/L])},
+()=>{const P=ri(10,100,5),a=ri(10,35,5);return N(`Un solide de poids ${P} N est immobile, sans fil, sur un plan incliné de ${a}° avec frottement. Force de frottement :`,P*Math.sin(a*Math.PI/180),"N",[P*Math.cos(a*Math.PI/180),P,P*Math.tan(a*Math.PI/180)])},
+()=>{const V=ri(100,900,100),P=V/100+ri(1,30);return N(`Un solide de poids ${P} N et de volume ${V} cm³ est suspendu à un fil et plongé entièrement dans l'eau (g = 10 N/kg). Tension du fil :`,P-V/100,"N",[P,P+V/100,V/100])}
 ]),
 // 9 Interaction électrique
 chap([

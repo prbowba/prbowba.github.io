@@ -4,6 +4,15 @@ Q["4as"] = [
 // 1 Les matériaux
 chap([
 ["Un matériau est :","une substance utilisée pour fabriquer des objets, machines, bâtiments","uniquement un métal","un gaz","une énergie"],
+["Les trois familles de matériaux sont :","métalliques, organiques et céramiques","solides, liquides et gazeux","durs, mous et fragiles","lourds, légers et moyens"],
+["Le bois et le coton sont des matériaux :","organiques naturels","organiques synthétiques","céramiques","métalliques"],
+["Un matériau organique contient toujours :","du carbone","du fer","de l'argile","du cuivre"],
+["La fabrication d'une céramique à partir d'une poudre chauffée s'appelle :","le frittage","la distillation","la rouille","l'aimantation"],
+["Les bouteilles de boissons gazeuses sont fabriquées en :","PET","PA (nylon)","bronze","terre cuite"],
+["Le sigle PVC désigne :","le polychlorure de vinyle","le polypropylène","le polystyrène","le polycarbonate"],
+["Le zamak est un alliage :","d'aluminium et de zinc","de cuivre et d'étain","de fer et de carbone","de fer et de chrome"],
+["Une tuile en terre cuite est un matériau :","céramique","métallique","organique","plastique"],
+["La couche verte qui se forme sur le cuivre s'appelle :","le vert-de-gris","la rouille","l'alumine","la fonte"],
 ["L'acier est un alliage de :","fer et carbone","cuivre et zinc","cuivre et étain","aluminium et zinc"],
 ["Le laiton est un alliage de :","cuivre et zinc","fer et carbone","cuivre et étain","fer et chrome"],
 ["Le bronze est un alliage de :","cuivre et étain","cuivre et zinc","fer et carbone","aluminium et zinc"],
@@ -156,6 +165,10 @@ chap([
 ["Le point d'application de la tension d'un fil est :","le point d'attache du fil sur le solide","le centre de la Terre","le centre de gravité","le sol"],
 ["L'unité de la constante de raideur k est :","N/m","N","m","kg"],
 ["Un solide qui flotte à la surface de l'eau est soumis à son poids et :","à la poussée de l'eau","à aucune autre force","à la tension d'un fil","à la force magnétique"],
+["La force exercée par l'eau sur un solide s'appelle :","la poussée d'Archimède","la tension du fil","le poids","la raideur"],
+["Un solide flotte sur l'eau. La poussée d'Archimède est :","égale au poids en valeur","plus petite que le poids","deux fois plus grande que le poids","nulle"],
+["Un solide coule dans l'eau si sa masse volumique est :","plus grande que celle de l'eau","plus petite que celle de l'eau","égale à zéro","égale à celle de l'air"],
+["Un solide reste immobile entre deux eaux si sa masse volumique est :","égale à celle de l'eau","plus grande que celle de l'eau","plus petite que celle de l'eau","nulle"],
 ["Si deux forces appliquées à un solide immobile ne sont pas opposées, le solide :","ne reste pas en équilibre","reste en équilibre","disparaît","se déforme toujours"]
 ],[
 ()=>{const m=ri(0.05,20,0.05);return N(`Un solide de ${fx(m)} kg est posé sur une table horizontale (g = 10 N/kg). Intensité de la réaction de la table :`,10*m,"N",[m,m/10,20*m])},
@@ -166,6 +179,7 @@ chap([
 ()=>{const l0=ri(10,30),k=ri(10,100,10),m=ri(50,500,50);return N(`Ressort de longueur à vide ${l0} cm et de raideur ${k} N/m ; on suspend ${m} g (g = 10 N/kg). Longueur finale :`,l0+m/1000*10/k*100,"cm",[l0,m/1000*10/k*100,l0+m/k])},
 ()=>{const P=ri(1,100),e=pick([1,2,5,10]);return N(`Le poids d'un solide vaut ${P} N. À l'échelle 1 cm ↔ ${e} N, longueur du vecteur représentant la réaction du support :`,P/e,"cm",[P*e,e/P,P/(2*e)])},
 ()=>{const V=ri(10,500,10),r=ri(200,900,50);return N(`Un solide de ${V} cm³ et de masse volumique ${r} kg/m³ flotte sur l'eau (g = 10 N/kg). Intensité de la poussée de l'eau :`,r*V*1e-6*10,"N",[r*V*10,1000*V*1e-6*10,r*V*1e-6])}
+
 ]),
 // 7 Résistance électrique
 chap([
