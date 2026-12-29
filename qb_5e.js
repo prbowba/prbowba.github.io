@@ -52,7 +52,7 @@ chap([
 ["Le tableau de classification périodique compte :","7 lignes et 18 colonnes","18 lignes et 7 colonnes","8 lignes et 8 colonnes","10 lignes et 10 colonnes"],
 ["Le chlore (Z = 17) a pour structure électronique :","K² L⁸ M⁷","K² L⁷","K² L⁸ M⁸","K⁸ L⁸ M¹"]
 ],[
-()=>{const Z=ri(1,20),A=Z+ri(Z>1?Z-2:0,Z+4);return N(`Un atome a Z = ${Z} et A = ${A}. Nombre de neutrons :`,A-Z,"",[A,Z,A+Z])},
+()=>{const Z=ri(1,20),A=Z+(Z===1?ri(0,2):ri(Z,Z+2));return N(`Un atome a Z = ${Z} et A = ${A}. Nombre de neutrons :`,A-Z,"",[A,Z,A+Z])},
 ()=>{const Z=ri(1,20);return N(`Un atome neutre a Z = ${Z}. Nombre d'électrons :`,Z,"",[2*Z,Z+1,Z-1])},
 ()=>{const Z=ri(1,30);return N(`Charge du noyau d'un atome de numéro atomique Z = ${Z} (e = 1,6 × 10⁻¹⁹ C) :`,Z*1.6e-19,"C",[1.6e-19,Z*1.6e-18,1.6e-19/Z])},
 ()=>{const Z=ri(1,18);const s=[];let r=Z;for(const c of [2,8,8]){const k=Math.min(c,r);if(k>0)s.push(k);r-=k;}const L=["K","L","M"];const f=a=>a.map((x,i)=>L[i]+"<sup>"+x+"</sup>").join(" ");const n=s.length-1;const w1=s.slice();w1[n]++;const w2=s.slice();if(w2[n]>1)w2[n]--;else w2[n]+=2;const w3=s.slice();w3[0]++;if(n>0){if(w3[n]>1)w3[n]--;else w3[n]+=1}return T(`Structure électronique de l'atome de Z = ${Z} :`,f(s),[f(w1),f(w2),f(w3),f(s.slice(0,n).concat([s[n]+3]))])},

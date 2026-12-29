@@ -26,7 +26,7 @@ chap([
 ()=>{const n=ri(1,8),q=ri(0.1,5,0.1);return N(`Combustion complète de ${fx(q)} mol de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub>. Quantité d'eau formée :`,(n+1)*q,"mol",[n*q,(2*n+2)*q,q])},
 ()=>{const n=ri(1,8),q=ri(0.1,5,0.1);return N(`Combustion complète de ${fx(q)} mol de C${n>1?"<sub>"+n+"</sub>":""}H<sub>${2*n+2}</sub>. Quantité de O₂ consommée :`,(3*n+1)/2*q,"mol",[(3*n+1)*q,n*q,(n+1)*q])},
 ()=>{const pc=ri(75,92,0.5),M=ri(30,120,2);return N(`Un hydrocarbure contient ${fx(pc)} % de carbone en masse ; sa masse molaire est ${M} g/mol. Masse de carbone dans une mole :`,pc*M/100,"g",[pc,M-pc*M/100,pc*M/1200])},
-()=>{const x=ri(1,8),y=2*x+pick([2,0,-2]);if(y<2)return N("Masse molaire de C₂H₆ :",30,"g/mol",[26,28,32]);const M=12*x+y;return N(`Un hydrocarbure CₓHᵧ a ${fx(100*12*x/M,3)} % de carbone et une masse molaire de ${M} g/mol. Nombre x d'atomes de carbone :`,x,"",[x+1,y,M/12])}
+()=>{const x=ri(1,8),y=2*x+(x===1?2:pick([2,0,-2]));if(y<2)return N("Masse molaire de C₂H₆ :",30,"g/mol",[26,28,32]);const M=12*x+y;return N(`Un hydrocarbure CₓHᵧ a ${fx(100*12*x/M,3)} % de carbone et une masse molaire de ${M} g/mol. Nombre x d'atomes de carbone :`,x,"",[x+1,y,M/12])}
 ]),
 // 2 Alcanes
 chap([
@@ -341,7 +341,7 @@ chap([
 ()=>{const Q=ri(1000,500000,1000),m=ri(0.5,5,0.5);return N(`Une masse de ${fx(m)} kg d'eau reçoit ${fx(Q)} J (c = 4 180 J·kg⁻¹·K⁻¹). Élévation de température :`,Q/(m*4180),"°C",[Q/4180,Q*m/4180,Q/m])},
 ()=>{const P=ri(500,3000,100),m=ri(0.5,3,0.5),d=ri(20,80,5);return N(`Une bouilloire de ${P} W chauffe ${fx(m)} kg d'eau de ${d} °C (pertes négligées, c = 4 180). Durée du chauffage :`,m*4180*d/P,"s",[P/(m*4180*d),m*4180*d,m*4180*d/P/60])},
 ()=>{const t=ri(-50,150);return N(`Convertir ${t} °C en kelvins :`,t+273,"K",[t-273,273-t,t])},
-()=>{const m=ri(0.1,2,0.1),c=pick([450,900,385]),t1=ri(100,300,10),me=ri(0.2,2,0.1),te=ri(10,25);const tf=(m*c*t1+me*4180*te)/(m*c+me*4180);return N(`Un bloc de ${fx(m)} kg (c = ${c}) à ${t1} °C est plongé dans ${fx(me)} kg d'eau à ${te} °C. Température d'équilibre :`,tf,"°C",[(t1+te)/2,(m*t1+me*te)/(m+me),te+(t1-te)*m/me])}
+()=>{const m=ri(0.1,2,0.1),c=pick([450,900,385]),t1=ri(80,150,10),me=ri(0.5,2,0.1),te=ri(10,25);const tf=(m*c*t1+me*4180*te)/(m*c+me*4180);return N(`Un bloc de ${fx(m)} kg (c = ${c}) à ${t1} °C est plongé dans ${fx(me)} kg d'eau à ${te} °C. Température d'équilibre :`,tf,"°C",[(t1+te)/2,(m*t1+me*te)/(m+me),te+(t1-te)*m/me])}
 ]),
 // 12 Champ magnétique
 chap([

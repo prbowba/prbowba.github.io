@@ -1,6 +1,6 @@
 // Service worker : l'application fonctionne aussi sans connexion après la première visite.
-const V="qcm-bowba-v98";
-const CORE=["./","./index.html","./manifest.webmanifest","./chap.js?v=98","./exos.js?v=98","./engine.js?v=98","./aide.js?v=98","./devoir.js?v=98","./vis.js?v=98","./bac.js?v=98","./qb_2as.js?v=98","./qb_3as.js?v=98","./qb_4as.js?v=98","./qb_5e.js?v=98","./qb_6e.js?v=98","./qb_7d.js?v=98","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
+const V="qcm-bowba-v99";
+const CORE=["./","./index.html","./manifest.webmanifest","./chap.js?v=99","./exos.js?v=99","./engine.js?v=99","./aide.js?v=99","./devoir.js?v=99","./vis.js?v=99","./bac.js?v=99","./qb_2as.js?v=99","./qb_3as.js?v=99","./qb_4as.js?v=99","./qb_5e.js?v=99","./qb_6e.js?v=99","./qb_7d.js?v=99","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="rep-data"&&k!=="qcm-vid"&&k!=="qcm-cours").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{

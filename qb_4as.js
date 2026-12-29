@@ -40,11 +40,11 @@ chap([
 ()=>{const M=pick(MET),V=ri(1,500);return N(`Masse d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de volume ${V} cm³ :`,M[1]*V,"g",[V/M[1],M[1]+V,M[1]*V/10])},
 ()=>{const M=pick(MET),m=ri(10,2000,10);return N(`Volume d'un objet en ${M[0]} (ρ = ${fx(M[1])} g/cm³) de masse ${m} g :`,m/M[1],"cm³",[m*M[1],M[1]/m,m-M[1]])},
 ()=>{const a=ri(2,20),b=ri(2,10),c=ri(1,5),M=pick(MET);return N(`Un lingot en ${M[0]} (ρ = ${fx(M[1])} g/cm³) mesure ${a} cm × ${b} cm × ${c} cm. Sa masse :`,M[1]*a*b*c,"g",[a*b*c,M[1]*(a+b+c),M[1]*a*b])},
-()=>{const m=ri(100,5000,50),p=ri(1,6,0.5);return N(`Une pièce de fonte de ${m} g contient ${fx(p)} % de carbone. Masse de carbone :`,m*p/100,"g",[m/p,m*p,m-m*p/100])},
+()=>{const m=ri(100,5000,50),p=ri(2,6,0.5);return N(`Une pièce de fonte de ${m} g contient ${fx(p)} % de carbone. Masse de carbone :`,m*p/100,"g",[m/p,m*p,m-m*p/100])},
 ()=>{const m=ri(100,2000,50),p=ri(55,90,5);return N(`Un laiton de ${m} g contient ${p} % de cuivre. Masse de zinc :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)])},
-()=>{const mc=ri(50,800,10),me=ri(10,200,5);return N(`On fond ${mc} g de cuivre avec ${me} g d'étain pour faire du bronze. Pourcentage de cuivre dans l'alliage :`,100*mc/(mc+me),"%",[100*me/(mc+me),100*mc/me,mc/(mc+me)])},
+()=>{const mc=ri(200,900,10),me=ri(20,60,5);return N(`On fond ${mc} g de cuivre avec ${me} g d'étain pour faire du bronze. Pourcentage de cuivre dans l'alliage :`,100*mc/(mc+me),"%",[100*me/(mc+me),100*mc/me,mc/(mc+me)])},
 ()=>{const m=ri(20,500,10),p=ri(10,90,5);return N(`Un bijou de ${m} g contient ${p} % d'or, le reste est du cuivre. Masse de cuivre :`,m*(100-p)/100,"g",[m*p/100,m,m*(100-p)])},
-()=>{const a=ri(50,900,10),c=ri(1,5,0.5);return N(`Un acier inoxydable de ${a} g contient ${fx(c*4)} % de chrome. Masse de chrome :`,a*c*4/100,"g",[a-a*c*4/100,a*c*4,a/(c*4)])}
+()=>{const a=ri(50,900,10),c=ri(3,5,0.5);return N(`Un acier inoxydable de ${a} g contient ${fx(c*4)} % de chrome. Masse de chrome :`,a*c*4/100,"g",[a-a*c*4/100,a*c*4,a/(c*4)])}
 ]),
 // 2 Réactions chimiques
 chap([

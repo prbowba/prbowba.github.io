@@ -19,7 +19,7 @@ chap([
 ["La formule de la molécule d'eau est :","H₂O","HO₂","H₂O₂","OH"],
 ["La formule du dioxyde de carbone est :","CO₂","CO","C₂O","O₂C₂"],
 ["La combustion du butane produit :","du dioxyde de carbone et de l'eau","seulement de l'eau","du dihydrogène","du soufre"],
-["La combustion de la laine de fer produit :","de l'oxyde de fer Fe₂O₃","du dioxyde de carbone","de l'eau","du sulfate de cuivre"],
+["La combustion de la laine de fer produit :","de l'oxyde de fer","du dioxyde de carbone","de l'eau","du sulfate de cuivre"],
 ["La combustion du soufre produit un gaz toxique :","le dioxyde de soufre SO₂","le dioxygène","la vapeur d'eau","le diazote"],
 ["Une équation chimique est équilibrée quand :","chaque type d'atome est en même nombre des deux côtés","les molécules sont en même nombre","les masses sont différentes","il y a autant de réactifs que de produits"],
 ["Équilibrer : 4 Fe + … O₂ → 2 Fe₂O₃. Le coefficient de O₂ est :","3","2","4","6"],
@@ -48,7 +48,7 @@ chap([
 ()=>{const m=ri(29,580,29);return N(`Quelle quantité de matière contient ${m} g de butane C₄H₁₀ (M(C) = 12 ; M(H) = 1 g/mol) ?`,m/58,"mol",[m*58,m/13,m/48])},
 ()=>{const n=ri(0.5,20,0.5);return N(`Combustion du carbone : C + O₂ → CO₂. On brûle ${fx(n)} mol de carbone. Quantité de dioxygène consommée :`,n,"mol",[2*n,n/2,n+1])},
 ()=>{const n=ri(1,20,1);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${n} mol de butane. Quantité d'eau formée :`,5*n,"mol",[10*n,2*n,n])},
-()=>{const n=ri(2,40,2);return N(`4 Fe + 3 O₂ → 2 Fe₂O₃. On brûle ${n} mol de fer. Quantité de dioxygène nécessaire :`,n*3/4,"mol",[3*n,n/2,n*4/3])},
+()=>{const n=ri(2,40,2);return N(`4 Fe + 3 O₂ → 2 Fe₂O₃. ${n} mol de fer s'oxydent entièrement. Quantité de dioxygène nécessaire :`,n*3/4,"mol",[3*n,n/2,n*4/3])},
 ()=>{const n=ri(1,20,1);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${n} mol de butane. Quantité de CO₂ formée :`,4*n,"mol",[8*n,2*n,n])},
 ()=>{const k=ri(1,40);return N(`4 Fe + 3 O₂ → 2 Fe₂O₃. ${fx(k*5.6)} g de fer réagissent avec ${fx(k*2.4)} g de dioxygène. Masse d'oxyde de fer formée :`,k*8,"g",[k*3.2,k*5.6,k*16])},
 ()=>{const m=ri(3,120,3);return N(`C + O₂ → CO₂. On brûle ${m} g de carbone (M(C) = 12 g/mol). Masse de CO₂ formée (M(CO₂) = 44 g/mol) :`,m*44/12,"g",[m,m*12/44,m+32])}
@@ -80,7 +80,7 @@ chap([
 ()=>{const C1=ri(10,200,5),V1=ri(5,50,5),V2=pick([100,200,250,500]);return N(`On prélève ${V1} mL d'une solution à ${C1} g/L et on complète à ${V2} mL avec de l'eau. Nouvelle concentration :`,C1*V1/V2,"g/L",[C1*V2/V1,C1,C1/V1])},
 ()=>{const C1=ri(20,200,10),C2=ri(1,19),V2=pick([100,200,250,500,1000]);return N(`On veut préparer ${V2} mL de solution à ${C2} g/L à partir d'une solution mère à ${C1} g/L. Volume de solution mère à prélever :`,C2*V2/C1,"mL",[C1*V2/C2,C1*C2/V2,V2/C1])},
 ()=>{const k=pick([2,4,5,10,20,25,50]),C1=ri(10,200,10);return N(`On dilue ${k} fois une solution à ${C1} g/L. Concentration de la solution fille :`,C1/k,"g/L",[C1*k,C1-k,C1])},
-()=>{const s=ri(200,400,10),V=ri(0.1,2,0.1);return N(`La solubilité du sel est ${s} g/L. Masse maximale de sel dissoute dans ${fx(V)} L d'eau :`,s*V,"g",[s/V,V/s,s])},
+()=>{const s=ri(200,400,10),V=ri(0.1,2,0.1);return N(`La solubilité du sel est ${s} g/L. Masse maximale de sel dissous dans ${fx(V)} L de solution :`,s*V,"g",[s/V,V/s,s])},
 ()=>{const n=ri(0.01,2,0.01),V=ri(0.1,2,0.1);return N(`On dissout ${fx(n)} mol de soluté dans ${fx(V)} L de solution. Concentration molaire :`,n/V,"mol/L",[n*V,V/n,n])},
 ()=>{const C=ri(10,100,5),V=ri(10,500,10);return N(`Une solution contient ${C} g/L. Quelle masse de soluté dans ${V} mL ?`,C*V/1000,"g",[C*V,C/V,V/C])}
 ]),
@@ -229,7 +229,7 @@ chap([
 ()=>{const a=ri(1,6),r=pick([2.7,7.8,8.9,0.7]);return N(`Un cube d'arête ${a} cm est en un matériau de masse volumique ${fx(r)} g/cm³. Sa masse :`,r*a**3,"g",[r*a*a,a**3/r,r*3*a])},
 ()=>{const V=ri(0.1,50,0.1);return N(`Convertir ${fx(V)} L en cm³ :`,V*1000,"cm³",[V*100,V/1000,V*10])},
 ()=>{const V=ri(1,900);return N(`Convertir ${V} cm³ en L :`,V/1000,"L",[V/100,V*1000,V/10])},
-()=>{const r=pick([0.6,0.7,0.8,0.9,1.2,2.7,7.8,11.3]);return T(`Un objet a une masse volumique de ${fx(r)} g/cm³. Placé dans l'eau (1 g/cm³), il :`,r<1?"flotte":"coule",r<1?["coule","reste au milieu","s'évapore"]:["flotte","reste à la surface","se dissout"])}
+()=>{const r=pick([0.6,0.7,0.8,0.9,1.2,2.7,7.8,11.3]);return T(`Un objet plein a une masse volumique de ${fx(r)} g/cm³. On le lâche dans l'eau (1 g/cm³). Il :`,r<1?"flotte":"coule",r<1?["coule","reste immobile au milieu de l'eau","s'évapore"]:["flotte","reste immobile au milieu de l'eau","s'évapore"])}
 ]),
 // 7 Poids et gravitation
 chap([

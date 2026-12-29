@@ -128,7 +128,7 @@ chap([
 ["Avant de secourir une personne électrisée, il faut :","couper le courant","la toucher directement","verser de l'eau","appeler sans rien faire"],
 ["Les mains mouillées rendent le corps :","plus conducteur, donc plus en danger","isolant","sans danger","plus lourd"],
 ["Les isolateurs des pylônes sont en :","verre ou porcelaine","cuivre","aluminium","fer"],
-["Une pile de 4,5 V est :","sans danger pour l'homme","mortelle","aussi dangereuse que le secteur","interdite"],
+["Toucher avec les doigts secs les deux bornes d'une pile de 4,5 V :","n'est pas dangereux, car sa tension est très faible","est mortel","est aussi dangereux que toucher le secteur (220 V)","donne une forte secousse"],
 ["Pour tester un matériau, on le place dans un circuit avec une lampe : si la lampe brille, le matériau est :","conducteur","isolant","un générateur","grillé"],
 ["Le bois sec est :","isolant","conducteur","un métal","un générateur"],
 ["Un isolant placé dans la boucle d'un circuit agit comme :","un interrupteur ouvert","un interrupteur fermé","une deuxième pile","un fil de cuivre"]
@@ -136,7 +136,7 @@ chap([
 ()=>{const d=ri(1,4,0.5),e=ri(0.5,2,0.5);return N(`Un fil de cuivre de diamètre ${fx(d)} mm est entouré d'une gaine de plastique d'épaisseur ${fx(e)} mm. Quel est le diamètre extérieur ?`,d+2*e,"mm",[d+e,d*e,2*d+e])},
 ()=>{const n=ri(10,60),l=ri(5,30);return N(`Une guirlande compte ${n} lampes en série, séparées par ${l} cm de fil. Quelle longueur de fil entre la première et la dernière lampe ?`,(n-1)*l,"cm",[n*l,(n+1)*l,n+l])},
 ()=>{const t=ri(10,30),r=pick([2,3,4]);return N(`La tige d'un tournevis mesure ${t} cm et le manche est ${r} fois plus court. Quelle est la longueur totale ?`,t+t/r,"cm",[t*r,t+r,t-t/r])},
-()=>{const h=ri(15,60,5);return N(`On recommande de rester à une distance au moins égale à la hauteur d'un pylône électrique de ${h} m. Distance minimale :`,h,"m",[h/2,2*h,h+10])},
+()=>{const x=pick([["une pile ronde de 1,5 V",0],["une pile plate de 4,5 V",0],["une prise de courant de 220 V",1],["un câble tombé d'un pylône électrique",1],["un fil dénudé relié au secteur (220 V)",1]]);return T(`Une personne touche ${x[0]}. Que risque-t-elle ?`,x[1]?"une électrocution : c'est mortel":"rien de grave : la tension est très faible",[x[1]?"rien de grave : la tension est très faible":"une électrocution : c'est mortel","une aimantation","une évaporation"])},
 ()=>{const m=pick(["une clé en fer","une règle en plastique","une pièce de monnaie","une gomme","un clou","un verre","une feuille d'aluminium","un bâton de bois sec","une mine de crayon","un élastique en caoutchouc"]);const c=["une clé en fer","une pièce de monnaie","un clou","une feuille d'aluminium","une mine de crayon"].includes(m);return T(`On place ${m} entre les pinces d'un circuit test (pile + lampe). La lampe :`,c?"brille : l'objet est conducteur":"ne brille pas : l'objet est isolant",c?["ne brille pas : l'objet est isolant","grille","brille : l'objet est isolant"]:["brille : l'objet est conducteur","grille","ne brille pas : l'objet est conducteur"])}
 ]),
 // 5 Série et dérivation
