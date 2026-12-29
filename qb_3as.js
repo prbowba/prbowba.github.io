@@ -12,19 +12,24 @@ chap([
 ["Une combustion incomplète (manque de dioxygène) produit un gaz mortel :","le monoxyde de carbone CO","le dioxyde de carbone CO₂","la vapeur d'eau","le diazote"],
 ["Le combustible est :","le corps qui brûle","le dioxygène","la flamme","le produit"],
 ["Le comburant de la plupart des combustions est :","le dioxygène","le carbone","le butane","l'eau"],
-["Lequel est un corps pur simple ?","O₂","H₂O","CO₂","CH₄"],
+["Lequel est un corps pur simple ?","O₂","H₂O","CO₂","C₄H₁₀"],
 ["Lequel est un corps pur composé ?","CO₂","O₂","H₂","Fe"],
 ["La formule de la molécule d'eau est :","H₂O","HO₂","H₂O₂","OH"],
 ["La formule du dioxyde de carbone est :","CO₂","CO","C₂O","O₂C₂"],
 ["La combustion du butane produit :","du dioxyde de carbone et de l'eau","seulement de l'eau","du dihydrogène","du soufre"],
-["La combustion du soufre produit :","du dioxyde de soufre SO₂","du dioxyde de carbone","de l'eau","du sulfate de cuivre"],
+["La combustion de la laine de fer produit :","de l'oxyde de fer Fe₂O₃","du dioxyde de carbone","de l'eau","du sulfate de cuivre"],
+["La combustion du soufre produit un gaz toxique :","le dioxyde de soufre SO₂","le dioxygène","la vapeur d'eau","le diazote"],
 ["Une équation chimique est équilibrée quand :","chaque type d'atome est en même nombre des deux côtés","les molécules sont en même nombre","les masses sont différentes","il y a autant de réactifs que de produits"],
-["Équilibrer : CH₄ + … O₂ → CO₂ + 2 H₂O. Le coefficient de O₂ est :","2","1","3","4"],
+["Équilibrer : 4 Fe + … O₂ → 2 Fe₂O₃. Le coefficient de O₂ est :","3","2","4","6"],
 ["Le symbole de l'atome d'oxygène est :","O","Ox","Og","Oy"],
 ["Une transformation physique est une transformation où :","aucun corps nouveau ne se forme","des corps nouveaux se forment","la masse disparaît","il y a toujours du feu"],
 ["L'atome est :","le plus petit grain de matière","un groupe de molécules","un mélange","un liquide"],
 ["Une molécule est :","un groupe d'atomes liés","un seul électron","un mélange de poudres","un récipient"],
 ["Le symbole du sodium est :","Na","So","S","N"],
+["Une molécule simple est faite :","d'une seule sorte d'atomes","de plusieurs sortes d'atomes","d'un seul atome de chaque sorte","de deux molécules"],
+["Laquelle est une molécule complexe ?","C₄H₁₀","O₂","H₂","N₂"],
+["Pendant une réaction chimique, ce qui ne se conserve pas est :","les molécules","la nature des atomes","le nombre d'atomes","la masse totale"],
+["Une flamme de butane jaune qui fait de la fumée noire montre que la combustion est :","incomplète, car l'air manque","complète","impossible","sans dioxygène"],
 ["Dans une combustion, le corps qui brûle s'appelle :","le combustible","le comburant","le produit","le solvant"],
 ["Une combustion est :","une réaction chimique avec le dioxygène, qui dégage de la chaleur","un changement d'état","une dissolution","un mélange de deux liquides"],
 ["La flamme d'une combustion complète du butane est :","bleue","jaune et fumante","noire","verte"],
@@ -35,12 +40,12 @@ chap([
 ()=>{const m=ri(1,96);return N(`Quelle quantité de matière contient ${m} g de carbone (M(C) = 12 g/mol) ?`,m/12,"mol",[m*12,12/m,m/24])},
 ()=>{const n=ri(0.1,10,0.1);return N(`Quelle est la masse de ${fx(n)} mol de dioxygène O₂ (M(O) = 16 g/mol) ?`,32*n,"g",[16*n,n/32,32/n])},
 ()=>{const n=ri(0.1,10,0.1);return N(`Quelle est la masse de ${fx(n)} mol d'eau H₂O (M(H) = 1 ; M(O) = 16 g/mol) ?`,18*n,"g",[17*n,n/18,16*n])},
-()=>{const m=ri(4,200,4);return N(`Quelle quantité de matière contient ${m} g de méthane CH₄ (M(C) = 12 ; M(H) = 1 g/mol) ?`,m/16,"mol",[m*16,m/13,m/12])},
+()=>{const m=ri(29,580,29);return N(`Quelle quantité de matière contient ${m} g de butane C₄H₁₀ (M(C) = 12 ; M(H) = 1 g/mol) ?`,m/58,"mol",[m*58,m/13,m/48])},
 ()=>{const n=ri(0.5,20,0.5);return N(`Combustion du carbone : C + O₂ → CO₂. On brûle ${fx(n)} mol de carbone. Quantité de dioxygène consommée :`,n,"mol",[2*n,n/2,n+1])},
-()=>{const n=ri(0.5,20,0.5);return N(`CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle ${fx(n)} mol de méthane. Quantité d'eau formée :`,2*n,"mol",[n,n/2,4*n])},
-()=>{const n=ri(0.5,20,0.5);return N(`CH₄ + 2 O₂ → CO₂ + 2 H₂O. On brûle ${fx(n)} mol de méthane. Quantité de dioxygène nécessaire :`,2*n,"mol",[n,n/2,3*n])},
+()=>{const n=ri(1,20,1);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${n} mol de butane. Quantité d'eau formée :`,5*n,"mol",[10*n,2*n,n])},
+()=>{const n=ri(2,40,2);return N(`4 Fe + 3 O₂ → 2 Fe₂O₃. On brûle ${n} mol de fer. Quantité de dioxygène nécessaire :`,n*3/4,"mol",[3*n,n/2,n*4/3])},
 ()=>{const n=ri(1,20,1);return N(`2 C₄H₁₀ + 13 O₂ → 8 CO₂ + 10 H₂O. On brûle ${n} mol de butane. Quantité de CO₂ formée :`,4*n,"mol",[8*n,2*n,n])},
-()=>{const m=ri(1,64);return N(`S + O₂ → SO₂. On brûle ${m} g de soufre (M(S) = 32 g/mol). Quantité de soufre :`,m/32,"mol",[m*32,m/16,32/m])},
+()=>{const k=ri(1,40);return N(`4 Fe + 3 O₂ → 2 Fe₂O₃. ${fx(k*5.6)} g de fer réagissent avec ${fx(k*2.4)} g de dioxygène. Masse d'oxyde de fer formée :`,k*8,"g",[k*3.2,k*5.6,k*16])},
 ()=>{const m=ri(3,120,3);return N(`C + O₂ → CO₂. On brûle ${m} g de carbone (M(C) = 12 g/mol). Masse de CO₂ formée (M(CO₂) = 44 g/mol) :`,m*44/12,"g",[m,m*12/44,m+32])}
 ]),
 // 2 Solutions aqueuses
@@ -50,15 +55,19 @@ chap([
 ["La concentration massique s'exprime en :","g/L","g","L","mol"],
 ["La concentration massique se calcule par :","C_m = m / V","C_m = m × V","C_m = V / m","C_m = m + V"],
 ["Une solution saturée est une solution qui :","ne peut plus dissoudre de soluté","ne contient pas de soluté","est très diluée","est un corps pur"],
-["La solubilité d'un soluté est :","la masse maximale dissoute dans un litre de solvant","le volume de la solution","la masse de la solution","la température d'ébullition"],
+["La solubilité d'un soluté est :","la masse maximale dissoute dans un litre de solution","le volume de la solution","la masse de la solution","la température d'ébullition"],
 ["Diluer une solution consiste à :","ajouter du solvant","ajouter du soluté","évaporer le solvant","filtrer la solution"],
 ["Au cours d'une dilution, la masse de soluté :","se conserve","augmente","diminue","devient nulle"],
 ["Pour préparer précisément 100 mL de solution, on utilise :","une fiole jaugée de 100 mL","un bécher","une éprouvette de 10 mL","un entonnoir"],
 ["Pour prélever précisément 10 mL de solution mère, on utilise :","une pipette jaugée","un bécher","une fiole de 1 L","un verre"],
 ["Quand on dilue une solution, sa concentration :","diminue","augmente","ne change pas","double"],
-["La relation de dilution s'écrit :","C₁ × V₁ = C₂ × V₂","C₁ + V₁ = C₂ + V₂","C₁ × V₂ = C₂ × V₁","C₁ / V₁ = C₂ / V₂"],
+["La relation de dilution s'écrit :","C₀ × V₀ = C_f × V_f","C₀ + V₀ = C_f + V_f","C₀ × V_f = C_f × V₀","C₀ / V₀ = C_f / V_f"],
 ["La solubilité du sel dans l'eau dépend :","de la température","de la couleur du bécher","de l'heure","du volume du bécher"],
-["Une solution colorée plus concentrée est :","plus foncée","plus claire","incolore","trouble"]
+["Une solution colorée plus concentrée est :","plus foncée","plus claire","incolore","trouble"],
+["Dans une boisson gazeuse, le gaz dissous est :","le dioxyde de carbone","le dioxygène","le butane","le diazote"],
+["Deux liquides qui se mélangent bien, comme l'eau et l'alcool, sont :","miscibles","saturés","solides","insolubles"],
+["La solution que l'on dilue s'appelle :","la solution mère","la solution fille","le solvant","le dépôt"],
+["Avant de verser le solide dans la fiole jaugée, il faut :","peser sa masse avec la balance","mesurer son pH","le chauffer","le filtrer"]
 ],[
 ()=>{const m=ri(1,100),V=ri(50,2000,50);return N(`On dissout ${m} g de soluté dans ${V} mL de solution. Concentration massique :`,m/(V/1000),"g/L",[m/V,m*V/1000,V/m])},
 ()=>{const C=ri(2,100),V=ri(50,1000,50);return N(`Quelle masse de soluté faut-il dissoudre pour préparer ${V} mL de solution à ${C} g/L ?`,C*V/1000,"g",[C*V,C/V*1000,C*1000/V])},
@@ -77,9 +86,9 @@ chap([
 ["Une solution de pH supérieur à 7 est :","basique","acide","neutre","salée"],
 ["Le jus de citron est :","acide","basique","neutre","pur"],
 ["L'eau de Javel et la soude sont :","basiques","acides","neutres","des corps purs"],
-["L'ion responsable de l'acidité est :","H⁺ (H₃O⁺)","HO⁻","Na⁺","Cl⁻"],
-["L'ion responsable de la basicité est :","HO⁻","H⁺","Cl⁻","Cu²⁺"],
-["Dans une solution neutre :","[H⁺] = [HO⁻]","il n'y a aucun ion","[H⁺] > [HO⁻]","[HO⁻] > [H⁺]"],
+["L'ion responsable de l'acidité est :","H⁺","Na⁺","Cl⁻","Cu²⁺"],
+["Pour lire le pH avec du papier pH, on compare sa couleur :","aux couleurs du nuancier de la boîte","à la couleur de la solution","à la couleur du bécher","à celle de l'eau"],
+["Quand on manipule un acide ou une base, on porte :","des gants, des lunettes et une blouse","seulement un chapeau","rien de spécial","des sandales"],
 ["Quand on dilue une solution acide, son pH :","augmente vers 7","diminue","ne change pas","dépasse 14"],
 ["Quand on dilue une solution basique, son pH :","diminue vers 7","augmente","ne change pas","devient négatif"],
 ["Pour mesurer précisément le pH, on utilise :","un pH-mètre","un thermomètre","un voltmètre","une balance"],
@@ -88,7 +97,11 @@ chap([
 ["Un pictogramme « corrosif » signifie que le produit :","détruit la peau et les matériaux","est inflammable","est sans danger","est toxique pour l'environnement seulement"],
 ["Plus une solution est acide, plus son pH est :","petit","grand","proche de 14","égal à 7"],
 ["L'échelle de pH va généralement de :","0 à 14","0 à 100","1 à 10","−7 à 7"],
-["L'eau pure a un pH égal à :","7","0","14","1"]
+["L'eau pure a un pH égal à :","7","0","14","1"],
+["On ajoute beaucoup d'eau dans une solution acide. Son pH :","se rapproche de 7 sans le dépasser","dépasse 7","devient égal à 0","ne change pas"],
+["Les aliments se conservent mieux si leur pH est :","plus petit que 4,5","égal à 7","plus grand que 7","égal à 14"],
+["Le sucre ajouté dans un jus de citron :","change le goût, mais pas le pH","rend le jus basique","rend le jus neutre","fait monter le pH à 14"],
+["Mélanger de l'eau de Javel avec un acide :","dégage un gaz très toxique","donne de l'eau pure","ne présente aucun danger","donne du sel de cuisine seulement"]
 ],[
 ()=>{const p=ri(0,14,0.5);return T(`Une solution a un pH de ${fx(p)}. Elle est :`,p<7?"acide":p>7?"basique":"neutre",p<7?["basique","neutre","pure"]:p>7?["acide","neutre","pure"]:["acide","basique","concentrée"])},
 ()=>{const a=ri(0,6.5,0.5),b=ri(7.5,14,0.5);return T(`Deux solutions ont des pH de ${fx(a)} et ${fx(b)}. Laquelle est la plus acide ?`,`celle de pH ${fx(a)}`,[`celle de pH ${fx(b)}`,"elles sont aussi acides l'une que l'autre","aucune n'est acide"])},
@@ -108,18 +121,22 @@ chap([
 ["Dans un solide, les particules sont :","rapprochées et ordonnées","éloignées et désordonnées","rapprochées et en mouvement libre","absentes"],
 ["Dans un gaz, les particules sont :","éloignées et en mouvement désordonné","rapprochées et fixes","ordonnées","immobiles"],
 ["Dans un liquide, les particules sont :","rapprochées et désordonnées","éloignées","ordonnées et fixes","absentes"],
-["Quand on comprime un gaz, sa pression :","augmente","diminue","ne change pas","devient nulle"],
-["Un litre d'air a une masse d'environ :","1,3 g","1 kg","0 g","100 g"],
-["L'air a une masse :","oui, l'air est pesant","non, l'air ne pèse rien","seulement l'air chaud","seulement l'air humide"],
-["On mesure la pression d'un gaz avec :","un manomètre","un thermomètre","un ampèremètre","un dynamomètre"],
+["Dans une seringue bouchée pleine d'air, on tire le piston. L'air :","occupe un plus grand volume : il est expansible","garde le même volume","devient liquide","disparaît"],
+["Dans une seringue bouchée pleine d'eau, on pousse le piston. Le volume de l'eau :","ne change pas : l'eau n'est pas compressible","diminue de moitié","double","devient nul"],
+["Lequel est un solide compact ?","un caillou","la farine","le lait","la vapeur d'eau"],
+["Lequel est un solide divisé ?","la farine","un glaçon","l'huile","l'air"],
 ["Le sable sec :","est un solide divisé (chaque grain a une forme propre)","est un liquide","est un gaz","n'a pas de masse"],
-["Quand on chauffe un gaz enfermé, ses particules :","s'agitent davantage","s'immobilisent","disparaissent","se transforment"]
+["Quand on penche un verre d'eau, la surface libre au repos :","reste horizontale","se penche avec le verre","devient verticale","devient bombée"],
+["L'eau des nuages est :","liquide, en fines gouttelettes","un gaz invisible","du sel","de la fumée"],
+["Dans le cycle de l'eau, l'eau de la mer monte dans l'air par :","évaporation","fusion","solidification","dissolution"],
+["Un gaz se laisse comprimer, car ses particules :","sont très éloignées","sont serrées","sont rangées","grossissent"],
+["On verse 1 L d'eau d'une bouteille dans une bassine. Ce qui change est :","la forme","le volume","la masse","la nature de l'eau"]
 ],[
-()=>{const V=ri(0.5,20,0.5);return N(`Un litre d'air a une masse de 1,3 g. Masse de ${fx(V)} L d'air :`,1.3*V,"g",[V/1.3,1.3+V,13*V])},
-()=>{const m1=ri(200,400),dm=ri(1,8,0.5);return N(`Un ballon gonflé pèse ${m1} g ; dégonflé, il pèse ${m1-dm} g. Masse de l'air sorti :`,dm,"g",[m1,m1-dm,2*dm])},
-()=>{const dm=ri(1.3,13,1.3);return N(`On fait entrer de l'air dans un flacon ; sa masse augmente de ${fx(dm)} g. Volume d'air ajouté (1 L d'air ≈ 1,3 g) :`,dm/1.3,"L",[dm*1.3,dm,dm/13])},
-()=>{const L=ri(3,10),l=ri(3,8),h=ri(2.5,4,0.5),V=L*l*h;return N(`Une chambre mesure ${L} m × ${l} m × ${fx(h)} m. Masse de l'air qu'elle contient (1 m³ d'air ≈ 1,3 kg) :`,1.3*V,"kg",[V,V/1.3,1.3*L*l])},
-()=>{const p=ri(1,3,0.1),k=pick([2,3,4]);return T(`Un gaz enfermé dans une seringue est à ${fx(p)} bar. On réduit son volume (température constante). Sa pression :`,"augmente",["diminue","reste égale","devient nulle"])},
+()=>{const V=ri(50,950,10),a=pick(["une bouteille","un bol","une casserole","un vase"]);return N(`On verse ${V} mL d'eau d'une éprouvette dans ${a}. Volume de l'eau dans le nouveau récipient :`,V,"mL",[V/2,2*V,V+10])},
+()=>{const v=ri(10,60,5),k=pick([2,3,4,5]);return N(`Une seringue bouchée contient ${v*k} mL d'air. On pousse : il reste ${v} mL. Le volume est divisé par :`,k,"",[k+1,2*k,v])},
+()=>{const v=ri(10,40,5),d=ri(5,40,5);return N(`Une seringue bouchée contient ${v} mL d'air. On tire le piston : le volume augmente de ${d} mL. Nouveau volume :`,v+d,"mL",[Math.abs(v-d)||1,d,v])},
+()=>{const x=pick([["un caillou","solide compact"],["une datte","solide compact"],["un verre à thé","solide compact"],["le sable","solide divisé"],["la farine","solide divisé"],["le sucre en poudre","solide divisé"],["le lait","liquide"],["l'huile","liquide"],["le jus de bissap","liquide"],["l'air","gaz"],["le butane d'un ballon","gaz"],["la vapeur d'eau","gaz"]]);return T(`Comment classe-t-on : ${x[0]} ?`,x[1],["solide compact","solide divisé","liquide","gaz"].filter(y=>y!==x[1]))},
+()=>{const V=ri(50,500,50),x=pick([["d'eau","liquide"],["d'huile","liquide"],["de lait","liquide"]]);return T(`On enferme ${V} mL ${x[0]} dans une seringue bouchée et on pousse fort. Le volume :`,`reste ${V} mL`,[`devient ${V/2} mL`,`devient ${2*V} mL`,"devient nul"])},
 ()=>{const v=ri(10,60,5),c=ri(2,v-2);return N(`Une seringue bouchée contient ${v} mL d'air. On pousse le piston jusqu'à ${c} mL. De combien le volume a-t-il diminué ?`,v-c,"mL",[v+c,c,v])}
 ]),
 // 5 Changements d'état
@@ -135,10 +152,10 @@ chap([
 ["Quand l'eau gèle, son volume :","augmente","diminue","ne change pas","devient nul"],
 ["L'évaporation est une vaporisation :","lente, à la surface du liquide","rapide dans tout le liquide","à 100 °C seulement","impossible"],
 ["L'ébullition est une vaporisation :","rapide, avec des bulles dans tout le liquide","lente en surface","à température quelconque","sans chauffage"],
-["En altitude, l'eau bout :","à moins de 100 °C","à plus de 100 °C","à 100 °C exactement","à 0 °C"],
-["Dans une cocotte-minute, l'eau bout :","au-dessus de 100 °C","à 50 °C","à 0 °C","à 78 °C"],
+["La température de fusion de la glace est :","0 °C","100 °C","37 °C","−20 °C"],
+["La température de solidification d'un corps pur est :","égale à sa température de fusion","plus grande que sa température de fusion","toujours 100 °C","toujours 0 °C"],
 ["La formation de la rosée est :","une liquéfaction","une fusion","une sublimation","une solidification"],
-["Le palier de température d'un mélange (eau salée) lors de la solidification :","n'existe pas : la température varie","est à 0 °C exactement","est à 100 °C","est à 4 °C"],
+["Un changement d'état est une transformation :","physique : aucun corps nouveau ne se forme","chimique","nucléaire","sans aucun effet"],
 ["Le linge sèche par :","évaporation","fusion","solidification","condensation"],
 ["Le givre qui se forme dans un congélateur est dû à :","la condensation (gaz → solide)","la fusion","la vaporisation","l'ébullition"],
 ["Quand un liquide devient un gaz, son volume :","augmente beaucoup","diminue beaucoup","ne change pas","devient nul"],
@@ -146,13 +163,16 @@ chap([
 ["Quand la glace fond, son volume :","diminue","augmente","ne change pas","est multiplié par 1000"],
 ["Quand de la cire liquide se solidifie, son volume :","diminue un peu","augmente beaucoup","devient nul","ne change jamais"],
 ["Le changement d'état inverse de la sublimation est :","la condensation","la fusion","la vaporisation","la liquéfaction"],
-["Pourquoi le volume augmente-t-il beaucoup dans la vaporisation ?","les particules s'éloignent","les particules grossissent","il y a plus de particules","la masse augmente"]
+["Pourquoi le volume augmente-t-il beaucoup dans la vaporisation ?","les particules s'éloignent","les particules grossissent","il y a plus de particules","la masse augmente"],
+["La température se mesure avec :","un thermomètre","une balance","une éprouvette","un dynamomètre"],
+["À −5 °C, l'eau pure est :","solide","liquide","gazeuse","dissoute"],
+["Pour faire fondre un solide, il faut :","lui donner de la chaleur","lui enlever de la chaleur","le peser","le couper"]
 ],[
 ()=>{const m=ri(10,2000,10);return N(`On fait fondre ${m} g de glace. Masse d'eau liquide obtenue :`,m,"g",[m*1.1,m/1.1,m*0.9])},
 ()=>{const V=ri(100,2000,50);return N(`${V} mL d'eau gèlent ; le volume augmente d'environ 9 %. Volume de la glace :`,V*1.09,"mL",[V,V*0.91,V*1.9])},
 ()=>{const ti=ri(-30,-5),tf=ri(5,40);return N(`On chauffe de la glace de ${ti} °C jusqu'à de l'eau à ${tf} °C. Variation totale de température :`,tf-ti,"°C",[tf+ti,tf,Math.abs(ti)])},
 ()=>{const t1=ri(1,10),t2=ri(t1+2,t1+12);return N(`Lors du chauffage de glace, le palier de fusion commence à t = ${t1} min et finit à t = ${t2} min. Durée du palier :`,t2-t1,"min",[t1+t2,t2,t1])},
-()=>{const h=ri(500,6000,500);const T0=100-h/300;return N(`La température d'ébullition de l'eau baisse d'environ 1 °C tous les 300 m d'altitude. À ${h} m, l'eau bout vers :`,T0,"°C",[100+h/300,100,100-h/100])},
+()=>{const x=pick([["l'eau",0],["la stéarine",69],["le plomb",327]]),d=pick([-1,1])*ri(3,30),t=x[1]+d;return T(`La température de fusion de ${x[0]} est ${x[1]} °C. À ${t} °C, ce corps est :`,d<0?"solide":"liquide",[d<0?"liquide":"solide","moitié solide, moitié liquide","dissous"])},
 ()=>{const m=ri(50,500,10),p=ri(10,60,5);return N(`On laisse ${m} g d'eau au soleil ; ${p} % s'évaporent. Masse d'eau restante :`,m*(100-p)/100,"g",[m*p/100,m,m-p])},
 ()=>{const V=ri(100,900,50);return N(`${V} cm³ d'eau donnent ${fx(V*1.1)} cm³ de glace. Augmentation du volume :`,V*0.1,"cm³",[V*1.1,V*2.1,V])}
 ]),
@@ -171,8 +191,15 @@ chap([
 ["Pour lire le volume dans une éprouvette, on lit :","le bas du ménisque, l'œil à sa hauteur","le haut du ménisque","n'importe où","le haut de l'éprouvette"],
 ["On mesure une masse avec :","une balance","une éprouvette","un dynamomètre gradué en L","un thermomètre"],
 ["La masse volumique du fer (7,8 g/cm³) signifie que :","1 cm³ de fer a une masse de 7,8 g","1 g de fer occupe 7,8 cm³","le fer flotte","1 L de fer pèse 7,8 g"],
-["Deux cubes de même volume, l'un en fer, l'autre en bois : le plus lourd est :","le cube de fer","le cube de bois","ils ont la même masse","on ne peut pas savoir"]
+["Deux cubes de même volume, l'un en fer, l'autre en bois : le plus lourd est :","le cube de fer","le cube de bois","ils ont la même masse","on ne peut pas savoir"],
+["La balance de Roberval est en équilibre quand :","les masses des deux plateaux sont égales","un plateau est vide","l'objet est en fer","l'aiguille est à droite"],
+["Avant de peser un liquide dans un récipient, on appuie sur TARE pour :","remettre l'écran à zéro avec le récipient vide","allumer la lampe","chauffer le liquide","changer d'unité de volume"],
+["La densité d'un gaz est le rapport de sa masse volumique à celle :","de l'air","de l'eau","du fer","de l'huile"],
+["Le butane a une densité de 2 par rapport à l'air. S'il fuit, il :","descend vers le sol","monte au plafond","devient de l'eau","disparaît"]
 ],[
+()=>{const a=pick([100,200,500]),b=pick([10,20,50]),c=pick([1,2,5]);return N(`Une balance de Roberval est en équilibre avec les masses marquées ${a} g, ${b} g et ${c} g. Masse de l'objet :`,a+b+c,"g",[a+b,a-b-c,a+b+10*c])},
+()=>{const v=ri(50,400,10),m=ri(100,900,10);return N(`Un verre vide pèse ${v} g. Plein de lait, il pèse ${v+m} g. Masse du lait :`,m,"g",[2*v+m,v,v+m])},
+()=>{const r=pick([0.6,0.9,1.8,2.4,3]);return N(`Un gaz a une masse volumique de ${fx(r)} g/L ; celle de l'air est 1,2 g/L. Densité de ce gaz :`,r/1.2,"",[r*1.2,1.2/r,r+1.2])},
 ()=>{const m=ri(10,900,5),V=ri(5,200,5);return N(`Un objet de masse ${m} g a un volume de ${V} cm³. Masse volumique :`,m/V,"g/cm³",[V/m,m*V,m/V*10])},
 ()=>{const r=pick([0.8,0.9,1,2.7,7.8,8.9,11.3,19.3]),V=ri(2,100,2);return N(`Un objet a une masse volumique de ${fx(r)} g/cm³ et un volume de ${V} cm³. Masse :`,r*V,"g",[V/r,r/V,r+V])},
 ()=>{const r=pick([0.8,0.9,2.7,7.8,8.9,11.3]),m=ri(10,500,10);return N(`Quel est le volume d'un objet de ${m} g et de masse volumique ${fx(r)} g/cm³ ?`,m/r,"cm³",[m*r,r/m,m-r])},
@@ -196,7 +223,12 @@ chap([
 ["La force de gravitation entre deux corps est :","attractive","répulsive","nulle","seulement électrique"],
 ["La direction du poids est :","la verticale du lieu","l'horizontale","quelconque","perpendiculaire à la verticale"],
 ["Le poids d'un astronaute sur la Lune est :","plus faible que sur Terre","plus grand que sur Terre","égal","nul"],
-["L'intensité de la pesanteur g s'exprime en :","N/kg","kg/N","N","kg"]
+["L'intensité de la pesanteur g s'exprime en :","N/kg","kg/N","N","kg"],
+["Le fil à plomb indique :","la verticale du lieu","l'horizontale","le nord","la masse"],
+["Le poids s'applique :","au centre de gravité G","au point le plus haut","sur le sol","au bord de l'objet"],
+["Le centre de gravité d'un disque homogène est :","son centre","un point de son bord","en dehors de la figure, à gauche","n'importe où"],
+["Quand l'altitude augmente, l'intensité de la pesanteur :","diminue","augmente","ne change pas","devient négative"],
+["Entre la Terre et la Lune, le point où les deux attractions sont égales est :","près de la Lune","au milieu","près de la Terre","au centre de la Terre"]
 ],[
 ()=>{const m=ri(0.2,90,0.1);return N(`Poids sur Terre d'un objet de ${fx(m)} kg (g = 9,8 N/kg) :`,9.8*m,"N",[m/9.8,m,10*m+9.8])},
 ()=>{const P=ri(5,900,5);return N(`Un objet pèse ${P} N sur Terre (g = 10 N/kg). Sa masse :`,P/10,"kg",[P*10,P,P/100])},
@@ -205,7 +237,9 @@ chap([
 ()=>{const m=ri(5,100);return N(`Poids sur Jupiter d'un objet de ${m} kg (g_Jupiter = 24,8 N/kg) :`,24.8*m,"N",[m/24.8,9.8*m,24.8+m])},
 ()=>{const m=ri(1,50),P=+(m*pick([1.6,3.7,9.8,8.9,24.8])).toFixed(2);return N(`Un objet de ${m} kg pèse ${fx(P)} N sur une planète. Valeur de g sur cette planète :`,P/m,"N/kg",[P*m,m/P,P])},
 ()=>{const ma=ri(1,100),mb=ri(1,100),d=ri(0.1,5,0.1);const F=6.67e-11*ma*mb/(d*d);return N(`Force de gravitation entre deux masses de ${ma} kg et ${mb} kg distantes de ${fx(d)} m (G = 6,67 × 10⁻¹¹ SI) :`,F,"N",[F*d,F*d*d*d,F/d])},
-()=>{const k=pick([2,3,4,5,10]);return N(`Si la distance entre deux corps est multipliée par ${k}, la force de gravitation est divisée par :`,k*k,"",[k,2*k,k*k*k])}
+()=>{const k=pick([2,3,4,5,10]);return N(`Si la distance entre deux corps est multipliée par ${k}, la force de gravitation est divisée par :`,k*k,"",[k,2*k,k*k*k])},
+()=>{const k=pick([1,3,4]),R=6400;return N(`Au sol, g₀ = 9,8 N/kg. Rayon de la Terre : 6400 km. Valeur de g à l'altitude ${k*R} km :`,9.8/((1+k)*(1+k)),"N/kg",[9.8/(1+k),9.8,9.8*(1+k)])},
+()=>{const e=pick([2,5,10]),l=ri(2,8);return N(`Échelle : 1 cm pour ${e} N. Longueur de la flèche qui représente un poids de ${e*l} N :`,l,"cm",[e*l,e,l+2])}
 ]),
 // 8 Dipôle ohmique
 chap([
@@ -223,7 +257,12 @@ chap([
 ["Un résistor sert notamment à :","limiter l'intensité du courant","produire du courant","mesurer la tension","stocker l'énergie"],
 ["Dans une caractéristique U = f(I) d'un résistor, la pente représente :","la résistance R","l'intensité","la puissance","la tension maximale"],
 ["Une DEL est souvent protégée par :","un résistor en série","un fil en dérivation","un deuxième générateur","un voltmètre en série"],
-["Le coefficient de proportionnalité entre U et I d'un résistor est :","sa résistance","sa puissance","sa masse","son énergie"]
+["Le coefficient de proportionnalité entre U et I d'un résistor est :","sa résistance","sa puissance","sa masse","son énergie"],
+["Le calibre d'un appareil de mesure est :","la plus grande valeur qu'il peut mesurer","sa masse","le nombre de fils","sa couleur"],
+["Pour commencer une mesure, on choisit :","le plus grand calibre","le plus petit calibre","un calibre au hasard","le calibre 0"],
+["Pour mesurer une résistance avec un ohmmètre, le dipôle doit être :","hors du circuit","dans le circuit allumé","branché sur la prise","plongé dans l'eau"],
+["Avec les calibres 2 V, 20 V et 200 V, le meilleur pour mesurer 12 V est :","20 V","2 V","200 V","aucun"],
+["Si on retourne un résistor dans un circuit, l'intensité :","ne change pas","double","devient nulle","diminue de moitié"]
 ],[
 ()=>{const R=ri(10,1000,10),I=ri(0.01,0.5,0.01);return N(`Un résistor de ${R} Ω est traversé par ${fx(I)} A. Tension à ses bornes :`,R*I,"V",[R/I,I/R,R+I])},
 ()=>{const U=ri(1,24,0.5),I=ri(0.01,0.5,0.01);return N(`Un résistor a ${fx(U)} V à ses bornes pour ${fx(I)} A. Sa résistance :`,U/I,"Ω",[U*I,I/U,U+I])},
@@ -233,7 +272,9 @@ chap([
 ()=>{const R=ri(20,500,10),n=ri(2,6);return N(`${n} résistors identiques de ${R} Ω en dérivation. Résistance équivalente :`,R/n,"Ω",[R*n,R,R+n])},
 ()=>{const R=ri(0.1,50,0.1);return N(`Convertir ${fx(R)} kΩ en Ω :`,R*1000,"Ω",[R*100,R/1000,R*10])},
 ()=>{const U=pick([6,9,12]),Ud=pick([1.8,2,2.2]),I=pick([0.01,0.015,0.02,0.025]);return N(`Une DEL (${fx(Ud)} V, ${fx(I*1000)} mA) est alimentée par ${U} V. Résistance de protection à mettre en série :`,(U-Ud)/I,"Ω",[U/I,Ud/I,(U+Ud)/I])},
-()=>{const R1=ri(10,200,10),R2=ri(10,200,10),U=pick([6,9,12]);return N(`${R1} Ω et ${R2} Ω en série sur ${U} V. Intensité dans le circuit :`,U/(R1+R2),"A",[U/R1,U*(R1+R2),U/R2])}
+()=>{const R1=ri(10,200,10),R2=ri(10,200,10),U=pick([6,9,12]);return N(`${R1} Ω et ${R2} Ω en série sur ${U} V. Intensité dans le circuit :`,U/(R1+R2),"A",[U/R1,U*(R1+R2),U/R2])},
+()=>{const c=pick([50,100,500]),n=ri(20,95,5);return N(`Un ampèremètre a une échelle de 100 divisions. Calibre : ${c} mA. L'aiguille est sur ${n}. Intensité :`,n*c/100,"mA",[n,n*c,c])},
+()=>{const C=["noir","marron","rouge","orange","jaune","vert","bleu","violet","gris","blanc"],a=ri(1,9),b=ri(0,9),z=ri(0,4),v=(10*a+b)*10**z;return N(`Un résistor porte les anneaux ${C[a]}, ${C[b]}, ${C[z]}. Sa résistance :`,v,"Ω",[v*10,(10*b+a)*10**z===v?v/10+1:(10*b+a)*10**z,10*a+b+z])}
 ]),
 // 9 Énergie et puissance électriques
 chap([
@@ -248,7 +289,11 @@ chap([
 ["La puissance nominale d'une lampe « 220 V – 60 W » est :","60 W","220 W","13 200 W","0,27 W"],
 ["Le compteur électrique mesure :","l'énergie consommée","la tension seulement","la masse","la résistance"],
 ["Brancher trop d'appareils sur une même prise peut :","provoquer une surintensité et un échauffement","diminuer la facture","refroidir les fils","augmenter la tension"],
-["Un appareil de plus grande puissance, utilisé le même temps :","consomme plus d'énergie","consomme moins d'énergie","consomme la même énergie","ne consomme rien"]
+["Un appareil de plus grande puissance, utilisé le même temps :","consomme plus d'énergie","consomme moins d'énergie","consomme la même énergie","ne consomme rien"],
+["Un appareil très puissant, comme une cuisinière, doit être alimenté par :","de gros fils","des fils très fins","un fil nu","une seule pile"],
+["Le contact direct entre la phase et le neutre s'appelle :","un court-circuit","une résistance","une dérivation","un abonnement"],
+["Un appareil laissé en veille :","consomme encore de l'énergie","ne consomme rien","produit de l'énergie","rembourse la facture"],
+["L'abonnement au compteur fixe :","la puissance maximale utilisable en même temps","le nombre de lampes à acheter","la tension de la prise","la couleur des fils"]
 ],[
 ()=>{const U=pick([6,12,110,220,230]),I=ri(0.1,10,0.1);return N(`Un appareil fonctionne sous ${U} V et est traversé par ${fx(I)} A. Puissance :`,U*I,"W",[U/I,I/U,U+I])},
 ()=>{const P=ri(20,3000,20),U=220;return N(`Un appareil de ${P} W fonctionne sous 220 V. Intensité du courant :`,P/U,"A",[P*U,U/P,P/U*1000])},
@@ -257,7 +302,8 @@ chap([
 ()=>{const E=ri(0.5,50,0.5);return N(`Convertir ${fx(E)} kWh en joules :`,E*3.6e6,"J",[E*3600,E*1000,E*3.6e3*100])},
 ()=>{const P=ri(50,2500,50),h=ri(1,8),j=30,pr=ri(2,10);const E=P*h*j/1000;return N(`Un appareil de ${P} W fonctionne ${h} h par jour pendant 30 jours. Le kWh coûte ${pr} ouguiyas. Coût :`,E*pr,"ouguiyas",[E,P*h*pr,E*pr/30])},
 ()=>{const a=ri(20,500,10),b=ri(20,500,10),c=ri(500,2500,100);return N(`Une lampe de ${a} W, une télé de ${b} W et un fer de ${c} W fonctionnent ensemble sous 220 V. Intensité totale :`,(a+b+c)/220,"A",[(a+b+c)*220,(a+b+c)/110,c/220])},
-()=>{const R=ri(10,200,5),I=ri(0.1,3,0.1);return N(`Un résistor de ${R} Ω est traversé par ${fx(I)} A. Puissance dissipée par effet Joule (P = R × I²) :`,R*I*I,"W",[R*I,R/I,R*I*I*2])},
+()=>{const a=ri(1000,8000,10),d=ri(40,400,10);return N(`Compteur électrique : ancien index ${a}, nouvel index ${a+d}. Énergie consommée :`,d,"kWh",[2*a+d,a,a+d])},
+()=>{const I=pick([5,10,15,20,30]);return N(`Une installation de 220 V est protégée par un disjoncteur de ${I} A. Puissance maximale utilisable :`,220*I,"W",[220/I,220+I,110*I])},
 ()=>{const P=ri(100,3000,100),U=220,F=pick([10,16,20]);const I=P/U;return T(`Un appareil de ${P} W sous 220 V est protégé par un fusible de ${F} A. Le fusible fond-il ?`,I>F?"oui, car I > "+F+" A":"non, car I < "+F+" A",I>F?["non, car I < "+F+" A","oui, toujours","impossible à savoir"]:["oui, car I > "+F+" A","oui, toujours","impossible à savoir"])}
 ]),
 // 10 Réflexion et réfraction
@@ -269,22 +315,28 @@ chap([
 ["Les angles d'incidence et de réflexion sont mesurés par rapport à :","la normale au miroir","la surface du miroir","l'horizontale","le rayon réfléchi"],
 ["Le rayon incident, la normale et le rayon réfléchi sont :","dans un même plan","dans trois plans différents","perpendiculaires entre eux","parallèles"],
 ["La réfraction est :","le changement de direction de la lumière en traversant la surface de séparation de deux milieux","le renvoi de la lumière par un miroir","l'absorption de la lumière","l'émission de lumière"],
-["La loi de Snell-Descartes s'écrit :","n₁ sin i = n₂ sin r","n₁ i = n₂ r","n₁ cos i = n₂ cos r","sin i = sin r"],
+["La loi de Snell-Descartes s'écrit :","n₁ sin i₁ = n₂ sin i₂","n₁ i₁ = n₂ i₂","n₁ cos i₁ = n₂ cos i₂","sin i₁ = sin i₂"],
 ["L'indice de réfraction de l'air est environ :","1","1,33","1,5","0"],
 ["L'indice de réfraction de l'eau est environ :","1,33","1","1,5","2,4"],
 ["Quand la lumière passe de l'air dans l'eau, le rayon :","se rapproche de la normale","s'écarte de la normale","n'est pas dévié","est réfléchi totalement"],
 ["Un rayon qui arrive perpendiculairement à la surface (i = 0) :","n'est pas dévié","est dévié de 45°","est totalement réfléchi","disparaît"],
 ["Un bâton plongé dans l'eau paraît brisé à cause de :","la réfraction","la réflexion","l'absorption","la diffusion"],
 ["La réflexion totale peut se produire quand la lumière passe :","d'un milieu plus réfringent à un milieu moins réfringent","de l'air dans le verre","de l'air dans l'eau","dans le vide"],
+["Sur une surface polie et brillante, la réflexion est :","spéculaire : la lumière repart dans une seule direction","diffuse","impossible","totale dans l'air"],
+["L'image de ta main droite dans un miroir plan ressemble à :","une main gauche","une main plus grande","une main renversée vers le bas","une main coupée"],
+["La zone que l'œil voit dans un miroir s'appelle :","le champ d'observation","le spectre","la normale","l'indice"],
+["Pour décomposer la lumière blanche, on peut remplacer le prisme par :","un réseau","un miroir plan","un mur blanc","un fil à plomb"],
+["L'image dans un miroir plan est virtuelle, car :","on ne peut pas la recevoir sur un écran","elle est noire","elle est devant le miroir","elle est plus petite"]
 ],[
 ()=>{const i=ri(5,85,0.5);return N(`Un rayon arrive sur un miroir plan avec un angle d'incidence de ${i}°. Angle de réflexion :`,i,"°",[90-i,2*i,180-i])},
+()=>{const d=ri(0.5,6,0.5);return N(`Tu es à ${fx(d)} m d'un miroir plan. Distance entre toi et ton image :`,2*d,"m",[d,d/2,3*d])},
 ()=>{const a=ri(5,85,0.5);return N(`Un rayon fait un angle de ${a}° avec la surface d'un miroir. Angle d'incidence :`,90-a,"°",[a,2*a,180-a])},
 ()=>{const i=ri(5,85,0.5);return N(`Rayon incident avec i = ${i}° sur un miroir. Angle entre le rayon incident et le rayon réfléchi :`,2*i,"°",[i,180-2*i,90-i])},
-()=>{const i=ri(10,80,1),n=pick([1.33,1.5,1.6]);const r=Math.asin(Math.sin(i*Math.PI/180)/n)*180/Math.PI;return N(`Un rayon passe de l'air (n = 1) dans un milieu d'indice ${fx(n)} avec i = ${i}°. Angle de réfraction r :`,r,"°",[i,i*n,Math.min(89,i/n+10)],2)},
+()=>{const i=ri(10,80,1),n=pick([1.33,1.5,1.6]);const r=Math.asin(Math.sin(i*Math.PI/180)/n)*180/Math.PI;return N(`Un rayon passe de l'air (n = 1) dans un milieu d'indice ${fx(n)} avec i₁ = ${i}°. Angle de réfraction i₂ :`,r,"°",[i,i*n,Math.min(89,i/n+10)],2)},
 ()=>{const r=ri(5,45,1),n=1.33;const i=Math.asin(n*Math.sin(r*Math.PI/180))*180/Math.PI;return N(`Un rayon passe de l'air (n = 1) dans l'eau (n = 1,33) ; l'angle de réfraction est ${r}°. Angle d'incidence :`,i,"°",[r,r/n,r*2],2)},
-()=>{const n=pick([1.33,1.5,1.6,2.42]);const l=Math.asin(1/n)*180/Math.PI;return N(`Angle limite de réfraction pour la lumière passant d'un milieu d'indice ${fx(n)} vers l'air (sin λ = 1 / n) :`,l,"°",[90-l,l/2,1/n*90],2)},
-()=>{const i=ri(10,70,1),n1=1,n2=pick([1.33,1.5,1.6]);const s=n1*Math.sin(i*Math.PI/180)/n2;return N(`Air (n = 1) → milieu d'indice ${fx(n2)}, i = ${i}°. Valeur de sin r :`,s,"",[Math.sin(i*Math.PI/180),s*n2*n2,1-s],2)},
-()=>{const i=ri(5,45),n=1.33;const r=Math.asin(n*Math.sin(i*Math.PI/180))*180/Math.PI;return N(`Un rayon passe de l'eau (n = 1,33) vers l'air (n = 1) avec i = ${i}°. Angle de réfraction r :`,r,"°",[i,i/n,90-i],2)},
-()=>{const i=ri(5,40),n=1.5;const r=Math.asin(n*Math.sin(i*Math.PI/180))*180/Math.PI;return N(`Un rayon passe du verre (n = 1,5) vers l'air (n = 1) avec i = ${i}°. Angle de réfraction r :`,r,"°",[i,i/n,90-i],2)},
+()=>{const n=pick([1.33,1.5,1.6,2.42]);const l=Math.asin(1/n)*180/Math.PI;return N(`Angle limite de réfraction pour la lumière passant d'un milieu d'indice ${fx(n)} vers l'air (sin i_ℓ = 1 / n) :`,l,"°",[90-l,l/2,1/n*90],2)},
+()=>{const i=ri(10,70,1),n1=1,n2=pick([1.33,1.5,1.6]);const s=n1*Math.sin(i*Math.PI/180)/n2;return N(`Air (n = 1) → milieu d'indice ${fx(n2)}, i₁ = ${i}°. Valeur de sin i₂ :`,s,"",[Math.sin(i*Math.PI/180),s*n2*n2,1-s],2)},
+()=>{const i=ri(5,45),n=1.33;const r=Math.asin(n*Math.sin(i*Math.PI/180))*180/Math.PI;return N(`Un rayon passe de l'eau (n = 1,33) vers l'air (n = 1) avec i₁ = ${i}°. Angle de réfraction i₂ :`,r,"°",[i,i/n,90-i],2)},
+()=>{const i=ri(5,40),n=1.5;const r=Math.asin(n*Math.sin(i*Math.PI/180))*180/Math.PI;return N(`Un rayon passe du verre (n = 1,5) vers l'air (n = 1) avec i₁ = ${i}°. Angle de réfraction i₂ :`,r,"°",[i,i/n,90-i],2)},
 ])
 ];
