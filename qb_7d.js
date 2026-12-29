@@ -30,6 +30,7 @@ chap([
 ]),
 // 2 Alcools
 chap([
+["La fermentation du glucose donne :","de l'éthanol et du dioxyde de carbone","de l'éthanol et du dioxygène","du méthanol et de l'eau","de l'acide éthanoïque seulement"],
 ["Un alcool primaire a son carbone fonctionnel lié à :","un seul atome de carbone (ou aucun)","deux atomes de carbone","trois atomes de carbone","quatre atomes de carbone"],
 ["Le propan-2-ol est un alcool :","secondaire (Al_II)","primaire (Al_I)","tertiaire (Al_III)","aromatique"],
 ["Le 2-méthylpropan-2-ol est un alcool :","tertiaire","primaire","secondaire","phénolique"],
@@ -60,6 +61,8 @@ chap([
 ]),
 // 3 Dérivés d'acides – estérification
 chap([
+["On peut préparer un chlorure d'acyle en faisant réagir un acide carboxylique avec :","SOCl₂ ou PCl₅","NaCl","HCl dilué","Cl₂ à la lumière"],
+["Selon la règle de Le Chatelier, si on enlève l'eau d'un mélange d'estérification :","il se forme plus d'ester","il se forme moins d'ester","rien ne change","la réaction s'arrête"],
 ["On suit la saponification d'un ester en dosant, sur des prélèvements refroidis :", "les ions HO⁻ restants, par l'acide chlorhydrique", "l'ester restant, par la soude", "l'alcool formé, par la soude", "l'eau, par l'acide chlorhydrique"],
 ["Saponification suivie par dosage : la concentration de l'alcool formé à la date t vaut :", "[ROH] = [HO⁻]₀ − [HO⁻]ₜ", "[ROH] = [HO⁻]₀ + [HO⁻]ₜ", "[ROH] = [HO⁻]ₜ", "[ROH] = [HO⁻]ₜ − [HO⁻]₀"],
 ["L'estérification directe (acide + alcool) est :","lente, limitée, athermique","rapide, totale, exothermique","lente, totale, exothermique","rapide, limitée, endothermique"],
@@ -118,6 +121,8 @@ chap([
 ]),
 // 5 Évolution quantitative d'un système
 chap([
+["La formation de la rouille est une réaction :","très lente","rapide","instantanée","limitée à quelques secondes"],
+["Une réaction totale peut-elle être très lente ?","oui : la vitesse et l'état final sont deux questions différentes","non : une réaction totale est toujours rapide","oui, mais seulement avec un catalyseur","non : elle serait alors limitée"],
 ["L'avancement x d'une réaction s'exprime en :","mol","mol/L","g","s"],
 ["Le réactif limitant est :","celui qui est entièrement consommé en premier","celui en excès","le produit","le catalyseur"],
 ["Une réaction totale s'arrête quand :","le réactif limitant est épuisé","l'équilibre est atteint avec tous les réactifs présents","le catalyseur disparaît","il n'y a plus de produit"],
@@ -172,6 +177,7 @@ chap([
 ]),
 // 7 Facteurs cinétiques
 chap([
+["L'amylase de la salive est un exemple de catalyse :","enzymatique","homogène avec un métal","hétérogène avec du platine","par la lumière"],
 ["La décomposition de l'eau oxygénée en présence d'ions Fe³⁺ dissous est une catalyse :", "homogène", "hétérogène", "enzymatique", "par un solide"],
 ["La décomposition de l'eau oxygénée au contact d'un fil de platine est une catalyse :", "hétérogène", "homogène", "enzymatique", "en phase gazeuse seulement"],
 ["Une catalyse enzymatique est une catalyse :", "très sélective, réalisée par une protéine", "réalisée par un métal solide", "qui modifie l'état final", "qui ne concerne que les gaz"],
@@ -195,6 +201,9 @@ chap([
 ]),
 // 8 Solution acide, solution basique
 chap([
+["L'appareil le plus précis pour mesurer un pH est :","le pH-mètre","le papier pH","l'indicateur coloré","le thermomètre"],
+["Pour deux acides forts mélangés, [H₃O⁺] vaut :","(C₁V₁ + C₂V₂) / (V₁ + V₂)","C₁ + C₂","(C₁ + C₂) / 2","C₁V₁ + C₂V₂"],
+["L'ion Na⁺ colore une flamme en :","jaune","vert","bleu","violet"],
 ["Le pH d'une solution est défini par :","pH = −log[H₃O⁺]","pH = log[H₃O⁺]","pH = −ln[H₃O⁺]","pH = [H₃O⁺]"],
 ["Le produit ionique de l'eau à 25 °C vaut :","Ke = 10⁻¹⁴","Ke = 10⁻⁷","Ke = 1","Ke = 14"],
 ["À 25 °C, une solution où [HO⁻] = 10⁻³ mol·L⁻¹ a un pH égal à :","11","3","14","7"],
@@ -222,6 +231,8 @@ chap([
 ]),
 // 9 Couples acide/base
 chap([
+["Pour un acide faible peu ionisé, le pH est environ :","½ (pKa − log C)","−log C","pKa + log C","14 + log C"],
+["Quand on remplace un H du groupe CH₃ de l'acide éthanoïque par un atome de chlore, l'acide devient :","plus fort","plus faible","basique","neutre"],
 ["Quand on dilue une solution d'acide faible, son coefficient de dissociation α :", "augmente", "diminue", "reste constant", "devient nul"],
 ["Le coefficient de dissociation α d'un acide faible AH de concentration C est :", "α = [A⁻] / C", "α = C / [A⁻]", "α = [AH] / C", "α = [A⁻] × C"],
 ["Selon Brönsted, un acide est une espèce capable de :","céder un proton H⁺","capter un proton","céder un électron","capter un électron"],
@@ -303,6 +314,8 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Le mouvement d'un satellite de la Terre s'étudie dans le référentiel :","géocentrique","terrestre","lié au satellite","lié à une voiture"],
+["Dans la relation fondamentale de la dynamique, on additionne :","les forces extérieures au système","les forces intérieures au système","seulement le poids","toutes les vitesses"],
 ["À l'intérieur d'une piste circulaire lisse, la projection de la RFD sur l'axe normal au point le plus bas donne :", "R_N − m g = m v² / R", "m g − R_N = m v² / R", "R_N + m g = m v² / R", "R_N = m g"],
 ["Un solide glisse à l'extérieur d'un dôme (position repérée par l'angle θ avec la verticale). La projection sur l'axe normal donne :", "m g cos θ − R_N = m v² / R", "R_N − m g cos θ = m v² / R", "m g sin θ − R_N = m v² / R", "R_N = m g cos θ"],
 ["Un solide lâché sans vitesse au sommet d'un dôme lisse le quitte pour :", "cos θ = 2 / 3", "cos θ = 1 / 2", "cos θ = 1 / 3", "θ = 90°"],
@@ -441,6 +454,7 @@ chap([
 ]),
 // 16 Particule dans B uniforme
 chap([
+["Avec les trois doigts de la main droite, la force de Lorentz (q > 0) est donnée par :","le majeur","le pouce","l'index","le petit doigt"],
 ["Une particule entre perpendiculairement à B dans une zone de largeur ℓ < R. Sa déviation angulaire α à la sortie vérifie :", "sin α = ℓ / R", "cos α = ℓ / R", "tan α = R / ℓ", "sin α = R / ℓ"],
 ["La durée du séjour d'une particule dans le champ B, pour une déviation angulaire α (en rad), est :", "t = R α / v₀", "t = v₀ / (R α)", "t = R α v₀", "t = α / (R v₀)"],
 ["Pour montrer que le mouvement dans B est uniforme, on projette la RFD sur :", "l'axe tangentiel (T) : F ⊥ T, donc a_t = 0", "l'axe normal (N) : a_N = 0", "l'axe du champ B : a = g", "l'axe vertical : le poids est nul"],
@@ -524,6 +538,8 @@ chap([
 ]),
 // 18 Laplace et induction
 chap([
+["Dans un champ B, on inverse à la fois le courant et le champ. La force de Laplace :","ne change pas de sens","change de sens","s'annule","double"],
+["Dans un moteur à courant continu, le collecteur sert à :","inverser le courant à chaque demi-tour","augmenter le champ magnétique","refroidir le cadre","mesurer la vitesse"],
 ["Tige posée sur deux rails, reliée à un ressort et parcourue par I dans B vertical. À l'équilibre :", "k Δℓ = I ℓ B", "k Δℓ = m g", "k Δℓ = B ℓ v", "k Δℓ = 0"],
 ["Quand on approche le pôle nord d'un aimant d'une bobine, la face de la bobine en regard devient :", "une face nord (elle repousse l'aimant)", "une face sud (elle attire l'aimant)", "électriquement neutre", "isolante"],
 ["La quantité d'électricité induite dans un circuit de résistance r est :", "Q = ΔΦ / r", "Q = r ΔΦ", "Q = r / ΔΦ", "Q = ΔΦ"],
@@ -552,6 +568,7 @@ chap([
 ]),
 // 19 Propagation onde 1D
 chap([
+["Un milieu qui reprend sa forme après le passage de l'onde est :","élastique","rigide","isolant","opaque"],
 ["La célérité d'une onde transversale le long d'une corde de tension F et de masse linéique μ est :", "V = √<span class=\"rt\">F / μ</span>", "V = √<span class=\"rt\">μ / F</span>", "V = F / μ", "V = √<span class=\"rt\">F μ</span>"],
 ["Si l'on multiplie la tension d'une corde par 4, la célérité de l'onde est :", "multipliée par 2", "multipliée par 4", "divisée par 2", "inchangée"],
 ["Une onde mécanique transporte :","de l'énergie sans transport de matière","de la matière","de la masse","rien"],
@@ -599,6 +616,9 @@ chap([
 ]),
 // 21 Interférences lumineuses
 chap([
+["Quand la lumière passe de l'air dans l'eau, la grandeur qui ne change pas est :","sa fréquence","sa vitesse","sa longueur d'onde","sa direction dans tous les cas"],
+["Quand la lumière traverse une fente très fine, elle s'élargit. C'est :","la diffraction","la dispersion","la réflexion","l'absorption"],
+["Dans un milieu d'indice n, la vitesse de la lumière est :","c / n","c × n","n / c","c + n"],
 ["Le dispositif des fentes de Young montre :","le caractère ondulatoire de la lumière","le caractère corpusculaire","l'effet photoélectrique","la réflexion totale"],
 ["L'interfrange s'écrit :","i = λ D / a","i = a D / λ","i = λ a / D","i = D / (λ a)"],
 ["Dans i = λ D / a, a représente :","la distance entre les deux fentes","la largeur de l'écran","la longueur d'onde","la distance fentes – écran"],
@@ -647,6 +667,8 @@ chap([
 ]),
 // 23 Effet photoélectrique
 chap([
+["On éclaire avec des ultraviolets une plaque de zinc chargée négativement, posée sur un électroscope. Les feuilles :","retombent","s'écartent davantage","ne bougent jamais","fondent"],
+["Le potentiel d'arrêt dépend :","de la fréquence de la lumière et du métal","de la puissance de la lumière","du nombre de photons","de la distance de la lampe"],
 ["Le rendement quantique d'une cellule photoélectrique est :", "r = nombre d'électrons émis / nombre de photons reçus", "r = nombre de photons reçus / nombre d'électrons émis", "r = tension appliquée / potentiel d'arrêt", "r = fréquence seuil / fréquence reçue"],
 ["L'intensité du courant de saturation est :", "proportionnelle à la puissance lumineuse reçue", "indépendante de la puissance reçue", "proportionnelle au potentiel d'arrêt", "toujours nulle"],
 ["L'effet photoélectrique est :","l'émission d'électrons par un métal éclairé","l'émission de lumière par un métal chauffé","la réflexion de la lumière","la fusion d'un métal"],
@@ -674,6 +696,9 @@ chap([
 ]),
 // 24 Réactions nucléaires
 chap([
+["La force qui tient les nucléons ensemble dans le noyau est :","l'interaction forte","la gravitation","la force de Coulomb","la force de Laplace"],
+["1 curie (Ci) est égal à :","3,7 × 10¹⁰ Bq","3,7 × 10³ Bq","1 Bq","6,02 × 10²³ Bq"],
+["Pour se protéger des rayonnements, il faut :","s'éloigner, rester peu de temps et mettre un écran","s'approcher et rester longtemps","seulement fermer les yeux","boire de l'eau"],
 ["Compléter : ²³⁵₉₂U + ¹₀n → ⁹⁴₃₈Sr + ¹⁴⁰₅₄Xe + … :", "2 ¹₀n", "1 ¹₀n", "3 ¹₀n", "2 ⁰₋₁e"],
 ["Compléter : ²₁H + ³₁H → ⁴₂He + … :", "¹₀n", "¹₁H", "⁰₋₁e", "2 ¹₀n"],
 ["Compléter : ²¹⁰₈₄Po → ²⁰⁶₈₂Pb + … :", "⁴₂He", "⁰₋₁e", "⁰₊₁e", "¹₀n"],
@@ -760,6 +785,7 @@ chap([
 ]),
 // 26 Condensateur – oscillations électriques libres
 chap([
+["Deux condensateurs C₁ et C₂ en parallèle ont une capacité équivalente :","C₁ + C₂","C₁C₂ / (C₁ + C₂)","1 / C₁ + 1 / C₂","C₁ − C₂"],
 ["Un condensateur chargé, en régime permanent continu, se comporte comme :", "un interrupteur ouvert", "un interrupteur fermé", "un générateur de courant", "un conducteur ohmique"],
 ["Un condensateur se charge à travers R sous la tension E (τ = R C). L'équation différentielle de u_C est :", "du_C / dt + u_C / τ = E / τ", "du_C / dt − u_C / τ = E / τ", "du_C / dt + τ u_C = E", "du_C / dt + u_C / τ = 0"],
 ["Pendant la charge d'un condensateur (E, R, C), l'intensité est :", "i = (E / R) e^(−t/τ)", "i = (E / R) (1 − e^(−t/τ))", "i = E / R constante", "i = E C t"],
