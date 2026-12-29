@@ -111,7 +111,7 @@ chap([
 ["L'action de l'ammoniac sur le chlorure d'éthanoyle donne :", "l'éthanamide et HCl", "l'éthanoate d'éthyle", "l'éthylamine", "l'acide éthanoïque seulement"],
 ["La N-méthyléthanamide est un amide :", "monosubstitué", "non substitué", "disubstitué", "cyclique"],
 ],[
-()=>{const n=ri(1,8);return N(`Masse molaire de l'amide non substitué CₙH₂ₙ₊₁CONH₂ avec n = ${n} (N = 14) :`,14*n+44,"g/mol",[14*n+45,14*n+43,14*n+30])},
+()=>{const n=ri(1,8);return N(`Masse molaire de l'amide non substitué CₙH₂ₙ₊₁CONH₂ avec n = ${n} (N = 14) :`,14*n+45,"g/mol",[14*n+44,14*n+43,14*n+30])},
 ()=>{const n=ri(0,7);const M=14*n+45;return N(`Pourcentage massique d'azote dans l'amide CₙH₂ₙ₊₁CONH₂ (n = ${n}) de masse molaire ${M} g/mol :`,1400/M,"%",[1600/M,1400/(M-1),2800/M])},
 ()=>{const n=ri(0.05,2,0.05);return N(`R–COCl + R′–NH₂ → R–CO–NH–R′ + HCl. Avec ${fx(n)} mol de chlorure d'acyle et 1 mol d'amine par mol de chlorure, quantité d'amide :`,n,"mol",[2*n,n/2,0.67*n])},
 ()=>{const n=ri(0.05,2,0.05);return N(`R–COCl + 2 R′–NH₂ → R–CO–NH–R′ + R′–NH₃⁺Cl⁻. Quantité d'amine consommée pour ${fx(n)} mol de chlorure d'acyle :`,2*n,"mol",[n,n/2,3*n])},
