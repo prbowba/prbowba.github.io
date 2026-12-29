@@ -12,6 +12,8 @@ chap([
 ["Une combustion incomplète (manque de dioxygène) produit un gaz mortel :","le monoxyde de carbone CO","le dioxyde de carbone CO₂","la vapeur d'eau","le diazote"],
 ["Le combustible est :","le corps qui brûle","le dioxygène","la flamme","le produit"],
 ["Le comburant de la plupart des combustions est :","le dioxygène","le carbone","le butane","l'eau"],
+["Lequel est un corps pur simple ?","O₂","H₂O","CO₂","CH₄"],
+["Lequel est un corps pur composé ?","CO₂","O₂","H₂","Fe"],
 ["La formule de la molécule d'eau est :","H₂O","HO₂","H₂O₂","OH"],
 ["La formule du dioxyde de carbone est :","CO₂","CO","C₂O","O₂C₂"],
 ["La combustion du butane produit :","du dioxyde de carbone et de l'eau","seulement de l'eau","du dihydrogène","du soufre"],
