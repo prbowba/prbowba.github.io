@@ -288,6 +288,8 @@ chap([
 ]),
 // 11 Cinématique (rappel)
 chap([
+["Sur un enregistrement à intervalles de temps égaux θ, les distances successives augmentent toujours de r. L'accélération est :","a = r / θ²","a = r / θ","a = r × θ²","a = r / (2θ)"],
+["Des distances successives égales, parcourues pendant des durées égales, correspondent à un :","MRU","MRUV accéléré","MRUV retardé","mouvement circulaire"],
 ["Dans la base de Frenet, l'accélération s'écrit :","a = a_t T + a_n N","a = a_x i + a_y j uniquement","a = v T","a = a_n T"],
 ["L'accélération normale vaut :","a_n = v² / R","a_n = v / R","a_n = R / v²","a_n = dv/dt"],
 ["L'accélération tangentielle vaut :","a_t = dv/dt","a_t = v² / R","a_t = R v","a_t = 0 toujours"],
@@ -496,6 +498,7 @@ chap([
 ]),
 // 17 Pendule élastique
 chap([
+["La période de l'énergie cinétique d'un pendule élastique de période propre T₀ est :","T₀ / 2","T₀","2 T₀","T₀ / 4"],
 ["x = X_m cos(ω₀ t + φ). À t = 0, le solide est lâché sans vitesse en x₀ = + X_m. La phase φ vaut :", "φ = 0", "φ = π", "φ = + π / 2", "φ = − π / 2"],
 ["x = X_m cos(ω₀ t + φ). À t = 0, le solide passe par O dans le sens positif. La phase φ vaut :", "φ = − π / 2", "φ = + π / 2", "φ = 0", "φ = π"],
 ["x = X_m cos(ω₀ t + φ). À t = 0, le solide passe par O dans le sens négatif. La phase φ vaut :", "φ = + π / 2", "φ = − π / 2", "φ = 0", "φ = π"],
@@ -616,6 +619,7 @@ chap([
 ]),
 // 21 Interférences lumineuses
 chap([
+["Deux franges sombres de deux radiations coïncident si :","(2k₁ + 1) λ₁ = (2k₂ + 1) λ₂","k₁ λ₁ = k₂ λ₂","k₁ λ₂ = k₂ λ₁","λ₁ = λ₂ seulement"],
 ["Quand la lumière passe de l'air dans l'eau, la grandeur qui ne change pas est :","sa fréquence","sa vitesse","sa longueur d'onde","sa direction dans tous les cas"],
 ["Quand la lumière traverse une fente très fine, elle s'élargit. C'est :","la diffraction","la dispersion","la réflexion","l'absorption"],
 ["Dans un milieu d'indice n, la vitesse de la lumière est :","c / n","c × n","n / c","c + n"],
@@ -667,6 +671,7 @@ chap([
 ]),
 // 23 Effet photoélectrique
 chap([
+["Pour une cellule et une lumière données, le courant de saturation est :","proportionnel à la puissance reçue","indépendant de la puissance reçue","inversement proportionnel à la puissance","proportionnel au potentiel d'arrêt"],
 ["On éclaire avec des ultraviolets une plaque de zinc chargée négativement, posée sur un électroscope. Les feuilles :","retombent","s'écartent davantage","ne bougent jamais","fondent"],
 ["Le potentiel d'arrêt dépend :","de la fréquence de la lumière et du métal","de la puissance de la lumière","du nombre de photons","de la distance de la lampe"],
 ["Le rendement quantique d'une cellule photoélectrique est :", "r = nombre d'électrons émis / nombre de photons reçus", "r = nombre de photons reçus / nombre d'électrons émis", "r = tension appliquée / potentiel d'arrêt", "r = fréquence seuil / fréquence reçue"],
@@ -748,6 +753,9 @@ chap([
 Q["7d"].push(
 // 25 Auto-induction
 chap([
+["Une lampe est en série avec une bobine. Quand on ferme l'interrupteur, elle :","brille avec un retard","brille tout de suite au maximum","ne brille jamais","brille puis s'éteint"],
+["Au moment de la rupture du courant dans un circuit RL :","la tension de la bobine saute, le courant reste continu","le courant saute, la tension reste continue","les deux sautent","aucun des deux ne change jamais"],
+["Un courant qui augmente linéairement traverse une bobine de résistance nulle. Sa tension est :","constante","nulle","croissante","sinusoïdale"],
 ["Le flux propre à travers une bobine d'inductance L parcourue par i est :", "φ = L i", "φ = L / i", "φ = i / L", "φ = L i²"],
 ["L'inductance L d'une bobine dépend :", "de ses caractéristiques géométriques", "de l'intensité du courant", "de la tension à ses bornes", "de la durée de fonctionnement"],
 ["Un dipôle (R ; L, r) est soumis à un échelon de tension E. Avec R_T = R + r, l'équation différentielle de i est :", "di/dt + (R_T / L) i = E / L", "di/dt + (L / R_T) i = E / L", "di/dt − (R_T / L) i = E", "di/dt + (R_T / L) i = 0"],
