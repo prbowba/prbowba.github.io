@@ -157,9 +157,9 @@ chap([
 ["Graphiquement, la vitesse à un instant t est liée à :","la pente de la tangente à la courbe x(t) à cet instant","l'aire sous la courbe","la valeur de x","l'ordonnée à l'origine"],
 ["Au cours du temps, la vitesse d'une réaction en général :","diminue","augmente","reste constante","est nulle au début"],
 ["Le temps de demi-réaction t½ est la durée au bout de laquelle :","x = x_f / 2","x = x_f","la réaction s'arrête","la vitesse est maximale"],
-["La vitesse de disparition d'un réactif A s'écrit :","v_A = −d[A]/dt","v_A = d[A]/dt","v_A = [A]/t","v_A = −[A]"],
+["La vitesse volumique de disparition d'un réactif A s'écrit :","v_A = −d[A]/dt","v_A = d[A]/dt","v_A = [A]/t","v_A = −[A]"],
 ["Pour aA + bB → …, la vitesse de réaction est liée à v_A par :","v = v_A / a","v = a v_A","v = v_A + a","v = v_A"],
-["La vitesse de réaction s'exprime en :","mol·L⁻¹·s⁻¹","mol","L/s","s⁻¹·mol"],
+["La vitesse volumique de réaction s'exprime en :","mol·L⁻¹·s⁻¹","mol","L/s","s⁻¹·mol"],
 ["La vitesse initiale est la vitesse :","à t = 0","à la fin","à t½","moyenne"],
 ["Plus la pente de la tangente est grande, plus la vitesse est :","grande","faible","nulle","négative"],
 ["Une méthode chimique de suivi consiste à :","doser des prélèvements après trempe","mesurer la masse de la verrerie","mesurer le volume du bécher","peser le solvant"],
@@ -169,10 +169,10 @@ chap([
 ],[
 ()=>{const C=pick([0.01,0.02,0.05,0.1]),V=ri(4,24,0.5);return XQ(N(`Dosage du diiode : I₂ + 2 S₂O₃²⁻ → 2 I⁻ + S₄O₆²⁻. Équivalence pour ${fx(V)} mL de thiosulfate à ${fx(C)} mol/L. Quantité de diiode dosée :`,C*V/2,"mmol",[C*V,2*C*V,C*V/4]),`n(S₂O₃²⁻) = C V = ${fx(C)} × ${fx(V)} = ${fx(C*V)} mmol.¶D'après l'équation, 1 mol de I₂ réagit avec 2 mol de S₂O₃²⁻.¶n(I₂) = ${fx(C*V)} / 2 = §`)},
 ()=>{const dx=ri(0.001,0.05,0.001),dt=ri(1,60),V=ri(0.1,2,0.1);return XQ(N(`L'avancement augmente de ${fx(dx)} mol en ${dt} min dans ${fx(V)} L. Vitesse volumique moyenne :`,dx/(V*dt),"mol·L⁻¹·min⁻¹",[dx/dt,dx*V/dt,dx/(V*dt*60)]),`Vitesse volumique moyenne : v = Δx / (V × Δt).¶v = ${fx(dx)} / (${fx(V)} × ${dt}) = §`)},
-()=>{const a=ri(1,10),b=ri(2,12),c=ri(2,30);return XQ(N(`La tangente à la courbe [P](t) à t₁ passe par (0 ; ${a} mmol/L) et (${b*10} min ; ${a+c} mmol/L). Vitesse de formation de P à t₁ :`,c/(b*10),"mmol·L⁻¹·min⁻¹",[(a+c)/(10*b),a/(10*b),c]),`La vitesse à t₁ est la pente de la tangente. On prend ses deux points.¶v = (${a+c} − ${a}) / (${b*10} − 0) = §`)},
+()=>{const a=ri(1,10),b=ri(2,12),c=ri(2,30);return XQ(N(`La tangente à la courbe [P](t) à t₁ passe par (0 ; ${a} mmol/L) et (${b*10} min ; ${a+c} mmol/L). Vitesse volumique de formation de P à t₁ :`,c/(b*10),"mmol·L⁻¹·min⁻¹",[(a+c)/(10*b),a/(10*b),c]),`La courbe donne une concentration : la vitesse volumique à t₁ est la pente de la tangente. On prend ses deux points.¶v = (${a+c} − ${a}) / (${b*10} − 0) = §`)},
 ()=>{const xf=ri(0.01,1,0.01);return XQ(N(`L'avancement final vaut ${fx(xf)} mol. À t½, l'avancement vaut :`,xf/2,"mol",[xf,xf/4,2*xf]),`À t½, l'avancement est la moitié de l'avancement final.¶x = x_f / 2 = ${fx(xf)} / 2 = §`)},
-()=>{const vA=ri(0.001,0.1,0.001),a=pick([2,3,5]);return XQ(N(`2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ → … ; l'oxalique disparaît à ${fx(vA)} mol·L⁻¹·s⁻¹. Vitesse de réaction (v = v(H₂C₂O₄) / 5) :`,vA/5,"mol·L⁻¹·s⁻¹",[vA*5,vA/2,vA]),`Le coefficient de H₂C₂O₄ dans l'équation est 5.¶v = v(H₂C₂O₄) / 5 = ${fx(vA)} / 5 = §`)},
-()=>{const C0=ri(0.1,1,0.05),k=pick([2,3,4]);return XQ(N(`[A] passe de ${fx(C0)} mol/L à ${fx(C0/k)} mol/L en ${k*10} s. Vitesse moyenne de disparition de A :`,(C0-C0/k)/(k*10),"mol·L⁻¹·s⁻¹",[C0/(k*10),(C0+C0/k)/(k*10),C0-C0/k]),`Vitesse moyenne de disparition : v = ([A]₀ − [A]) / Δt.¶v = (${fx(C0)} − ${fx(C0/k)}) / ${k*10} = §`)},
+()=>{const vA=ri(0.001,0.1,0.001),a=pick([2,3,5]);return XQ(N(`2 MnO₄⁻ + 5 H₂C₂O₄ + 6 H⁺ → … ; l'oxalique disparaît à ${fx(vA)} mol·L⁻¹·s⁻¹. Vitesse volumique de réaction (v = v(H₂C₂O₄) / 5) :`,vA/5,"mol·L⁻¹·s⁻¹",[vA*5,vA/2,vA]),`Le coefficient de H₂C₂O₄ dans l'équation est 5.¶v = v(H₂C₂O₄) / 5 = ${fx(vA)} / 5 = §`)},
+()=>{const C0=ri(0.1,1,0.05),k=pick([2,3,4]);return XQ(N(`[A] passe de ${fx(C0)} mol/L à ${fx(C0/k)} mol/L en ${k*10} s. Vitesse volumique moyenne de disparition de A :`,(C0-C0/k)/(k*10),"mol·L⁻¹·s⁻¹",[C0/(k*10),(C0+C0/k)/(k*10),C0-C0/k]),`Vitesse volumique moyenne de disparition : v = ([A]₀ − [A]) / Δt.¶v = (${fx(C0)} − ${fx(C0/k)}) / ${k*10} = §`)},
 ()=>{const t1=ri(5,60,5),x1=ri(0.001,0.02,0.001),t2=t1+ri(5,30,5),x2=x1+ri(0.001,0.02,0.001);return XQ(N(`x = ${fx(x1)} mol à t = ${t1} min et x = ${fx(x2)} mol à t = ${t2} min (V = 1 L). Vitesse moyenne entre ces instants :`,(x2-x1)/(t2-t1),"mol·L⁻¹·min⁻¹",[x2/t2,(x2+x1)/(t2-t1),(x2-x1)/t2]),`Vitesse moyenne : v = (x₂ − x₁) / (V × (t₂ − t₁)), avec V = 1 L.¶v = (${fx(x2)} − ${fx(x1)}) / (${t2} − ${t1}) = §`)}
 ]),
 // 7 Facteurs cinétiques
