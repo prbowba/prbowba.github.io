@@ -32,13 +32,16 @@ function composer(root,{video=false,label="Envoyer",ph="Écris ici…"}){
   <label class="btn sm">🖼️ Galerie<input type="file" accept="image/*" hidden data-k="img"></label>
   <label class="btn sm">📷 Caméra<input type="file" accept="image/*" capture="environment" hidden data-k="img"></label>
   <button class="btn sm" type="button" data-k="rec">🎤 Vocal</button>
-  ${video?'<label class="btn sm">🎬 Vidéo<input type="file" accept="video/*" hidden data-k="vid"></label>':""}
+  ${video?'<label class="btn sm">🎬 Vidéo<input type="file" accept="video/*" hidden data-k="vid"></label><label class="btn sm">📄 PDF<input type="file" accept="application/pdf,.pdf" hidden data-k="pdf"></label>':""}
  </div><div class="cprev"></div><p class="note cmsg" role="status"></p>
  <button class="btn main csend" type="button">${esc(label)}</button>`;
  const pv=root.querySelector(".cprev"),msg=root.querySelector(".cmsg"),rb=root.querySelector('[data-k="rec"]');
- const draw=()=>{pv.innerHTML=(st.img?`<div class="pv"><img src="${st.img}" alt=""><button type="button" class="btn sm" data-x="img">Retirer</button></div>`:"")+(st.aud?`<div class="pv"><audio controls src="${st.aud}"></audio><button type="button" class="btn sm" data-x="aud">Retirer</button></div>`:"")+(st.vid?`<div class="pv"><span>🎬 ${esc(st.vid.name)} (${(st.vid.size/1048576).toFixed(1)} Mo)</span><button type="button" class="btn sm" data-x="vid">Retirer</button></div>`:"")};
+ const draw=()=>{pv.innerHTML=(st.img?`<div class="pv"><img src="${st.img}" alt=""><button type="button" class="btn sm" data-x="img">Retirer</button></div>`:"")+(st.aud?`<div class="pv"><audio controls src="${st.aud}"></audio><button type="button" class="btn sm" data-x="aud">Retirer</button></div>`:"")+(st.vid?`<div class="pv"><span>${isPdf(st.vid)?"📄":"🎬"} ${esc(st.vid.name)} (${(st.vid.size/1048576).toFixed(1)} Mo)</span><button type="button" class="btn sm" data-x="vid">Retirer</button></div>`:"")};
  pv.addEventListener("click",e=>{const x=e.target.dataset.x;if(x){st[x]=x==="vid"?null:"";draw()}});
  root.querySelectorAll('[data-k="img"]').forEach(inp=>inp.addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;msg.textContent="Préparation de la photo…";try{st.img=await shrink(f,LIM.img);msg.textContent="";draw()}catch(_){msg.textContent="Image illisible."}}));
+ if(video)root.querySelector('[data-k="pdf"]').addEventListener("change",async e=>{const f=e.target.files[0];e.target.value="";if(!f)return;
+  if(f.size>10*1048576){msg.textContent="PDF trop lourd (10 Mo au maximum).";return}
+  if(!(await f.slice(0,1024).text()).includes("%PDF")){msg.textContent="Ce fichier n'est pas un PDF.";return}st.vid=f;msg.textContent="";draw()});
  if(video)root.querySelector('[data-k="vid"]').addEventListener("change",e=>{const f=e.target.files[0];e.target.value="";if(!f)return;if(f.size>25*1048576){msg.textContent="Vidéo trop lourde (25 Mo au maximum). Raccourcis-la ou envoie un lien YouTube.";return}st.vid=f;msg.textContent="";draw()});
  rb.addEventListener("click",async()=>{
   if(st.rec){st.rec.stop();return}
@@ -51,18 +54,33 @@ function composer(root,{video=false,label="Envoyer",ph="Écris ici…"}){
    mr.start(1000);st.rec=mr;rb.classList.add("recing");tm=setInterval(()=>{const sec=Math.floor((Date.now()-t0)/1000);rb.textContent=`⏹ Arrêter ${Math.floor(sec/60)}:${String(sec%60).padStart(2,"0")}`;if(sec>=120)mr.stop()},300)
   }catch(e){msg.textContent="Micro refusé : autorise le micro pour enregistrer un vocal."}});
  return{st,msg,btn:root.querySelector(".csend"),text:()=>root.querySelector(".ctx").value.trim(),reset(){root.querySelector(".ctx").value="";st.img="";st.aud="";st.vid=null;draw()}}}
-/* vidéo en morceaux */
+/* vidéo ou PDF en morceaux (vm : type MIME, suivi du nom du fichier pour un PDF) */
+const isPdf=f=>f.type==="application/pdf"||/\.pdf$/i.test(f.name);
+const pdfNom=m=>(String(m).split(";name=")[1]||"Document").replace(/\.pdf$/i,"").replace(/[\\/:*?"<>|\u0000-\u001f]/g," ").trim()||"Document";
 async function upVideo(aid,file,msg){const d=await blob2url(file),b64=d.slice(d.indexOf(",")+1),CH=700000,n=Math.ceil(b64.length/CH);
- for(let i=0;i<n;i++){msg.textContent=`Envoi de la vidéo… ${Math.round(100*i/n)} %`;await api(`/vc?documentId=${aid}-${i}`,{method:"POST",body:JSON.stringify({fields:{d:S(b64.slice(i*CH,(i+1)*CH))}})},1)}
- return{n,mime:file.type||"video/mp4"}}
+ for(let i=0;i<n;i++){msg.textContent=`Envoi ${isPdf(file)?"du PDF":"de la vidéo"}… ${Math.round(100*i/n)} %`;await api(`/vc?documentId=${aid}-${i}`,{method:"POST",body:JSON.stringify({fields:{d:S(b64.slice(i*CH,(i+1)*CH))}})},1)}
+ return{n,mime:isPdf(file)?"application/pdf;name="+file.name.slice(0,70):file.type||"video/mp4"}}
 async function playVideo(btn){const aid=btn.dataset.v,n=+btn.dataset.n,mime=btn.dataset.m;btn.disabled=true;let parts=[];
  try{for(let i=0;i<n;i++){btn.textContent=`Chargement ${Math.round(100*i/n)} %`;const j=await api(`/vc/${aid}-${i}`);parts.push(val(j.fields.d))}
   const bin=atob(parts.join("")),u8=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u8[i]=bin.charCodeAt(i);
+  if(mime.startsWith("application/pdf")){await showPdf(btn,u8,pdfNom(mime));return}
   const v=document.createElement("video");v.controls=true;v.playsInline=true;v.src=URL.createObjectURL(new Blob([u8],{type:mime}));v.className="vid";btn.replaceWith(v);v.play().catch(()=>{})}
- catch(e){btn.disabled=false;btn.textContent="▶ Vidéo (réessayer)"}}
+ catch(e){btn.disabled=false;btn.textContent=mime.startsWith("application/pdf")?"📄 PDF (réessayer)":"▶ Vidéo (réessayer)"}}
+/* PDF : téléchargement + pages affichées dans l'application */
+async function showPdf(btn,u8,nom){const box=document.createElement("div");box.className="pdfb";box.dataset.v=btn.dataset.v;box.dataset.n=btn.dataset.n;
+ const url=URL.createObjectURL(new Blob([u8],{type:"application/pdf"}));
+ box.innerHTML=`<a class="btn sm main" href="${url}" download="${esc(nom)}.pdf">⬇ Télécharger le PDF · تحميل</a><p class="note"></p><div class="pdfp"></div>`;btn.replaceWith(box);
+ const m=box.querySelector(".note"),pp=box.querySelector(".pdfp");
+ try{const base=new URL("lib/",location.href).href,L=await import(base+"pdf.js");L.GlobalWorkerOptions.workerSrc=base+"pdf.worker.js";
+  const doc=await L.getDocument({data:u8.slice(),standardFontDataUrl:base,wasmUrl:base}).promise,N=Math.min(doc.numPages,30);
+  for(let i=1;i<=N&&box.isConnected;i++){m.textContent=`Affichage de la page ${i} sur ${doc.numPages}…`;const p=await doc.getPage(i),v=p.getViewport({scale:1}),vp=p.getViewport({scale:1300/v.width}),c=document.createElement("canvas");c.width=Math.round(vp.width);c.height=Math.round(vp.height);
+   await p.render({canvas:c,canvasContext:c.getContext("2d"),viewport:vp,background:"#fff"}).promise;
+   const b=await new Promise(k=>c.toBlob(k,"image/jpeg",.85)),im=document.createElement("img");im.alt="Page "+i;im.src=URL.createObjectURL(b);pp.append(im);c.width=c.height=0}
+  m.textContent=doc.numPages>N?`Les ${N} premières pages sont affichées : télécharge le PDF pour voir la suite.`:"";doc.loadingTask.destroy()}
+ catch(e){m.textContent="Télécharge le PDF pour l'ouvrir. حمّل الملف لفتحه."}}
 document.addEventListener("click",e=>{const b=e.target.closest("button[data-v]");if(b)playVideo(b)});
 /* ---------- affichage ---------- */
-const media=o=>(o.texte?`<p>${esc(o.texte)}</p>`:"")+(o.img?`<a href="${o.img}" target="_blank" rel="noopener"><img class="aqi" src="${o.img}" alt="Photo"></a>`:"")+(o.aud?`<audio class="aud" controls preload="none" src="${o.aud}"></audio>`:"")+(o.vn?`<button class="btn sm vbtn" type="button" data-v="${o.id}" data-n="${o.vn}" data-m="${esc(o.vm)}">▶ Voir la vidéo</button>`:"");
+const media=o=>(o.texte?`<p>${esc(o.texte)}</p>`:"")+(o.img?`<a href="${o.img}" target="_blank" rel="noopener"><img class="aqi" src="${o.img}" alt="Photo"></a>`:"")+(o.aud?`<audio class="aud" controls preload="none" src="${o.aud}"></audio>`:"")+(o.vn?`<button class="btn sm vbtn" type="button" data-v="${o.id}" data-n="${o.vn}" data-m="${esc(o.vm)}">${String(o.vm).startsWith("application/pdf")?`📄 ${esc(pdfNom(o.vm))}.pdf · فتح`:"▶ Voir la vidéo"}</button>`:"");
 const qcard=(q,col,extra="")=>`<div class="aq${q.pr?" ok":""}" data-q="${q.id}" data-c="${col}">
  <div class="aqh"><b>${esc(q.nom||"Élève")} · ${esc(q.classe)}${q.chap?" · "+esc(q.chap):""}</b><span>${fmt(q.ts)}</span></div>
  ${media(q)}
@@ -78,14 +96,15 @@ async function openThread(card,isProf){const thr=card.querySelector(".thr");if(!
  if(!isProf&&col==="pq"&&!ls.get("mesq",[]).some(m=>m.id===qid)){thr.querySelector(".cmp").remove();return}
  const vis=isProf&&col==="fq";if(vis)thr.querySelector(".cmp").insertAdjacentHTML("beforebegin",sec?`<div class="aopt vis"><label><input type="radio" name="v${qid}" value="all" checked> 🌐 Réponse visible par <b>tous</b></label><label><input type="radio" name="v${qid}" value="me"> 🔒 Réponse visible <b>seulement par l'auteur</b> de la question</label></div>`:'<p class="note">Cette question date d\'avant l\'option « réponse privée » : votre réponse sera visible par tous.</p>');
  const c=composer(thr.querySelector(".cmp"),{video:isProf,label:isProf?"Répondre (professeur)":"Envoyer ma réponse",ph:isProf?"Votre réponse… ردك":"Ta réponse… جوابك"});
- c.btn.addEventListener("click",async()=>{const tx=c.text();if(!tx&&!c.st.img&&!c.st.aud&&!c.st.vid){c.msg.textContent="Écris, ajoute une photo ou un vocal.";return}
+ c.btn.addEventListener("click",async()=>{const tx=c.text();if(!tx&&!c.st.img&&!c.st.aud&&!c.st.vid){c.msg.textContent=isProf?"Écrivez, ou ajoutez une photo, un vocal, une vidéo ou un PDF.":"Écris, ajoute une photo ou un vocal.";return}
   if(c.st.rec){c.msg.textContent="Arrête d'abord l'enregistrement.";return}
   c.btn.disabled=true;c.msg.textContent="Envoi…";const aid=rid(),ts=Date.now();
   const f={nom:S(isProf?"Pr Bowba Yousseve":(($("anom")&&$("anom").value.trim())||ls.get("anom","")).slice(0,80)),role:S(isProf?"prof":"eleve"),texte:S(tx.slice(0,3000)),ts:I(ts)};
   if(c.st.img)f.img=S(c.st.img);if(c.st.aud)f.aud=S(c.st.aud);
   try{if(isProf&&c.st.vid){const v=await upVideo(aid,c.st.vid,c.msg);f.vn=I(v.n);f.vm=S(v.mime)}
    const priv=vis&&sec&&(thr.querySelector(`input[name="v${qid}"]:checked`)||{}).value==="me";
-   await api(priv?`/fq/${qid}/x/${sec}/a?documentId=${aid}`:`/${col}/${qid}/a?documentId=${aid}`,{method:"POST",body:JSON.stringify({fields:f})},isProf);
+   const env=()=>api(priv?`/fq/${qid}/x/${sec}/a?documentId=${aid}`:`/${col}/${qid}/a?documentId=${aid}`,{method:"POST",body:JSON.stringify({fields:f})},isProf);
+   try{await env()}catch(e){if(e.status!==403||!f.vm||!val(f.vm).includes(";name="))throw e;f.vm=S("application/pdf");await env()}
    let nr=+card.dataset.nr||0,pp=+card.dataset.pp||0;if(priv){pp++;card.dataset.pp=pp}else{nr++;card.dataset.nr=nr}
    const upd=isProf?(priv?{pp:I(pp),lt:I(ts)}:{nr:I(nr),lt:I(ts),pr:B(true)}):{nr:I(nr),lt:I(ts)};
    await api(`/${col}/${qid}?${Object.keys(upd).map(k=>"updateMask.fieldPaths="+k).join("&")}`,{method:"PATCH",body:JSON.stringify({fields:upd})},isProf).catch(()=>{});
