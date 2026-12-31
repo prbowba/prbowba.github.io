@@ -318,6 +318,8 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Galilée a montré que, sans l'action de l'air :","tous les corps tombent de la même façon","un corps lourd tombe plus vite","un corps léger tombe plus vite","aucun corps ne tombe"],
+["Sur la Lune, sans air, on lâche ensemble un marteau et une plume de la même hauteur :","ils touchent le sol en même temps","le marteau arrive le premier","la plume arrive la première","ils restent en l'air"],
 ["Un livre est posé sur une table. Pour le système {livre}, la réaction de la table est une force :","extérieure, car la table est hors du système","intérieure, car la table touche le livre","intérieure, car la table est dans le système","extérieure, car le livre est immobile"],
 ["Un livre est posé sur une table. Pour le système {livre + table}, la réaction de la table sur le livre est une force :","intérieure, car la table et le livre sont dans le système","extérieure, car la table est hors du système","extérieure, car elle est opposée au poids","intérieure, car sa valeur est nulle"],
 ["Deux solides A et B sont reliés par un fil et tirés par une force F. Pour calculer directement l'accélération, sans la tension, on choisit le système :","{A + fil + B}","{A} seul","{B} seul","{fil} seul"],

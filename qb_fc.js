@@ -565,6 +565,8 @@ const EXPL={
 "Pour le système {solide + Terre}, le poids du solide est une force :": "Le poids est exercé par la Terre, qui fait partie du système : c'est une force intérieure.",
 "Un livre est posé sur une table. Pour le système {livre}, la réaction de la table est une force :": "On cherche quel corps exerce la force : c'est la table. Elle n'est pas dans le système {livre}, donc la force est extérieure.",
 "Un livre est posé sur une table. Pour le système {livre + table}, la réaction de la table sur le livre est une force :": "La force s'exerce entre deux corps du même système : elle est intérieure.",
+"Galilée a montré que, sans l'action de l'air :": "En chute libre, l'accélération est égale à g pour tous les corps, quelle que soit leur masse.",
+"Sur la Lune, sans air, on lâche ensemble un marteau et une plume de la même hauteur :": "Sans air, chaque corps est soumis à son poids seulement : les deux ont la même accélération.",
 "Le principe des actions réciproques : F_A/B =": "Les deux forces ont la même droite d'action, la même valeur et des sens contraires : F_A/B = − F_B/A.",
 "Pour un objet posé sur un plan horizontal immobile, la réaction normale R_N :": "L'objet est en équilibre sous deux forces : elles ont la même droite d'action, la même valeur et des sens contraires.",
 "L'unité de la force est :": "D'après F = m a : l'unité est kg × m·s⁻². Donc 1 N = 1 kg·m·s⁻².",
