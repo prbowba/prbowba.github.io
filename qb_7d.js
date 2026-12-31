@@ -316,6 +316,18 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Un système pseudo-isolé est un système :","soumis à des forces extérieures qui se compensent","soumis à aucune force extérieure","soumis à son poids seulement","sans masse"],
+["Le référentiel géocentrique a pour origine :","le centre de la Terre","le centre du Soleil","un point de la surface de la Terre","le centre de la Lune"],
+["Pour étudier le mouvement des planètes, on choisit le référentiel :","héliocentrique","terrestre","géocentrique","lié à une planète"],
+["Deux objets A et B sont reliés par un fil. Pour le système {A + fil + B}, la tension du fil est une force :","intérieure","extérieure","non définie","égale au poids de A"],
+["Une force est conservative si son travail entre deux points :","ne dépend pas du chemin suivi","dépend du chemin suivi","est toujours positif","est toujours nul"],
+["Le travail d'une force est moteur lorsque l'angle θ entre la force et le déplacement est :","compris entre 0 et 90° (90° exclu)","égal à 90°","compris entre 90° et 180° (90° exclu)","égal à 180°"],
+["Un solide monte un plan incliné. Le travail de son poids est :","résistant","moteur","nul","égal à celui de la réaction normale"],
+["Un solide se déplace sur un plan horizontal. Le travail de son poids est :","nul","moteur","résistant","égal à m g × AB"],
+["Le travail d'une force de frottement constante f pendant un déplacement rectiligne AB est :","W = − f × AB","W = + f × AB","W = 0","W = − f / AB"],
+["Un solide glisse avec un frottement f. La valeur de la réaction totale du plan est :","R = √<span class=\"rt\">R_N² + f²</span>","R = R_N + f","R = R_N − f","R = √<span class=\"rt\">R_N² − f²</span>"],
+["Sans frottement, la réaction du plan sur un solide qui glisse est :","perpendiculaire au plan","verticale dans tous les cas","parallèle au plan","inclinée dans le sens contraire du mouvement"],
+["Un solide descend un plan incliné d'angle α en MRU, sans force motrice. La réaction totale du plan est :","verticale et égale à m g","perpendiculaire au plan et égale à m g cos α","parallèle au plan et égale à m g sin α","verticale et égale à m g cos α"],
 ["Un solide est en chute libre lorsqu'il est soumis :","à son poids seulement","à son poids et au frottement de l'air","à aucune force","à une force motrice et à son poids"],
 ["D'après la RFD, l'accélération d'un solide en chute libre est :","égale à g, quelle que soit la masse","proportionnelle à la masse","nulle","inversement proportionnelle à la masse"],
 ["Une balle est lancée verticalement vers le haut (air négligé). Au sommet de sa trajectoire :","v = 0 et a = g","v = 0 et a = 0","v = g et a = 0","v est maximale et a = g"],
