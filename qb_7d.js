@@ -316,6 +316,11 @@ chap([
 ]),
 // 12 RFD
 chap([
+["La variation de l'énergie potentielle de pesanteur est égale à :","ΔE_pp = − W(P)","ΔE_pp = + W(P)","ΔE_pp = W(P) + W(f)","ΔE_pp = 0 toujours"],
+["L'énergie potentielle élastique d'un ressort de raideur k allongé de x est :","E_pe = ½ k x²","E_pe = k x","E_pe = k x²","E_pe = ½ k x"],
+["La variation de l'énergie potentielle élastique est égale à :","ΔE_pe = − W(T)","ΔE_pe = + W(T)","ΔE_pe = − W(P)","ΔE_pe = − W(f)"],
+["On double la déformation x d'un ressort. Son énergie potentielle élastique est multipliée par :","4","2","8","1 / 2"],
+["Un ressort est comprimé de x, puis allongé de x. Son énergie potentielle élastique :","est la même dans les deux cas","est négative pour la compression","est plus grande pour l'allongement","est nulle pour la compression"],
 ["Quelles lois de Newton s'appliquent seulement dans un référentiel galiléen ?","la première et la deuxième","les trois lois","la troisième seulement","la deuxième et la troisième"],
 ["La troisième loi de Newton (actions réciproques) est valable :","dans tous les référentiels","dans les référentiels galiléens seulement","dans le référentiel géocentrique seulement","seulement si les corps sont au repos"],
 ["Un solide monte un plan incliné, tiré par une force motrice, sans frottement. Son énergie mécanique :","augmente","reste constante","diminue","s'annule"],
@@ -329,7 +334,7 @@ chap([
 ["Un solide lâché descend un plan incliné, sans frottement ni force motrice. Alors :","E_c augmente, E_p diminue et E_m reste constante","E_c diminue, E_p augmente et E_m reste constante","E_c augmente, E_p diminue et E_m diminue","E_c, E_p et E_m augmentent"],
 ["Un solide glisse, sans force motrice, avec un frottement constant f. La variation de l'énergie mécanique entre A et B est :","ΔE_m = −f × AB","ΔE_m = 0","ΔE_m = +f × AB","ΔE_m = m g × AB"],
 ["Le travail du poids entre A et B est relié à l'énergie potentielle par :","W(P) = −ΔE_p","W(P) = +ΔE_p","W(P) = ΔE_m","W(P) = 0 toujours"],
-["Sur les courbes d'énergie d'un solide en mouvement, la courbe de E_m est une droite horizontale. On en déduit que :","il n'y a pas de frottement","la vitesse est constante","le solide est immobile","l'énergie potentielle est nulle"],
+["Sur les courbes d'énergie d'un solide en mouvement, la courbe de E_m est une droite horizontale. On en déduit que :","aucune force non conservative ne travaille","la vitesse est constante","le solide est immobile","l'énergie potentielle est nulle"],
 ["Un solide glisse avec un frottement constant f. La pente de la droite E_m en fonction du déplacement x est :","−f","+f","m g","m a"],
 ["Un solide est lâché sans vitesse. Sur le graphique des énergies en fonction de x, la courbe qui passe par l'origine est celle de :","l'énergie cinétique","l'énergie potentielle","l'énergie mécanique","la chaleur perdue seulement"],
 ["Le mouvement d'un satellite de la Terre s'étudie dans le référentiel :","géocentrique","terrestre","lié au satellite","lié à une voiture"],

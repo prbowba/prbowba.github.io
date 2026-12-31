@@ -1,6 +1,6 @@
 // Service worker : l'application fonctionne aussi sans connexion après la première visite.
-const V="qcm-bowba-v153";
-const CORE=["./","./index.html","./manifest.webmanifest","./chap.js?v=153","./exos.js?v=153","./engine.js?v=153","./aide.js?v=153","./devoir.js?v=153","./vis.js?v=153","./bac.js?v=153","./qb_2as.js?v=153","./qb_3as.js?v=153","./qb_4as.js?v=153","./qb_5e.js?v=153","./qb_6e.js?v=153","./qb_7d.js?v=153","./qb_fc.js?v=153","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
+const V="qcm-bowba-v154";
+const CORE=["./","./index.html","./manifest.webmanifest","./chap.js?v=154","./exos.js?v=154","./engine.js?v=154","./aide.js?v=154","./devoir.js?v=154","./vis.js?v=154","./bac.js?v=154","./qb_2as.js?v=154","./qb_3as.js?v=154","./qb_4as.js?v=154","./qb_5e.js?v=154","./qb_6e.js?v=154","./qb_7d.js?v=154","./qb_fc.js?v=154","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="rep-data"&&k!=="qcm-vid"&&k!=="qcm-cours").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
 self.addEventListener("fetch",e=>{
@@ -11,7 +11,7 @@ self.addEventListener("fetch",e=>{
   // réseau d'abord pour la page (mises à jour), cache d'abord pour le reste
   if(e.request.mode==="navigate"){const page=u.pathname.endsWith("/")||u.pathname.endsWith("/index.html");e.respondWith((page?fetch(e.request.url,{cache:"no-cache"}):fetch(e.request)).then(r=>{if(page&&r.ok){const c=r.clone();caches.open(V).then(x=>x.put("./index.html",c))}return r}).catch(()=>caches.match("./index.html")));return}
   // cours : gardés sur le téléphone d'une version à l'autre
-  const N=/\/(rs\/\w+\/k\d\db?|ex\/\w+\/c\d\dx\d\d)\.webp$/.test(u.pathname)?"qcm-cours":V;
+  const N=/\/(rs\/\w+\/k\d\d[bc]?|ex\/\w+\/c\d\dx\d\d)\.webp$/.test(u.pathname)?"qcm-cours":V;
   e.respondWith(caches.match(e.request).then(h=>h||fetch(e.request).then(r=>{if(r.ok){const c=r.clone();caches.open(N).then(x=>x.put(e.request,c))}return r})));
 });
 
