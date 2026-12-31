@@ -316,13 +316,16 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Un solide monte un plan incliné, tiré par une force motrice, sans frottement. Son énergie mécanique :","augmente","reste constante","diminue","s'annule"],
+["L'énergie mécanique d'un solide est constante si :","aucune force non conservative ne travaille","il n'y a pas de frottement, même avec une force motrice","la vitesse est constante, même en montée","le poids ne travaille pas, même avec frottement"],
+["Un treuil fait monter une charge à vitesse constante. Pendant la montée :","E_c est constante et E_m augmente","E_c et E_m sont constantes","E_c augmente et E_m est constante","E_c est constante et E_m diminue"],
 ["Le théorème de l'énergie mécanique : la variation ΔE_m est égale à la somme des travaux :","des forces non conservatives","de toutes les forces extérieures","des forces conservatives","du poids seulement"],
 ["Le théorème de l'énergie cinétique : la variation ΔE_c est égale à la somme des travaux :","des forces extérieures","des forces non conservatives seulement","du poids seulement","des frottements seulement"],
 ["Laquelle de ces forces est non conservative ?","la force de frottement","le poids","la tension d'un ressort","la force de gravitation"],
 ["L'énergie potentielle de pesanteur d'un solide à l'altitude z (E_p = 0 pour z = 0) est :","E_p = m g z","E_p = ½ m z²","E_p = m z","E_p = −m g z²"],
 ["L'énergie mécanique d'un solide est :","la somme de E_c et de E_p","la différence entre E_c et E_p","le produit de E_c par E_p","le travail du poids"],
-["Un solide descend un plan incliné sans frottement. Alors :","E_c augmente, E_p diminue et E_m reste constante","E_c diminue, E_p augmente et E_m reste constante","E_c augmente, E_p diminue et E_m diminue","E_c, E_p et E_m augmentent"],
-["Avec un frottement constant f, la variation de l'énergie mécanique entre A et B est :","ΔE_m = −f × AB","ΔE_m = 0","ΔE_m = +f × AB","ΔE_m = m g × AB"],
+["Un solide lâché descend un plan incliné, sans frottement ni force motrice. Alors :","E_c augmente, E_p diminue et E_m reste constante","E_c diminue, E_p augmente et E_m reste constante","E_c augmente, E_p diminue et E_m diminue","E_c, E_p et E_m augmentent"],
+["Un solide glisse, sans force motrice, avec un frottement constant f. La variation de l'énergie mécanique entre A et B est :","ΔE_m = −f × AB","ΔE_m = 0","ΔE_m = +f × AB","ΔE_m = m g × AB"],
 ["Le travail du poids entre A et B est relié à l'énergie potentielle par :","W(P) = −ΔE_p","W(P) = +ΔE_p","W(P) = ΔE_m","W(P) = 0 toujours"],
 ["Sur les courbes d'énergie d'un solide en mouvement, la courbe de E_m est une droite horizontale. On en déduit que :","il n'y a pas de frottement","la vitesse est constante","le solide est immobile","l'énergie potentielle est nulle"],
 ["Un solide glisse avec un frottement constant f. La pente de la droite E_m en fonction du déplacement x est :","−f","+f","m g","m a"],
@@ -357,7 +360,7 @@ chap([
 ["Le travail de la réaction normale R_N lors d'un glissement sur un plan est :","nul","moteur","résistant","égal au travail du poids"],
 ["Pour un MRUV, la relation indépendante du temps est :","v² − v₀² = 2a(x − x₀)","v − v₀ = 2a(x − x₀)","v² + v₀² = 2ax","v = a t²"],
 ["Sur un plan incliné, la réaction totale R = R_N + f fait avec la normale un angle φ tel que :","tan φ = f / R_N","tan φ = R_N / f","sin φ = f / R_N","φ = α toujours"],
-["En descendant un plan incliné avec frottement, l'énergie mécanique d'un solide :","diminue","augmente","reste constante","s'annule"],
+["Un solide descend un plan incliné avec frottement, sans force motrice. Son énergie mécanique :","diminue","augmente","reste constante","s'annule"],
 ["Pour un solide sur un plan incliné, on choisit l'axe Ox :","parallèle à la ligne de plus grande pente","vertical","horizontal","perpendiculaire au plan"],
 ["Un skieur est tiré à vitesse constante. La somme vectorielle des forces qui s'exercent sur lui est :", "nulle", "dirigée dans le sens du mouvement", "égale à son poids", "opposée au mouvement"],
 ],[
