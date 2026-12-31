@@ -288,6 +288,8 @@ chap([
 ]),
 // 11 Cinématique (rappel)
 chap([
+["Le référentiel géocentrique a pour origine :","le centre de la Terre","le centre du Soleil","un point de la surface de la Terre","le centre de la Lune"],
+["Pour étudier le mouvement des planètes, on choisit le référentiel :","héliocentrique","terrestre","géocentrique","lié à une planète"],
 ["Sur un enregistrement à intervalles de temps égaux θ, les déplacements successifs augmentent toujours de r. L'accélération est :","a = r / θ²","a = r / θ","a = r × θ²","a = r / (2θ)"],
 ["Des déplacements successifs égaux, pendant des durées égales, correspondent à un :","MRU","MRUV accéléré","MRUV retardé","mouvement circulaire"],
 ["Dans la base de Frenet, l'accélération s'écrit :","a = a_t T + a_n N","a = a_x i + a_y j uniquement","a = v T","a = a_n T"],
@@ -326,8 +328,6 @@ chap([
 ["Un solide descend un plan incliné d'angle α en MRU, sans force motrice. Le coefficient de frottement est :","μ = tan α","μ = sin α","μ = cos α","μ = 1 / tan α"],
 ["On double la masse d'un solide qui glisse sur le même plan. Le coefficient de frottement :","ne change pas","double","est divisé par 2","est multiplié par 4"],
 ["Un système pseudo-isolé est un système :","soumis à des forces extérieures qui se compensent","soumis à aucune force extérieure","soumis à son poids seulement","sans masse"],
-["Le référentiel géocentrique a pour origine :","le centre de la Terre","le centre du Soleil","un point de la surface de la Terre","le centre de la Lune"],
-["Pour étudier le mouvement des planètes, on choisit le référentiel :","héliocentrique","terrestre","géocentrique","lié à une planète"],
 ["Deux objets A et B sont reliés par un fil. Pour le système {A + fil + B}, la tension du fil est une force :","intérieure","extérieure","non définie","égale au poids de A"],
 ["Une force est conservative si son travail entre deux points :","ne dépend pas du chemin suivi","dépend du chemin suivi","est toujours positif","est toujours nul"],
 ["Le travail d'une force est moteur lorsque l'angle θ entre la force et le déplacement est :","compris entre 0 et 90° (90° exclu)","égal à 90°","compris entre 90° et 180° (90° exclu)","égal à 180°"],
