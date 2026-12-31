@@ -316,6 +316,14 @@ chap([
 ]),
 // 12 RFD
 chap([
+["L'énergie potentielle de pesanteur d'un solide à l'altitude z (E_p = 0 pour z = 0) est :","E_p = m g z","E_p = ½ m z²","E_p = m z","E_p = −m g z²"],
+["L'énergie mécanique d'un solide est :","la somme de E_c et de E_p","la différence entre E_c et E_p","le produit de E_c par E_p","le travail du poids"],
+["Un solide descend un plan incliné sans frottement. Alors :","E_c augmente, E_p diminue et E_m reste constante","E_c diminue, E_p augmente et E_m reste constante","E_c augmente, E_p diminue et E_m diminue","E_c, E_p et E_m augmentent"],
+["Avec un frottement constant f, la variation de l'énergie mécanique entre A et B est :","ΔE_m = −f × AB","ΔE_m = 0","ΔE_m = +f × AB","ΔE_m = m g × AB"],
+["Le travail du poids entre A et B est relié à l'énergie potentielle par :","W(P) = −ΔE_p","W(P) = +ΔE_p","W(P) = ΔE_m","W(P) = 0 toujours"],
+["Sur les courbes d'énergie d'un solide en mouvement, la courbe de E_m est une droite horizontale. On en déduit que :","il n'y a pas de frottement","la vitesse est constante","le solide est immobile","l'énergie potentielle est nulle"],
+["Un solide glisse avec un frottement constant f. La pente de la droite E_m en fonction du déplacement x est :","−f","+f","m g","m a"],
+["Un solide est lâché sans vitesse. Sur le graphique des énergies en fonction de x, la courbe qui passe par l'origine est celle de :","l'énergie cinétique","l'énergie potentielle","l'énergie mécanique","la chaleur perdue seulement"],
 ["Le mouvement d'un satellite de la Terre s'étudie dans le référentiel :","géocentrique","terrestre","lié au satellite","lié à une voiture"],
 ["Dans la relation fondamentale de la dynamique, on additionne :","les forces extérieures au système","les forces intérieures au système","seulement le poids","toutes les vitesses"],
 ["À l'intérieur d'une piste circulaire lisse, la projection de la RFD sur l'axe normal au point le plus bas donne :", "R_N − m g = m v² / R", "m g − R_N = m v² / R", "R_N + m g = m v² / R", "R_N = m g"],
