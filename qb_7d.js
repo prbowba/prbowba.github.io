@@ -316,6 +316,8 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Deux solides A et B sont reliés par un fil et tirés par une force F. Pour calculer directement l'accélération, sans la tension, on choisit le système :","{A + fil + B}","{A} seul","{B} seul","{fil} seul"],
+["Pour le système {solide + Terre}, le poids du solide est une force :","intérieure","extérieure","non définie","de frottement"],
 ["Un solide glisse sur un plan. Le coefficient de frottement μ est égal à :","f / R_N","R_N / f","f / R","f × R_N"],
 ["L'unité du coefficient de frottement est :","aucune : il est sans unité","le newton","le newton par kilogramme","le joule"],
 ["Un solide glisse sur un plan incliné d'angle α, avec un coefficient de frottement μ. La force de frottement est :","f = μ m g cos α","f = μ m g","f = μ m g sin α","f = m g cos α / μ"],

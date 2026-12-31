@@ -562,6 +562,8 @@ const EXPL={
 "Un solide glisse sur un plan incliné d'angle α, avec un coefficient de frottement μ. La force de frottement est :": "f = μ R_N et, sur un plan incliné, R_N = m g cos α.",
 "Un solide descend un plan incliné d'angle α en MRU, sans force motrice. Le coefficient de frottement est :": "MRU : f = m g sin α et R_N = m g cos α, donc μ = f / R_N = tan α.",
 "On double la masse d'un solide qui glisse sur le même plan. Le coefficient de frottement :": "μ dépend des surfaces en contact. f et R_N doublent toutes les deux, leur quotient reste le même.",
+"Deux solides A et B sont reliés par un fil et tirés par une force F. Pour calculer directement l'accélération, sans la tension, on choisit le système :": "Pour ce système, les tensions du fil sont des forces intérieures : elles ne comptent pas dans la RFD.",
+"Pour le système {solide + Terre}, le poids du solide est une force :": "Le poids est exercé par la Terre, qui fait partie du système : c'est une force intérieure.",
 "Le principe des actions réciproques : F_A/B =": "Les deux forces ont la même droite d'action, la même valeur et des sens contraires : F_A/B = − F_B/A.",
 "Pour un objet posé sur un plan horizontal immobile, la réaction normale R_N :": "L'objet est en équilibre sous deux forces : elles ont la même droite d'action, la même valeur et des sens contraires.",
 "L'unité de la force est :": "D'après F = m a : l'unité est kg × m·s⁻². Donc 1 N = 1 kg·m·s⁻².",
