@@ -316,6 +316,8 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Quelles lois de Newton s'appliquent seulement dans un référentiel galiléen ?","la première et la deuxième","les trois lois","la troisième seulement","la deuxième et la troisième"],
+["La troisième loi de Newton (actions réciproques) est valable :","dans tous les référentiels","dans les référentiels galiléens seulement","dans le référentiel géocentrique seulement","seulement si les corps sont au repos"],
 ["Un solide monte un plan incliné, tiré par une force motrice, sans frottement. Son énergie mécanique :","augmente","reste constante","diminue","s'annule"],
 ["L'énergie mécanique d'un solide est constante si :","aucune force non conservative ne travaille","il n'y a pas de frottement, même avec une force motrice","la vitesse est constante, même en montée","le poids ne travaille pas, même avec frottement"],
 ["Un treuil fait monter une charge à vitesse constante. Pendant la montée :","E_c est constante et E_m augmente","E_c et E_m sont constantes","E_c augmente et E_m est constante","E_c est constante et E_m diminue"],

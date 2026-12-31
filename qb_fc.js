@@ -534,6 +534,8 @@ const EXPL={
 "Le référentiel galiléen est un référentiel où :": "Par définition, un référentiel est galiléen si le principe d'inertie y est vérifié.",
 "Sur un plan incliné sans frottement, l'accélération d'un solide qui glisse est :": "On projette la RFD sur l'axe du mouvement : m g sin α = m a.¶Donc a = g sin α.",
 "Pour l'étude d'un solide, on commence par :": "Il faut d'abord savoir quel objet on étudie, dans quel référentiel, et quelles forces il subit. Ensuite on applique la RFD.",
+"Quelles lois de Newton s'appliquent seulement dans un référentiel galiléen ?": "La 1re et la 2e loi exigent un référentiel galiléen. La 3e loi (actions réciproques) est vraie dans tous les référentiels.",
+"La troisième loi de Newton (actions réciproques) est valable :": "Les forces d'interaction ne dépendent pas du référentiel choisi : F_A/B = − F_B/A, que le référentiel soit galiléen ou non.",
 "Le principe des actions réciproques : F_A/B =": "Les deux forces ont la même droite d'action, la même valeur et des sens contraires : F_A/B = − F_B/A.",
 "Pour un objet posé sur un plan horizontal immobile, la réaction normale R_N :": "L'objet est en équilibre sous deux forces : elles ont la même droite d'action, la même valeur et des sens contraires.",
 "L'unité de la force est :": "D'après F = m a : l'unité est kg × m·s⁻². Donc 1 N = 1 kg·m·s⁻².",
