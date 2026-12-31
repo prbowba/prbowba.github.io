@@ -297,7 +297,7 @@ chap([
 ["L'énergie cinétique s'écrit :","Ec = ½ m v²","Ec = m v","Ec = m g h","Ec = ½ k x²"],
 ["L'énergie potentielle de pesanteur s'écrit :","Epp = m g z (+ constante)","Epp = ½ m v²","Epp = ½ k x²","Epp = m v"],
 ["L'énergie potentielle élastique d'un ressort s'écrit :","Epe = ½ k x²","Epe = k x","Epe = m g x","Epe = ½ m x²"],
-["Théorème de l'énergie cinétique :","ΔEc = somme des travaux des forces","ΔEc = 0 toujours","ΔEc = m g h toujours","ΔEc = puissance"],
+["Théorème de l'énergie cinétique :","ΔEc = Σ W(F_ext)","ΔEc = 0 toujours","ΔEc = m g h toujours","ΔEc = puissance"],
 ["L'énergie mécanique est :","Em = Ec + Ep","Em = Ec − Ep","Em = Ec × Ep","Em = Ep seulement"],
 ["Sans frottement ni force motrice, l'énergie mécanique :","se conserve","augmente","diminue","s'annule"],
 ["Avec des frottements et sans force motrice, l'énergie mécanique :","diminue","augmente","se conserve","double"],
