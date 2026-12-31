@@ -316,6 +316,10 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Un solide est en chute libre lorsqu'il est soumis :","à son poids seulement","à son poids et au frottement de l'air","à aucune force","à une force motrice et à son poids"],
+["D'après la RFD, l'accélération d'un solide en chute libre est :","égale à g, quelle que soit la masse","proportionnelle à la masse","nulle","inversement proportionnelle à la masse"],
+["Une balle est lancée verticalement vers le haut (air négligé). Au sommet de sa trajectoire :","v = 0 et a = g","v = 0 et a = 0","v = g et a = 0","v est maximale et a = g"],
+["Un solide est lâché sans vitesse d'une hauteur h (chute libre). Sa vitesse au sol est :","v = √<span class=\"rt\">2 g h</span>","v = 2 g h","v = √<span class=\"rt\">g h</span>","v = g h"],
 ["La variation de l'énergie potentielle de pesanteur est égale à :","ΔE_pp = − W(P)","ΔE_pp = + W(P)","ΔE_pp = W(P) + W(f)","ΔE_pp = 0 toujours"],
 ["L'énergie potentielle élastique d'un ressort de raideur k allongé de x est :","E_pe = ½ k x²","E_pe = k x","E_pe = k x²","E_pe = ½ k x"],
 ["La variation de l'énergie potentielle élastique est égale à :","ΔE_pe = − W(T)","ΔE_pe = + W(T)","ΔE_pe = − W(P)","ΔE_pe = − W(f)"],
