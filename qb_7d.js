@@ -288,8 +288,8 @@ chap([
 ]),
 // 11 Cinématique (rappel)
 chap([
-["Sur un enregistrement à intervalles de temps égaux θ, les distances successives augmentent toujours de r. L'accélération est :","a = r / θ²","a = r / θ","a = r × θ²","a = r / (2θ)"],
-["Des distances successives égales, parcourues pendant des durées égales, correspondent à un :","MRU","MRUV accéléré","MRUV retardé","mouvement circulaire"],
+["Sur un enregistrement à intervalles de temps égaux θ, les déplacements successifs augmentent toujours de r. L'accélération est :","a = r / θ²","a = r / θ","a = r × θ²","a = r / (2θ)"],
+["Des déplacements successifs égaux, pendant des durées égales, correspondent à un :","MRU","MRUV accéléré","MRUV retardé","mouvement circulaire"],
 ["Dans la base de Frenet, l'accélération s'écrit :","a = a_t T + a_n N","a = a_x i + a_y j uniquement","a = v T","a = a_n T"],
 ["L'accélération normale vaut :","a_n = v² / R","a_n = v / R","a_n = R / v²","a_n = dv/dt"],
 ["L'accélération tangentielle vaut :","a_t = dv/dt","a_t = v² / R","a_t = R v","a_t = 0 toujours"],

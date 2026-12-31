@@ -239,6 +239,9 @@ chap([
 ["L'équation horaire d'un MRU s'écrit :","x = v t + x₀","x = ½ a t² + v₀ t + x₀","v = a t","x = a t"],
 ["L'équation horaire d'un MRUV s'écrit :","x = ½ a t² + v₀ t + x₀","x = v t + x₀","v = x / t","x = a / t"],
 ["Pour un MRUV, la relation indépendante du temps est :","v² − v₀² = 2 a (x − x₀)","v − v₀ = 2 a x","v² = a t","v = a x"],
+["Le déplacement d'un mobile qui passe de l'abscisse x₁ à l'abscisse x₂ est :","Δx = x₂ − x₁","Δx = x₁ + x₂","Δx = x₁ × x₂","Δx = x₁ − x₂"],
+["Un mobile se déplace sur un axe Ox avec une vitesse algébrique négative. Il va :","dans le sens contraire de l'axe","dans le sens de l'axe","toujours de plus en plus lentement","nulle part : il est immobile"],
+["La vitesse algébrique moyenne est égale :","au déplacement divisé par la durée","à la durée divisée par le déplacement","au déplacement multiplié par la durée","à l'accélération divisée par la durée"],
 ["L'unité de l'accélération est :","m/s²","m/s","m","s"],
 ["1 m/s est égal à :","3,6 km/h","1 km/h","36 km/h","0,36 km/h"],
 ["Un mouvement est uniformément retardé si :","a et v sont de sens contraires","a et v sont de même sens","a = 0","v = 0 toujours"],
@@ -252,16 +255,16 @@ chap([
 ["Dans un mouvement circulaire uniforme, la vitesse angulaire est :","constante","nulle","croissante","variable"],
 ["La relation entre vitesse linéaire et vitesse angulaire est :","v = R ω","v = ω / R","v = R / ω","v = R + ω"]
 ],[
-()=>{const v=ri(1,40),t=ri(1,120);return XQ(N(`Un mobile en MRU à ${v} m/s pendant ${t} s. Distance parcourue :`,v*t,"m",[v/t,t/v,v+t]),`MRU : la vitesse est constante, d = v × t.¶d = ${v} × ${t} = §`)},
+()=>{const v=ri(1,40),t=ri(1,120);return XQ(N(`Un mobile en MRU à ${v} m/s dans le sens de l'axe pendant ${t} s. Son déplacement Δx est :`,v*t,"m",[v/t,t/v,v+t]),`MRU : la vitesse algébrique est constante, Δx = v × t.¶Δx = ${v} × ${t} = §`)},
 ()=>{const v=ri(10,150,5);return XQ(N(`Convertir ${v} km/h en m/s :`,v/3.6,"m/s",[v*3.6,v/36,v/1000]),`1 m/s = 3,6 km/h : on divise par 3,6.¶v = ${v} / 3,6 = §`)},
 ()=>{const v=ri(1,50,0.5);return XQ(N(`Convertir ${fx(v)} m/s en km/h :`,v*3.6,"km/h",[v/3.6,v*36,v*1000]),`1 m/s = 3,6 km/h : on multiplie par 3,6.¶v = ${fx(v)} × 3,6 = §`)},
-()=>{const a=ri(0.5,5,0.5),t=ri(1,20);return XQ(N(`Un mobile part du repos avec a = ${fx(a)} m/s². Distance parcourue en ${t} s :`,0.5*a*t*t,"m",[a*t*t,a*t,0.5*a*t]),`Départ du repos : v₀ = 0, donc d = ½ a t².¶d = 0,5 × ${fx(a)} × ${t}² = §`)},
+()=>{const a=ri(0.5,5,0.5),t=ri(1,20);return XQ(N(`Un mobile part du repos avec a = ${fx(a)} m/s². Son déplacement en ${t} s est :`,0.5*a*t*t,"m",[a*t*t,a*t,0.5*a*t]),`Départ du repos : v₀ = 0, donc Δx = ½ a t².¶Δx = 0,5 × ${fx(a)} × ${t}² = §`)},
 ()=>{const a=ri(0.5,5,0.5),t=ri(1,20),v0=ri(0,10);return XQ(N(`MRUV : v₀ = ${v0} m/s, a = ${fx(a)} m/s². Vitesse à t = ${t} s :`,v0+a*t,"m/s",[a*t,v0*t+a,v0+0.5*a*t]),`MRUV : v = v₀ + a t.¶v = ${v0} + ${fx(a)} × ${t} = §`)},
-()=>{const v0=ri(5,30),a=ri(1,8,0.5);return XQ(N(`Une voiture roulant à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Distance de freinage :`,v0*v0/(2*a),"m",[v0*v0/a,v0/a,v0*v0*a/2]),`v² − v₀² = 2 a d, avec v = 0 à l'arrêt et une décélération : 0 − v₀² = −2 a d.¶Donc d = v₀² / (2 a).¶d = ${v0}² / (2 × ${fx(a)}) = §`)},
+()=>{const v0=ri(5,30),a=ri(1,8,0.5);return XQ(N(`Une voiture roulant à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Son déplacement jusqu'à l'arrêt est :`,v0*v0/(2*a),"m",[v0*v0/a,v0/a,v0*v0*a/2]),`v² − v₀² = 2 a Δx, avec v = 0 à l'arrêt et une décélération : 0 − v₀² = 2 a Δx, avec a = −${fx(a)} m/s².¶Δx = ${v0}² / (2 × ${fx(a)}) = §`)},
 ()=>{const v0=ri(5,30),a=ri(1,8,0.5);return XQ(N(`Une voiture à ${v0} m/s freine avec une décélération de ${fx(a)} m/s². Durée du freinage :`,v0/a,"s",[v0*a,v0*v0/(2*a),a/v0]),`v = v₀ − a t, et v = 0 à l'arrêt, donc t = v₀ / a.¶t = ${v0} / ${fx(a)} = §`)},
 ()=>{const R=ri(0.1,5,0.1),w=ri(1,30);return XQ(N(`Un point tourne sur un cercle de rayon ${fx(R)} m à ω = ${w} rad/s. Vitesse linéaire :`,R*w,"m/s",[w/R,R/w,2*Math.PI*R*w]),`v = R ω.¶v = ${fx(R)} × ${w} = §`)},
 ()=>{const n=ri(10,3000,10);return XQ(N(`Une roue tourne à ${n} tours/min. Vitesse angulaire :`,n*2*Math.PI/60,"rad/s",[n/60,n*2*Math.PI,n*60/(2*Math.PI)]),`Un tour correspond à 2π rad et une minute à 60 s.¶ω = 2 × π × ${n} / 60 = §`)},
-()=>{const v1=ri(5,30),v2=ri(5,30),d=ri(100,2000,50);return XQ(N(`Deux mobiles partent l'un vers l'autre, distants de ${d} m, à ${v1} m/s et ${v2} m/s (MRU). Instant de la rencontre :`,d/(v1+v2),"s",[d/Math.abs(v1-v2||1),d/v1,d*(v1+v2)]),`Les mobiles vont l'un vers l'autre : la distance diminue de ${v1} + ${v2} = ${v1+v2} m chaque seconde.¶t = ${d} / ${v1+v2} = §`)}
+()=>{const v1=ri(5,30),v2=ri(5,30),d=ri(100,2000,50);return XQ(N(`Deux mobiles en MRU partent l'un vers l'autre : A de x = 0 avec v = +${v1} m/s, B de x = ${d} m avec v = −${v2} m/s. Instant de la rencontre :`,d/(v1+v2),"s",[d/Math.abs(v1-v2||1),d/v1,d*(v1+v2)]),`Rencontre : x₁ = x₂, donc ${v1} t = −${v2} t + ${d}, soit ${v1+v2} t = ${d}.¶t = ${d} / ${v1+v2} = §`)}
 ]),
 // 9 Travail et puissance
 chap([
