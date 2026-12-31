@@ -316,6 +316,11 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Un solide glisse sur un plan. Le coefficient de frottement μ est égal à :","f / R_N","R_N / f","f / R","f × R_N"],
+["L'unité du coefficient de frottement est :","aucune : il est sans unité","le newton","le newton par kilogramme","le joule"],
+["Un solide glisse sur un plan incliné d'angle α, avec un coefficient de frottement μ. La force de frottement est :","f = μ m g cos α","f = μ m g","f = μ m g sin α","f = m g cos α / μ"],
+["Un solide descend un plan incliné d'angle α en MRU, sans force motrice. Le coefficient de frottement est :","μ = tan α","μ = sin α","μ = cos α","μ = 1 / tan α"],
+["On double la masse d'un solide qui glisse sur le même plan. Le coefficient de frottement :","ne change pas","double","est divisé par 2","est multiplié par 4"],
 ["Un système pseudo-isolé est un système :","soumis à des forces extérieures qui se compensent","soumis à aucune force extérieure","soumis à son poids seulement","sans masse"],
 ["Le référentiel géocentrique a pour origine :","le centre de la Terre","le centre du Soleil","un point de la surface de la Terre","le centre de la Lune"],
 ["Pour étudier le mouvement des planètes, on choisit le référentiel :","héliocentrique","terrestre","géocentrique","lié à une planète"],
