@@ -281,9 +281,20 @@ body.inapp header #sub{font-size:14px}
 </style>
 <style>
 .bach{margin:26px 0 12px;font-size:22px}
-.bl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,230px),1fr));gap:10px;list-style:none;padding:0;margin:0 0 22px}
-.bl li{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
-.bl b{font-size:16px}.dl2{display:grid;grid-template-columns:1fr 1fr;gap:8px}.dl2 .btn{min-height:44px;padding:6px 8px;font-size:14px;text-align:center;border-color:var(--gold);justify-content:center}.bl .note{margin:0;font-size:13px}
+.yl{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,320px),1fr));gap:12px;list-style:none;padding:0;margin:0 0 18px}
+.yl li{display:flex;align-items:stretch;background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:0 3px 12px rgba(28,18,80,.07)}
+.yl .an{flex:none;width:88px;display:grid;place-items:center;background:linear-gradient(160deg,#2b1c78,#1c1250);color:#e3b341;font:800 25px/1 Montserrat,sans-serif;font-variant-numeric:tabular-nums}
+.yl .se{flex:1;min-width:0;display:grid}
+.yl .se a{display:flex;align-items:center;gap:8px;min-height:50px;padding:6px 14px;color:var(--ink);text-decoration:none;font-weight:700;font-size:15px}
+.yl .se a+a{border-top:1px solid var(--line)}
+.yl .se a:active,.yl .se a:hover,.np a:active,.np a:hover{background:color-mix(in srgb,var(--gold) 16%,var(--card))}
+.yl .se .ar{margin-inline-start:auto;font-size:14px;font-weight:600;color:var(--mute)}
+.yl .se i{font-style:normal;color:var(--gold);font-size:22px;line-height:1}
+#bacv .exh{flex-wrap:nowrap;align-items:center}#bacv .exh b{font-size:17px;line-height:1.3;min-width:0}#bacv .clock{flex:none}#bacv .dur{display:grid;grid-template-columns:repeat(3,1fr) 1.5fr}#bacv .dur>span{display:none}#bacv .dur .btn{padding:0 4px;justify-content:center}
+.np{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 18px}
+.np a{display:grid;place-items:center;align-content:center;gap:8px;min-height:104px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px rgba(28,18,80,.07);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
+.np b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#2b1c78,#1c1250);color:#e3b341;font:800 20px/1 Montserrat,sans-serif}
+.dl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.dl2 .btn{flex-direction:column;gap:2px;min-height:58px;padding:8px;font-size:15px;line-height:1.25;text-align:center;border-color:var(--gold);justify-content:center;align-items:center;display:flex}.dl2 .btn[hidden]{display:none}
 .pg{width:100%;display:block;background-color:#fff;background-repeat:no-repeat;background-size:100% auto;border-radius:6px;margin:0 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .dur{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .dur .btn{min-height:40px;font-size:14px;padding:0 12px}
@@ -304,9 +315,9 @@ body.inapp header #sub{font-size:14px}
   <div class="exh"><b id="bvt"></b><span class="clock" id="bck">--:--</span></div>
   <div class="dur"><span>Chrono :</span><button class="btn" type="button" data-h="2">2 h</button><button class="btn main" type="button" data-h="3">3 h</button><button class="btn" type="button" data-h="4">4 h</button><button class="btn" type="button" id="bstop">Arrêter</button></div>
  </div>
- <a class="btn dl7" id="dls" download>⬇ Télécharger le sujet <span class="ar">تحميل الموضوع</span></a>
+ <div class="dl2"><a class="btn" id="dls" download>⬇ Sujet <span class="ar">تحميل الموضوع</span></a><a class="btn" id="dlc" download>⬇ Corrigé <span class="ar">تحميل التصحيح</span></a></div>
  <div class="pages" id="bve"></div>
- <div class="exa" style="margin-bottom:14px"><button class="btn main" type="button" id="bcorbtn">Voir le corrigé</button><a class="btn dl7" id="dlc" download>⬇ Télécharger le corrigé <span class="ar">تحميل التصحيح</span></a></div>
+ <div class="exa" style="margin-bottom:14px"><button class="btn main" type="button" id="bcorbtn">Voir le corrigé</button></div>
  <div class="pages cor" id="bvc"></div>
 </div></section>
 
@@ -481,22 +492,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
  <p class="pt">Sur le nouveau site, appuie sur « Installer » pour avoir la nouvelle icône. Les questions déjà envoyées restent visibles ici. <span class="ar">في الموقع الجديد اضغط « Installer » للحصول على الأيقونة الجديدة. أسئلتك السابقة تبقى ظاهرة هنا.</span></p>
 </div></div>
 <div class="toast" id="toast" role="status" hidden><a href="#reponses" id="toasta"></a><button type="button" id="toastx" aria-label="Fermer">✕</button></div>
-<script src="chap.js?v=124"></script>
+<script src="chap.js?v=125"></script>
 <script>const VIDI={"7d":{"1":[105,1.8],"2":[75,0.9],"3":[96,1.7],"4":[58,0.7],"5":[60,0.7],"6":[56,0.6],"7":[56,1.6],"8":[58,0.9],"9":[58,0.6],"10":[61,0.7],"11":[61,1.0],"12":[75,1.0],"13":[71,1.1],"14":[78,1.2],"15":[61,1.6],"16":[90,1.8],"17":[85,1.9],"18":[98,2.9],"19":[56,0.9],"20":[79,3.0],"21":[59,0.9],"22":[60,0.6],"23":[60,1.0],"24":[89,3.4],"25":[60,1.4],"26":[65,1.1],"27":[62,1.1]},"2as":{"1":[40,0.5],"2":[41,0.7],"3":[39,0.5],"4":[42,0.6],"5":[40,0.8],"6":[39,0.7],"7":[40,0.7],"8":[41,0.5],"9":[41,0.6],"10":[59,0.9]},"3as":{"1":[42,0.5],"2":[39,0.5],"3":[40,0.5],"4":[40,1.2],"5":[42,0.8],"6":[40,0.4],"7":[40,0.5],"8":[41,0.6],"9":[40,0.6],"10":[50,0.7]},"4as":{"1":[40,0.6],"2":[28,0.4],"3":[44,0.5],"4":[39,0.6],"5":[40,0.4],"6":[40,0.5],"7":[41,0.6],"8":[39,0.9],"9":[51,0.7],"10":[42,0.6]},"5e":{"1":[43,0.6],"2":[43,0.7],"3":[43,0.9],"4":[45,0.6],"5":[53,0.6],"6":[40,0.5],"7":[84,0.9],"8":[39,0.5],"9":[42,0.6],"10":[40,1.0],"11":[53,1.1],"12":[31,0.4],"13":[55,0.8],"14":[59,0.9]},"6e":{"1":[57,0.9],"2":[59,0.7],"3":[55,0.7],"4":[54,0.7],"5":[58,0.7],"6":[61,0.7],"7":[46,0.7],"8":[55,0.7],"9":[57,0.7],"10":[59,0.8],"11":[57,0.7],"12":[44,0.8],"13":[44,0.5],"14":[44,0.7],"15":[43,0.5],"16":[45,0.7]}};</script>
 <script>const COURS={"4as":{"1":[8388,10139],"2":14537,"3":11713,"4":12486,"5":14672,"6":[8884,7612],"7":13096,"8":11694,"9":13691,"10":11922},"3as":{"1":[10425,9106],"2":12428,"3":13384,"4":10638,"5":14998,"6":10770,"7":14299,"8":14749,"9":11603,"10":15197},"2as":{"1":15974,"2":[10054,8002],"3":7860,"4":8113,"5":8274,"6":8815,"7":8588,"8":8927,"9":11099,"10":11224},"5e":{"1":11436,"2":9470,"3":11735,"4":11623,"5":11276,"6":13805,"7":[8545,8475],"8":[9313,11657],"9":12646,"10":10541,"11":14212,"12":13757,"13":13211,"14":[15429,14919]},"6e":{"1":12853,"2":11189,"3":11822,"4":9606,"5":12004,"6":12062,"7":12986,"8":14195,"9":10618,"10":12524,"11":10051,"12":11190,"13":10369,"14":11316,"15":9948,"16":11806},"7d":{"1":12209,"2":11270,"3":12782,"4":9480,"5":11888,"6":10658,"7":9959,"8":11188,"9":11722,"10":[12086,11303],"11":13879,"12":15701,"13":12145,"14":12235,"15":10693,"16":13440,"17":[8302,8656],"18":12998,"19":11078,"20":9854,"21":13302,"22":11761,"23":13118,"24":13547,"25":12750,"26":12080,"27":12658}};const RESI={"2as":{1:1362,2:1413,3:1210,4:1313,5:1025,6:1440,7:1510,8:1342,9:2047,10:1663},"3as":{1:1478,2:1328,3:1139,4:1020,5:1242,6:1243,7:1442,8:1577,9:1309,10:2335},"4as":{1:1466,2:1456,3:1209,4:1255,5:1429,6:1644,7:1512,8:1307,9:2022,10:2388},"5e":{1:1873,2:1781,3:1498,4:1686,5:1866,6:1403,7:1489,8:2110,9:1515,10:1759,11:2062,12:1809,13:2286},"6e":{1:1622,2:2493,3:2257,4:1489,5:3158,6:1796,7:1766,8:1780,9:1739,10:1648,11:1661,12:1684,13:1670,14:2113,15:1795,16:2360},"7d":{1:3403,2:2297,3:2963,4:1633,5:2425,6:2207,7:1587,8:1947,9:2059,10:2196,11:2144,12:4999,13:3668,14:4054,15:2813,16:4829,17:5888,18:2982,19:2082,20:1953,21:2214,22:2017,23:2041,24:3224,25:2560,26:2985,27:2906}}</script>
-<script src="exos.js?v=124"></script>
-<script src="bac.js?v=124"></script>
-<script src="engine.js?v=124"></script>
-<script src="aide.js?v=124"></script>
-<script src="devoir.js?v=124"></script>
-<script src="vis.js?v=124"></script>
-<script src="qb_2as.js?v=124"></script>
-<script src="qb_3as.js?v=124"></script>
-<script src="qb_4as.js?v=124"></script>
-<script src="qb_5e.js?v=124"></script>
-<script src="qb_6e.js?v=124"></script>
-<script src="qb_7d.js?v=124"></script>
-<script src="qb_fc.js?v=124"></script>
+<script src="exos.js?v=125"></script>
+<script src="bac.js?v=125"></script>
+<script src="engine.js?v=125"></script>
+<script src="aide.js?v=125"></script>
+<script src="devoir.js?v=125"></script>
+<script src="vis.js?v=125"></script>
+<script src="qb_2as.js?v=125"></script>
+<script src="qb_3as.js?v=125"></script>
+<script src="qb_4as.js?v=125"></script>
+<script src="qb_5e.js?v=125"></script>
+<script src="qb_6e.js?v=125"></script>
+<script src="qb_7d.js?v=125"></script>
+<script src="qb_fc.js?v=125"></script>
 <script>
 {
 const ALL=n=>Array.from({length:n},(_,i)=>i+1);
@@ -673,15 +684,14 @@ $("csv").addEventListener("click",async()=>{const t=["Élève\tClasse\tChapitre\
 addEventListener("claude:export",e=>{if(location.hash==="#prof")e.detail.setRows("#tab",rows.map(r=>({Élève:r.nom,Classe:r.cls,Chapitre:r.ch,Note:r.noteS,Date:r.date,Code:r.ok?"vérifié":"falsifié"})))});
 
 const BN={d:"Bac D – Sciences naturelles",c:"Bac C – Série Mathématiques"};let bk=null,bt=null;
-const DLV=124,dl2=x=>x.f?`<div class="dl2">${[["_Sujet","Sujet","الموضوع"],["_Corrige","Corrigé","التصحيح"]].map(z=>`<a class="btn" href="bac/pdf/${x.f}${z[0]}.pdf?v=${DLV}" download="${x.f}${z[0]}.pdf" aria-label="Télécharger ${z[1]} ${esc(x.t)}">⬇ ${z[1]} <span class="ar">${z[2]}</span></a>`).join("")}</div>`:"";
-const DLN=`<p class="note">⬇ PDF en haute qualité, prêts à imprimer (A4). <span class="ar">ملفات PDF بجودة عالية، جاهزة للطباعة</span></p>`;
+const DLV=125;
 function drawBac(k){
  bk=k;stopTimers();const B=BAC[k];
  $("ttl").textContent=BN[k];$("sub").innerHTML=`Sujets du baccalauréat mauritanien avec corrigés : chronomètre-toi, puis compare avec la correction. <span class="ar">مواضيع الباكالوريا الموريتانية مع التصحيح</span>`;
  $("bacinfo").textContent="Traite le sujet en temps limité, sans regarder le corrigé.";
- const li=(L,g)=>`<ul class="bl">${L.map(x=>`<li><b>${esc(x.t)}</b><span class="note">énoncé ${x.e} page${x.e>1?"s":""} · corrigé ${x.c} page${x.c>1?"s":""}</span><a class="btn main" href="#bac${k}-${g}-${x.id}">Ouvrir le sujet</a>${dl2(x)}</li>`).join("")}</ul>`;
  let h="";
- if(B.ipn&&B.ipn.length)h+=`<h2>Sujets officiels ${k==="c"?"2002–2026":"2005–2026"} <span class="ar">مواضيع رسمية</span></h2><p class="note">Source : Annales de physique-chimie, série ${k==="c"?"Mathématiques":"Sciences naturelles"}, Institut Pédagogique National (IPN)${k==="d"?" ; sessions 2015 et 2026 : sujet officiel, corrigé proposé":" ; sessions complémentaires 2013 et 2015, et sessions 2026 : sujet officiel, corrigé proposé"}.</p>`+DLN+li(B.ipn,"ipn");
+ if(B.ipn&&B.ipn.length){const Y={};for(const x of B.ipn)(Y[x.id.slice(3,7)]=Y[x.id.slice(3,7)]||[]).push(x);
+  h=`<ul class="yl">${Object.keys(Y).map(y=>`<li><span class="an">${y}</span><div class="se">${Y[y].map(x=>{const n=x.id.endsWith("sn");return `<a href="#bac${k}-ipn-${x.id}" aria-label="${esc(x.t)}">${n?"Normale":"Complémentaire"} <span class="ar">${n?"العادية":"التكميلية"}</span><i>›</i></a>`}).join("")}</div></li>`).join("")}</ul><p class="note">Source : d'après les annales de l'Institut Pédagogique National (IPN).</p>`}
  if(!h)h=`<p class="note" style="font-size:16px">Les sujets officiels du Bac C (annales de l'IPN) seront ajoutés très bientôt. <span class="ar">ستضاف مواضيع باك C الرسمية قريبا.</span></p>`;
  $("baclist").innerHTML=h;show("bac");
 }
@@ -689,7 +699,7 @@ function drawProp(k){
  bk=k;stopTimers();const L=BAC[k].p27||[];
  $("ttl").textContent="Propositions Bac 2027 · Série "+k.toUpperCase();$("sub").innerHTML=`Sujets d'entraînement proposés par le professeur, avec corrigés. <span class="ar">مواضيع مقترحة من الأستاذ مع التصحيح</span>`;
  $("bacinfo").textContent="Traite le sujet en 4 heures, sans regarder le corrigé.";
- $("baclist").innerHTML=`<h2>Propositions 1 à ${L.length} <span class="ar">مواضيع مقترحة</span></h2><p class="note">Sujets d'entraînement, non officiels : un QCM et ${k==="c"?"cinq":"quatre"} exercices, notés sur 20. <span class="ar">مواضيع للتدرّب وليست رسمية</span></p>${DLN}<ul class="bl">${L.map(x=>`<li><b>${esc(x.t)}</b><span class="note">énoncé ${x.e} pages · corrigé ${x.c} pages</span><a class="btn main" href="#bac${k}-p27-${x.id}">Ouvrir le sujet</a>${dl2(x)}</li>`).join("")}</ul>`;show("bac");
+ $("baclist").innerHTML=`<ul class="np">${L.map((x,i)=>`<li><a href="#bac${k}-p27-${x.id}"><b>${i+1}</b>Proposition</a></li>`).join("")}</ul><p class="note">Sujets d'entraînement, non officiels, notés sur 20. <span class="ar">مواضيع للتدرّب وليست رسمية</span></p>`;show("bac");
 }
 function openBac(k,g,id){
  const x=(BAC[k][g]||[]).find(y=>y.id===id);if(!x){g==="p27"?drawProp(k):drawBac(k);return}
