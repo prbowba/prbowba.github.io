@@ -316,6 +316,9 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Le théorème de l'énergie mécanique : la variation ΔE_m est égale à la somme des travaux :","des forces non conservatives","de toutes les forces extérieures","des forces conservatives","du poids seulement"],
+["Le théorème de l'énergie cinétique : la variation ΔE_c est égale à la somme des travaux :","des forces extérieures","des forces non conservatives seulement","du poids seulement","des frottements seulement"],
+["Laquelle de ces forces est non conservative ?","la force de frottement","le poids","la tension d'un ressort","la force de gravitation"],
 ["L'énergie potentielle de pesanteur d'un solide à l'altitude z (E_p = 0 pour z = 0) est :","E_p = m g z","E_p = ½ m z²","E_p = m z","E_p = −m g z²"],
 ["L'énergie mécanique d'un solide est :","la somme de E_c et de E_p","la différence entre E_c et E_p","le produit de E_c par E_p","le travail du poids"],
 ["Un solide descend un plan incliné sans frottement. Alors :","E_c augmente, E_p diminue et E_m reste constante","E_c diminue, E_p augmente et E_m reste constante","E_c augmente, E_p diminue et E_m diminue","E_c, E_p et E_m augmentent"],
