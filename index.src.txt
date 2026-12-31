@@ -247,7 +247,7 @@ body.inapp header #sub{font-size:14px}
 .cor{margin-top:12px;display:none}.cor.on{display:block}
 </style>
 <section id="rsm"><div class="wrap">
- <div class="bar"><button class="btn" id="back5" type="button">← Chapitres</button><span id="rsinfo" class="note" style="margin:0"></span><button class="btn" id="rszoom" type="button">🔍 Agrandir</button><a class="dlp" id="rsdl" download title="Télécharger le cours en PDF" aria-label="Télécharger le cours en PDF">⬇ PDF</a></div>
+ <div class="bar"><button class="btn" id="back5" type="button">← Chapitres</button><span id="rsinfo" class="note" style="margin:0"></span><button class="btn" id="rszoom" type="button">🔍 Agrandir</button></div>
  <div class="paper" id="rsbody"></div>
  <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn main" id="rsq" type="button">Commencer le QCM</button><button class="btn" id="rsv" type="button">🎬 Vidéo</button><button class="btn" id="rsx" type="button">Exercices corrigés</button></div>
 </div></section>
@@ -294,7 +294,7 @@ body.inapp header #sub{font-size:14px}
 .np{display:grid;grid-template-columns:repeat(auto-fill,minmax(98px,1fr));gap:12px;list-style:none;padding:0;margin:0 0 18px}
 .np a{display:grid;place-items:center;align-content:center;gap:8px;min-height:104px;background:var(--card);border:1px solid var(--line);border-radius:18px;box-shadow:0 3px 12px rgba(28,18,80,.07);color:var(--ink);text-decoration:none;font-weight:700;font-size:13px}
 .np b{width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(160deg,#2b1c78,#1c1250);color:#e3b341;font:800 20px/1 Montserrat,sans-serif}
-.dlp{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:none;color:inherit;font:700 13.5px/1 Montserrat,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}.dlp[hidden]{display:none}.dlp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.dlp:disabled{opacity:.6}
+#rsbody img,.exc .pg{pointer-events:none;-webkit-user-drag:none}#rsm,#exo{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}.corz{overflow-x:auto;cursor:zoom-in}.corz.on{cursor:zoom-out}.corz.on .pg{width:190%}@media print{#rsm,#exo{display:none!important}}.dlp{display:inline-flex;align-items:center;justify-content:center;min-height:36px;padding:0 13px;border:1.5px solid var(--gold);border-radius:999px;background:none;color:inherit;font:700 13.5px/1 Montserrat,sans-serif;text-decoration:none;white-space:nowrap;cursor:pointer}.dlp[hidden]{display:none}.dlp:focus-visible{outline:3px solid var(--gold);outline-offset:2px}.dlp:disabled{opacity:.6}
 .dl2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin:0 0 16px}.dl2 .btn{flex-direction:column;gap:2px;min-height:58px;padding:8px;font-size:15px;line-height:1.25;text-align:center;border-color:var(--gold);justify-content:center;align-items:center;display:flex}.dl2 .btn[hidden]{display:none}
 .pg{width:100%;display:block;background-color:#fff;background-repeat:no-repeat;background-size:100% auto;border-radius:6px;margin:0 0 10px;box-shadow:0 1px 4px rgba(0,0,0,.15)}
 .dur{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
@@ -493,22 +493,22 @@ footer .wrap{display:flex;flex-wrap:wrap;gap:6px 20px;justify-content:space-betw
  <p class="pt">Sur le nouveau site, appuie sur « Installer » pour avoir la nouvelle icône. Les questions déjà envoyées restent visibles ici. <span class="ar">في الموقع الجديد اضغط « Installer » للحصول على الأيقونة الجديدة. أسئلتك السابقة تبقى ظاهرة هنا.</span></p>
 </div></div>
 <div class="toast" id="toast" role="status" hidden><a href="#reponses" id="toasta"></a><button type="button" id="toastx" aria-label="Fermer">✕</button></div>
-<script src="chap.js?v=133"></script>
+<script src="chap.js?v=134"></script>
 <script>const VIDI={"7d":{"1":[105,1.8],"2":[75,0.9],"3":[96,1.7],"4":[58,0.7],"5":[60,0.7],"6":[56,0.6],"7":[56,1.6],"8":[58,0.9],"9":[58,0.6],"10":[61,0.7],"11":[61,1.0],"12":[75,1.0],"13":[71,1.1],"14":[78,1.2],"15":[61,1.6],"16":[90,1.8],"17":[85,1.9],"18":[98,2.9],"19":[56,0.9],"20":[79,3.0],"21":[59,0.9],"22":[60,0.6],"23":[60,1.0],"24":[89,3.4],"25":[60,1.4],"26":[65,1.1],"27":[62,1.1]},"2as":{"1":[40,0.5],"2":[41,0.7],"3":[39,0.5],"4":[42,0.6],"5":[40,0.8],"6":[39,0.7],"7":[40,0.7],"8":[41,0.5],"9":[41,0.6],"10":[59,0.9]},"3as":{"1":[42,0.5],"2":[39,0.5],"3":[40,0.5],"4":[40,1.2],"5":[42,0.8],"6":[40,0.4],"7":[40,0.5],"8":[41,0.6],"9":[40,0.6],"10":[50,0.7]},"4as":{"1":[40,0.6],"2":[28,0.4],"3":[44,0.5],"4":[39,0.6],"5":[40,0.4],"6":[40,0.5],"7":[41,0.6],"8":[39,0.9],"9":[51,0.7],"10":[42,0.6]},"5e":{"1":[43,0.6],"2":[43,0.7],"3":[43,0.9],"4":[45,0.6],"5":[53,0.6],"6":[40,0.5],"7":[84,0.9],"8":[39,0.5],"9":[42,0.6],"10":[40,1.0],"11":[53,1.1],"12":[31,0.4],"13":[55,0.8],"14":[59,0.9]},"6e":{"1":[57,0.9],"2":[59,0.7],"3":[55,0.7],"4":[54,0.7],"5":[58,0.7],"6":[61,0.7],"7":[46,0.7],"8":[55,0.7],"9":[57,0.7],"10":[59,0.8],"11":[57,0.7],"12":[44,0.8],"13":[44,0.5],"14":[44,0.7],"15":[43,0.5],"16":[45,0.7]}};</script>
 <script>const COURS={"4as":{"1":[8388,10139],"2":14537,"3":11713,"4":12486,"5":14672,"6":[8884,7612],"7":13096,"8":11694,"9":13691,"10":11922},"3as":{"1":[10425,9106],"2":12428,"3":13384,"4":10638,"5":14998,"6":10770,"7":14299,"8":14749,"9":11603,"10":15197},"2as":{"1":15974,"2":[10054,8002],"3":7860,"4":8113,"5":8274,"6":8815,"7":8588,"8":8927,"9":11099,"10":11224},"5e":{"1":11436,"2":9470,"3":11735,"4":11623,"5":11276,"6":13805,"7":[8545,8475],"8":[9313,11657],"9":12646,"10":10541,"11":14212,"12":13757,"13":13211,"14":[15429,14919]},"6e":{"1":12853,"2":11189,"3":11822,"4":9606,"5":12004,"6":12062,"7":12986,"8":14195,"9":10618,"10":12524,"11":10051,"12":11190,"13":10369,"14":11316,"15":9948,"16":11806},"7d":{"1":12209,"2":11270,"3":12782,"4":9480,"5":11888,"6":10658,"7":9959,"8":11188,"9":11722,"10":[12086,11303],"11":13879,"12":15701,"13":12145,"14":12235,"15":10693,"16":13440,"17":[8302,8656],"18":12998,"19":11078,"20":9854,"21":13302,"22":11761,"23":13118,"24":13547,"25":12750,"26":12080,"27":12658}};const RESI={"2as":{1:1362,2:1413,3:1210,4:1313,5:1025,6:1440,7:1510,8:1342,9:2047,10:1663},"3as":{1:1478,2:1328,3:1139,4:1020,5:1242,6:1243,7:1442,8:1577,9:1309,10:2335},"4as":{1:1466,2:1456,3:1209,4:1255,5:1429,6:1644,7:1512,8:1307,9:2022,10:2388},"5e":{1:1873,2:1781,3:1498,4:1686,5:1866,6:1403,7:1489,8:2110,9:1515,10:1759,11:2062,12:1809,13:2286},"6e":{1:1622,2:2493,3:2257,4:1489,5:3158,6:1796,7:1766,8:1780,9:1739,10:1648,11:1661,12:1684,13:1670,14:2113,15:1795,16:2360},"7d":{1:3403,2:2297,3:2963,4:1633,5:2425,6:2207,7:1587,8:1947,9:2059,10:2196,11:2144,12:4999,13:3668,14:4054,15:2813,16:4829,17:5888,18:2982,19:2082,20:1953,21:2214,22:2017,23:2041,24:3224,25:2560,26:2985,27:2906}}</script>
-<script src="exos.js?v=133"></script>
-<script src="bac.js?v=133"></script>
-<script src="engine.js?v=133"></script>
-<script src="aide.js?v=133"></script>
-<script src="devoir.js?v=133"></script>
-<script src="vis.js?v=133"></script>
-<script src="qb_2as.js?v=133"></script>
-<script src="qb_3as.js?v=133"></script>
-<script src="qb_4as.js?v=133"></script>
-<script src="qb_5e.js?v=133"></script>
-<script src="qb_6e.js?v=133"></script>
-<script src="qb_7d.js?v=133"></script>
-<script src="qb_fc.js?v=133"></script>
+<script src="exos.js?v=134"></script>
+<script src="bac.js?v=134"></script>
+<script src="engine.js?v=134"></script>
+<script src="aide.js?v=134"></script>
+<script src="devoir.js?v=134"></script>
+<script src="vis.js?v=134"></script>
+<script src="qb_2as.js?v=134"></script>
+<script src="qb_3as.js?v=134"></script>
+<script src="qb_4as.js?v=134"></script>
+<script src="qb_5e.js?v=134"></script>
+<script src="qb_6e.js?v=134"></script>
+<script src="qb_7d.js?v=134"></script>
+<script src="qb_fc.js?v=134"></script>
 <script>
 {
 const ALL=n=>Array.from({length:n},(_,i)=>i+1);
@@ -574,7 +574,8 @@ let timers=[];
 function stopTimers(){const v=$("vplay");if(v&&!v.paused)v.pause();timers.forEach(t=>clearInterval(t));timers=[]}
 let rsn=0;
 function showRes(n){rsn=n;const t=chT(n);const K=COURS[cc.b];$("ttl").textContent=cc.t+(K?" · Cours":" · Résumé");$("sub").textContent="";$("rsinfo").textContent=`Chapitre ${chN(n)}`;const H=[].concat((K||RESI[cc.b])[n]),f=i=>`rs/${cc.b}/${K?"k":"c"}${String(n).padStart(2,"0")}${i?"b":""}.${K?"webp?c="+H[i]:"png"}`;
- $("rsbody").classList.remove("zoom");$("rszoom").textContent="🔍 Agrandir";$("rsbody").innerHTML=H.map((h,i)=>`<img src="${f(i)}" width="1056" height="${h}" alt="${K?"Cours":"Résumé"} du chapitre ${chN(n)} : ${esc(t)}${i?" (suite)":""}" style="display:block${H.length>1?";border-radius:"+(i?"0 0 10px 10px":"10px 10px 0 0"):""}">`).join("");{const a=$("rsdl");a.hidden=!K;a.href=`cours/${cc.b}/${String(n).padStart(2,"0")}.pdf?v=${DLV}`;a.setAttribute("download",`Pr_Bowba_Yousseve_Cours_${cc.n}_Chapitre_${chN(n)}.pdf`)}$("rsx").hidden=!(EXO[cc.b]||{})[n];$("rsv").hidden=!(VIDI[cc.b]||{})[n];show("rsm");scrollTo(0,0)}
+ $("rsbody").classList.remove("zoom");$("rszoom").textContent="🔍 Agrandir";$("rsbody").innerHTML=H.map((h,i)=>`<img src="${f(i)}" width="1056" height="${h}" alt="${K?"Cours":"Résumé"} du chapitre ${chN(n)} : ${esc(t)}${i?" (suite)":""}" style="display:block${H.length>1?";border-radius:"+(i?"0 0 10px 10px":"10px 10px 0 0"):""}">`).join("");$("rsx").hidden=!(EXO[cc.b]||{})[n];$("rsv").hidden=!(VIDI[cc.b]||{})[n];show("rsm");scrollTo(0,0)}
+["rsm","exo"].forEach(i=>["contextmenu","dragstart"].forEach(v=>$(i).addEventListener(v,e=>e.preventDefault())));
 $("rszoom").addEventListener("click",()=>{const z=$("rsbody").classList.toggle("zoom");$("rszoom").textContent=z?"Taille normale":"🔍 Agrandir"});
 $("back5").addEventListener("click",()=>drawClass(cur));
 $("rsq").addEventListener("click",()=>start(rsn));
@@ -612,15 +613,15 @@ const exL=(c,n)=>c.k==="7c"&&EXO["7c"]?EXO[c.b][n].concat(EXO["7c"][n]||[]):EXO[
 function showEx(n){
  stopTimers();const L=exL(cc,n);const lvl="corrigés";
  $("exinfo").textContent=`Chapitre ${chN(n)} – ${chT(n)} · ${L.length} exercices ${lvl}`;
- $("exlist").innerHTML=L.map((x,i)=>{const j=i+1,m=x[0],g=Math.floor(i/5),own=x[3],grp=own?[x]:L.slice(g*5,g*5+5).filter(y=>!y[3]||y[4]).map(y=>y[4]?[0,y[4],y[5]]:y),H=grp.reduce((a,y)=>a+y[1]+y[2],0),top=own?0:L.slice(g*5,i).map(y=>y[4]?[0,y[4],y[5]]:y).reduce((a,y)=>a+y[1]+y[2],0),pe=H>x[1]?(100*top/(H-x[1])).toFixed(4):0,pc=H>x[2]?(100*(top+x[1])/(H-x[2])).toFixed(4):0,f=own?`ex/${x[6]||cc.b}/c${String(n).padStart(2,"0")}${own}.webp?e=${Math.round(1e4*(x[1]+x[2]))}`:`ex/${cc.b}/c${String(n).padStart(2,"0")}g${g}.png`;return `<div class="exc"><div class="exh"><b>Exercice ${j} · ${m} min${x[6]?" · série C":""}</b><span class="clock" id="ck${j}">${String(m).padStart(2,"0")}:00</span></div><div class="pg" role="img" aria-label="Énoncé de l'exercice ${j}" style="aspect-ratio:1/${x[1]};background-image:url('${f}');background-position:0 ${pe}%"></div><div class="exa"><button class="btn main" type="button" data-go="${j}" data-m="${m}">Démarrer le chrono</button><button class="btn" type="button" data-cor="${j}">Voir le corrigé</button></div><div class="cor" id="cor${j}"><a href="${f}" target="_blank" rel="noopener" title="Agrandir (énoncé + corrigé)"><div class="pg" role="img" aria-label="Corrigé de l'exercice ${j}" style="aspect-ratio:1/${x[2]};background-image:url('${f}');background-position:0 ${pc}%"></div></a></div></div>`}).join("");
- $("exlist").insertAdjacentHTML("afterbegin",`<div style="display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:16px"><button class="btn" type="button" data-rs="${n}">📖 Revoir ${COURS[cc.b]?"le cours":"le résumé"} du chapitre</button><a class="dlp" id="exdl" download title="Télécharger les exercices du chapitre en PDF" aria-label="Télécharger les exercices du chapitre en PDF">⬇ PDF</a></div>`);
-  {const a=$("exdl"),k=cc.k==="7c"?"7c":cc.b;a.href=`cours/${k}/ex${String(n).padStart(2,"0")}.pdf?v=${DLV}`;a.setAttribute("download",`Pr_Bowba_Yousseve_Exercices_${cc.n}_Chapitre_${chN(n)}.pdf`)}
+ $("exlist").innerHTML=L.map((x,i)=>{const j=i+1,m=x[0],g=Math.floor(i/5),own=x[3],grp=own?[x]:L.slice(g*5,g*5+5).filter(y=>!y[3]||y[4]).map(y=>y[4]?[0,y[4],y[5]]:y),H=grp.reduce((a,y)=>a+y[1]+y[2],0),top=own?0:L.slice(g*5,i).map(y=>y[4]?[0,y[4],y[5]]:y).reduce((a,y)=>a+y[1]+y[2],0),pe=H>x[1]?(100*top/(H-x[1])).toFixed(4):0,pc=H>x[2]?(100*(top+x[1])/(H-x[2])).toFixed(4):0,f=own?`ex/${x[6]||cc.b}/c${String(n).padStart(2,"0")}${own}.webp?e=${Math.round(1e4*(x[1]+x[2]))}`:`ex/${cc.b}/c${String(n).padStart(2,"0")}g${g}.png`;return `<div class="exc"><div class="exh"><b>Exercice ${j} · ${m} min${x[6]?" · série C":""}</b><span class="clock" id="ck${j}">${String(m).padStart(2,"0")}:00</span></div><div class="pg" role="img" aria-label="Énoncé de l'exercice ${j}" style="aspect-ratio:1/${x[1]};background-image:url('${f}');background-position:0 ${pe}%"></div><div class="exa"><button class="btn main" type="button" data-go="${j}" data-m="${m}">Démarrer le chrono</button><button class="btn" type="button" data-cor="${j}">Voir le corrigé</button></div><div class="cor" id="cor${j}"><div class="corz" title="Toucher pour agrandir"><div class="pg" role="img" aria-label="Corrigé de l'exercice ${j}" style="aspect-ratio:1/${x[2]};background-image:url('${f}');background-position:0 ${pc}%"></div></div></div></div>`}).join("");
+ $("exlist").insertAdjacentHTML("afterbegin",`<button class="btn" type="button" data-rs="${n}" style="margin-bottom:16px">📖 Revoir ${COURS[cc.b]?"le cours":"le résumé"} du chapitre</button>`);
  show("exo");scrollTo(0,0);
 }
 $("exlist").addEventListener("click",e=>{
  const g=e.target.closest("button[data-go]"),c=e.target.closest("button[data-cor]");
  if(g){const j=g.dataset.go;let s=g.dataset.m*60;const ck=$("ck"+j);ck.classList.remove("end");g.textContent="Recommencer le chrono";
   if(g._t)clearInterval(g._t);const tick=()=>{ck.textContent=`${String(Math.floor(s/60)).padStart(2,"0")}:${String(s%60).padStart(2,"0")}`;if(s<=0){clearInterval(g._t);ck.textContent="Temps écoulé";ck.classList.add("end");return}s--};tick();g._t=setInterval(tick,1000);timers.push(g._t)}
+ const z=e.target.closest(".corz");if(z){z.classList.toggle("on");return}
  if(c){const d=$("cor"+c.dataset.cor);d.classList.toggle("on");c.textContent=d.classList.contains("on")?"Masquer le corrigé":"Voir le corrigé"}
 });
 $("back4").addEventListener("click",()=>{stopTimers();drawClass(cur)});
@@ -686,7 +687,7 @@ $("csv").addEventListener("click",async()=>{const t=["Élève\tClasse\tChapitre\
 addEventListener("claude:export",e=>{if(location.hash==="#prof")e.detail.setRows("#tab",rows.map(r=>({Élève:r.nom,Classe:r.cls,Chapitre:r.ch,Note:r.noteS,Date:r.date,Code:r.ok?"vérifié":"falsifié"})))});
 
 const BN={d:"Bac D – Sciences naturelles",c:"Bac C – Série Mathématiques"};let bk=null,bt=null;
-const DLV=133;
+const DLV=134;
 function drawBac(k){
  bk=k;stopTimers();const B=BAC[k];
  $("ttl").textContent=BN[k];$("sub").innerHTML=`Sujets du baccalauréat mauritanien avec corrigés : chronomètre-toi, puis compare avec la correction. <span class="ar">مواضيع الباكالوريا الموريتانية مع التصحيح</span>`;
