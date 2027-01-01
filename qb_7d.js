@@ -418,6 +418,9 @@ chap([
 ]),
 // 13 Projectile
 chap([
+["La portée d'un projectile est, en général :","la distance horizontale entre la verticale du point de lancement et celle du point d'impact","la distance verticale entre l'horizontale du point de lancement et celle du point d'impact","la longueur de la trajectoire entre le point de lancement et le point d'impact","la distance horizontale entre la verticale du point de lancement et celle du sommet"],
+["La flèche d'un projectile est, en général :","la distance verticale entre l'horizontale du point de lancement et celle du sommet","la distance horizontale entre la verticale du point de lancement et celle du sommet","la distance verticale entre le sol et l'horizontale du sommet, dans tous les cas","la longueur de la trajectoire entre le point de lancement et le sommet"],
+["L'aire sous la courbe v_x = f(t), entre 0 et t_S, est égale à :","l'abscisse du sommet","la flèche","la portée horizontale","la vitesse au sommet"],
 ["La portée d'un projectile sur un plan incliné est la distance entre le point de lancement et le point d'impact, mesurée :","le long du plan incliné","sur l'horizontale","sur la verticale","le long de la trajectoire"],
 ["Un projectile lancé de O touche au point I un plan incliné d'un angle θ. La relation entre L = OI et x_I est :","x_I = L cos θ","x_I = L sin θ","x_I = L tan θ","L = x_I cos θ"],
 ["Sur un plan incliné d'un angle θ et qui monte, la portée d'un projectile est maximale pour l'angle de tir :","α = π/4 + θ/2","α = π/4","α = π/4 − θ/2","α = π/2 − θ"],
