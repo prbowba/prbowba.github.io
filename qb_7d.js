@@ -415,6 +415,10 @@ chap([
 ]),
 // 13 Projectile
 chap([
+["La portée horizontale est la distance horizontale entre le point de lancement et :","le point de chute situé au même niveau","le sommet de la trajectoire","le point de chute, quel que soit son niveau","le point où la vitesse est minimale"],
+["Un projectile est lancé d'un point d'ordonnée y₀ ≠ 0. Sa flèche est :","h = |y_S − y₀|","h = y_S","h = y_S + y₀","h = y₀"],
+["La vitesse v₀ est fixée. La flèche est maximale pour :","α = π/2","α = π/4","α = π/3","α = 0"],
+["La vitesse v₀ est fixée. La portée horizontale est maximale lorsque :","sin 2α = 1, donc α = π/4","sin α = 1, donc α = π/2","sin 2α = 0, donc α = 0","cos α = 1, donc α = 0"],
 ["Un objet glisse sur une rampe, la quitte en O, puis retombe. Entre O et le sol, il est soumis :","à son poids seulement","à son poids et à la réaction de la rampe","à son poids et à une force motrice","à aucune force"],
 ["Sans action de l'air, l'énergie mécanique d'un projectile :","reste constante pendant tout le mouvement","est nulle au sommet","augmente pendant la montée","diminue pendant la descente"],
 ["Au sommet de la trajectoire (α ≠ 90°), l'énergie cinétique d'un projectile est :","minimale mais pas nulle","nulle","maximale","égale à l'énergie mécanique"],
