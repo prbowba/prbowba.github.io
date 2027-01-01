@@ -415,6 +415,10 @@ chap([
 ]),
 // 13 Projectile
 chap([
+["Pour un projectile, l'aire sous la courbe de v_y(t) entre 0 et t_S est égale à :","la flèche","la portée horizontale","la durée du vol","l'énergie cinétique"],
+["La pente de la droite v_y(t) d'un projectile (axe y vers le haut) est :","− g","+ g","v₀","0"],
+["Sur le graphe de v_y(t), le passage au sommet correspond au point où :","la droite coupe l'axe du temps","v_y est maximale","la droite commence","v_y est la plus négative"],
+["La courbe de l'énergie potentielle de pesanteur d'un projectile en fonction du temps est :","une parabole tournée vers le bas","une parabole tournée vers le haut","une droite horizontale","une droite qui monte"],
 ["La portée horizontale est la distance horizontale entre le point de lancement et :","le point de chute situé au même niveau","le sommet de la trajectoire","le point de chute, quel que soit son niveau","le point où la vitesse est minimale"],
 ["Un projectile est lancé d'un point d'ordonnée y₀ ≠ 0. Sa flèche est :","h = |y_S − y₀|","h = y_S","h = y_S + y₀","h = y₀"],
 ["La vitesse v₀ est fixée. La flèche est maximale pour :","α = π/2","α = π/4","α = π/3","α = 0"],
