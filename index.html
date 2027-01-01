@@ -701,7 +701,7 @@ $("csv").addEventListener("click",async()=>{const t=["Élève\tClasse\tChapitre\
 addEventListener("claude:export",e=>{if(location.hash==="#prof")e.detail.setRows("#tab",rows.map(r=>({Élève:r.nom,Classe:r.cls,Chapitre:r.ch,Note:r.noteS,Date:r.date,Code:r.ok?"vérifié":"falsifié"})))});
 
 const BN={d:"Bac D – Sciences naturelles",c:"Bac C – Série Mathématiques"};let bk=null,bt=null;
-const DLV=168;
+const DLV=169;
 function drawBac(k){
  bk=k;stopTimers();const B=BAC[k];
  $("ttl").textContent=BN[k];$("sub").innerHTML=`Sujets du baccalauréat mauritanien avec corrigés : chronomètre-toi, puis compare avec la correction. <span class="ar">مواضيع الباكالوريا الموريتانية مع التصحيح</span>`;

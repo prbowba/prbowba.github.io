@@ -1,5 +1,5 @@
 // Service worker : l'application fonctionne aussi sans connexion après la première visite.
-const V="qcm-bowba-v168";
+const V="qcm-bowba-v169";
 const CORE=["./","./index.html","./manifest.webmanifest","./chap.js?v=168","./exos.js?v=168","./engine.js?v=168","./aide.js?v=168","./devoir.js?v=168","./vis.js?v=168","./bac.js?v=168","./qb_2as.js?v=168","./qb_3as.js?v=168","./qb_4as.js?v=168","./qb_5e.js?v=168","./qb_6e.js?v=168","./qb_7d.js?v=168","./qb_fc.js?v=168","./img/prof.jpg","./img/icon-192.png","./img/icon-512.png"];
 self.addEventListener("install",e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting()))});
 self.addEventListener("activate",e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==V&&k!=="rep-data"&&k!=="qcm-vid"&&k!=="qcm-cours").map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
