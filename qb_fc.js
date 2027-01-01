@@ -591,6 +591,8 @@ const EXPL={
 "La portée d'un projectile est, en général :": "La portée est mesurée horizontalement : |x_I − x₀|.",
 "La flèche d'un projectile est, en général :": "La flèche est mesurée verticalement : h = |y_S − y₀|.",
 "L'aire sous la courbe v_x = f(t), entre 0 et t_S, est égale à :": "L'aire sous v_x(t) donne le déplacement horizontal. De 0 à t_S, c'est x_S.",
+"Pour un projectile (axe y vers le haut), la relation indépendante du temps sur l'axe vertical est :": "Le mouvement vertical est un MRUV d'accélération a_y = − g : v_y² − v₀y² = 2 a_y (y − y₀).",
+"Pour trouver y_S avec la relation indépendante du temps, on écrit qu'au sommet :": "Au sommet, seule la composante verticale de la vitesse est nulle. On obtient y_S − y₀ = v₀² sin²α / (2 g).",
 "Le principe des actions réciproques : F_A/B =": "Les deux forces ont la même droite d'action, la même valeur et des sens contraires : F_A/B = − F_B/A.",
 "Pour un objet posé sur un plan horizontal immobile, la réaction normale R_N :": "L'objet est en équilibre sous deux forces : elles ont la même droite d'action, la même valeur et des sens contraires.",
 "L'unité de la force est :": "D'après F = m a : l'unité est kg × m·s⁻². Donc 1 N = 1 kg·m·s⁻².",

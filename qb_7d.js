@@ -418,6 +418,8 @@ chap([
 ]),
 // 13 Projectile
 chap([
+["Pour un projectile (axe y vers le haut), la relation indépendante du temps sur l'axe vertical est :","v_y² − v₀y² = − 2 g (y − y₀)","v_y² − v₀y² = 2 g (y − y₀)","v_y − v₀y = − 2 g (y − y₀)","v_y² + v₀y² = − 2 g (y − y₀)"],
+["Pour trouver y_S avec la relation indépendante du temps, on écrit qu'au sommet :","v_y = 0","v_x = 0","v = 0","a_y = 0"],
 ["La portée d'un projectile est, en général :","la distance horizontale entre la verticale du point de lancement et celle du point d'impact","la distance verticale entre l'horizontale du point de lancement et celle du point d'impact","la longueur de la trajectoire entre le point de lancement et le point d'impact","la distance horizontale entre la verticale du point de lancement et celle du sommet"],
 ["La flèche d'un projectile est, en général :","la distance verticale entre l'horizontale du point de lancement et celle du sommet","la distance horizontale entre la verticale du point de lancement et celle du sommet","la distance verticale entre le sol et l'horizontale du sommet, dans tous les cas","la longueur de la trajectoire entre le point de lancement et le sommet"],
 ["L'aire sous la courbe v_x = f(t), entre 0 et t_S, est égale à :","l'abscisse du sommet","la flèche","la portée horizontale","la vitesse au sommet"],
