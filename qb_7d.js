@@ -318,6 +318,9 @@ chap([
 ]),
 // 12 RFD
 chap([
+["Dans la relation E_pp = m g z + E_pp₀, la constante E_pp₀ est :","l'énergie potentielle au point d'altitude z = 0","l'énergie cinétique initiale","le travail du poids","l'énergie mécanique du système"],
+["La relation E_pp = m g z + E_pp₀ est valable si :","g est constant et l'axe Oz est ascendant","g est constant et l'axe Oz est descendant","g varie et l'axe Oz est ascendant","le solide est au repos"],
+["L'énergie potentielle d'un système est une énergie :","stockée dans sa configuration","due à sa vitesse","perdue par frottement","toujours positive"],
 ["Galilée a montré que, sans l'action de l'air :","tous les corps tombent de la même façon","un corps lourd tombe plus vite","un corps léger tombe plus vite","aucun corps ne tombe"],
 ["Sur la Lune, sans air, on lâche ensemble un marteau et une plume de la même hauteur :","ils touchent le sol en même temps","le marteau arrive le premier","la plume arrive la première","ils restent en l'air"],
 ["Un livre est posé sur une table. Pour le système {livre}, la réaction de la table est une force :","extérieure, car la table est hors du système","intérieure, car la table touche le livre","intérieure, car la table est dans le système","extérieure, car le livre est immobile"],
