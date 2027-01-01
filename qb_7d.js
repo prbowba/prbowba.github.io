@@ -415,6 +415,9 @@ chap([
 ]),
 // 13 Projectile
 chap([
+["La portée d'un projectile sur un plan incliné est la distance entre le point de lancement et le point d'impact, mesurée :","le long du plan incliné","sur l'horizontale","sur la verticale","le long de la trajectoire"],
+["Un projectile lancé de O touche au point I un plan incliné d'un angle θ. La relation entre L = OI et x_I est :","x_I = L cos θ","x_I = L sin θ","x_I = L tan θ","L = x_I cos θ"],
+["Sur un plan incliné d'un angle θ et qui monte, la portée d'un projectile est maximale pour l'angle de tir :","α = π/4 + θ/2","α = π/4","α = π/4 − θ/2","α = π/2 − θ"],
 ["Pour un projectile, l'aire sous la courbe de v_y(t) entre 0 et t_S est égale à :","la flèche","la portée horizontale","la durée du vol","l'énergie cinétique"],
 ["La pente de la droite v_y(t) d'un projectile (axe y vers le haut) est :","− g","+ g","v₀","0"],
 ["Sur le graphe de v_y(t), le passage au sommet correspond au point où :","la droite coupe l'axe du temps","v_y est maximale","la droite commence","v_y est la plus négative"],
