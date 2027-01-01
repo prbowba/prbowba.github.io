@@ -1,7 +1,7 @@
 {
-  "name": "Pr Bowba PC – QCM + Exercices Physique-Chimie",
+  "name": "Pr Bowba Yousseve – Physique-Chimie : Cours + QCM + Exercices + Types Bac + Bac",
   "short_name": "Pr Bowba PC",
-  "description": "QCM notés sur 20 et exercices corrigés chronométrés de physique-chimie, de la 2e année collège à la 7e C et D.",
+  "description": "Le contenu complet de physique-chimie pour tous les niveaux, de la 2e année collège à la 7e C et D : cours, QCM, exercices corrigés, sujets types Bac et sujets du Bac.",
   "lang": "fr",
   "start_url": "./index.html",
   "scope": "./",
