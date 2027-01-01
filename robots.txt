@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://prbowba.github.io/sitemap.xml
