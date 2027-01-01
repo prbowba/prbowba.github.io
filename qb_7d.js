@@ -415,6 +415,13 @@ chap([
 ]),
 // 13 Projectile
 chap([
+["Un objet glisse sur une rampe, la quitte en O, puis retombe. Entre O et le sol, il est soumis :","à son poids seulement","à son poids et à la réaction de la rampe","à son poids et à une force motrice","à aucune force"],
+["Sans action de l'air, l'énergie mécanique d'un projectile :","reste constante pendant tout le mouvement","est nulle au sommet","augmente pendant la montée","diminue pendant la descente"],
+["Au sommet de la trajectoire (α ≠ 90°), l'énergie cinétique d'un projectile est :","minimale mais pas nulle","nulle","maximale","égale à l'énergie mécanique"],
+["Une bille est lancée horizontalement et une autre est lâchée au même instant, de la même hauteur. Sans air, elles touchent le sol :","en même temps","la bille lâchée la première","la bille lancée la première","cela dépend de leurs masses"],
+["Un point est situé au-dessous de la parabole de sûreté. Avec la même vitesse v₀, on peut l'atteindre avec :","deux angles de tir","un seul angle de tir","aucun angle de tir","tous les angles de tir"],
+["Un projectile est lancé du haut d'une falaise. La formule d = v₀² sin 2α / g donne-t-elle le point d'impact au sol ?","non, car l'arrivée n'est pas au niveau du départ","oui, dans tous les cas","oui, si α = 45°","non, car la masse n'est pas connue"],
+["La vitesse d'un projectile à l'altitude y au-dessus du départ vérifie :","v² = v₀² − 2 g y","v² = v₀² + 2 g y","v = v₀ − g y","v² = 2 g y"],
 ["La parabole de sûreté (v₀ fixée, α variable) sépare :", "les points que le projectile peut atteindre et ceux qu'il ne peut pas atteindre", "la montée et la descente du projectile", "les points de vitesse nulle et les autres points", "la portée et la flèche"],
 ["Au sommet de la parabole de sûreté (tir vertical), l'altitude vaut :", "v₀² / (2 g)", "v₀² / g", "2 v₀² / g", "v₀ / (2 g)"],
 ["Dans le champ de pesanteur uniforme, sans frottement, l'accélération d'un projectile est :","a = g","a = 0","a = v₀","a = g sin α"],
