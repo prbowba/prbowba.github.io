@@ -502,7 +502,7 @@ chap([
 ["La vitesse de satellisation au voisinage de la Terre (h négligeable) est :", "v = √<span class=\"rt\">g₀ R</span>", "v = √<span class=\"rt\">2 g₀ R</span>", "v = g₀ R", "v = √<span class=\"rt\">R / g₀</span>"],
 ["La force de gravitation entre deux masses est :","F = G m m' / d²","F = G m m' d²","F = G m / d","F = m g"],
 ["G vaut :","6,67 × 10⁻¹¹ N·m²·kg⁻²","9,8 N/kg","9 × 10⁹ SI","1,6 × 10⁻¹⁹ SI"],
-["Le champ de gravitation à l'altitude h est :","g_h = g₀ R² / (R + h)²","g_h = g₀ (R + h)² / R²","g_h = g₀","g_h = g₀ R / h"],
+["Le champ gravitationnel à l'altitude h est :","g_h = g₀ R² / (R + h)²","g_h = g₀ (R + h)² / R²","g_h = g₀","g_h = g₀ R / h"],
 ["Le mouvement d'un satellite en orbite circulaire est :","circulaire uniforme","circulaire accéléré tangentiellement","rectiligne","parabolique"],
 ["La vitesse d'un satellite en orbite circulaire est :","v = R √<span class=\"rt\">g₀ / (R + h)</span>","v = g₀ (R + h)","v = √<span class=\"rt\">g₀ h</span>","v = R / h"],
 ["Un satellite géostationnaire a une période de :","24 h (environ 23 h 56 min)","12 h","1 h","365 jours"],
